@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5C63">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WITH US">
+<title>WITH US Society</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>html,body{margin:0;height:100%;background:#F2F7F7}html.dark,html.dark body{background:#0B181A}
+.mm{--hdr:#0F5C63;--btn:#0F5C63;--outline:#0F5C63;--accent:#D4A017;--paper:#F2F7F7;--card:#FFFFFF;--ink:#14323A;--mute:#4A6670;--line:#D9E6E7;--paid_bg:#E3F5EE;--paid:#1F5C42;--due_bg:#F7ECDA;--due:#7A4E10;--od_bg:#FDE8E6;--od:#9B1C1C;--pill:#DDF1F2;--on_btn:#FFFFFF;--tile_main:#E7F5F4;color-scheme:light;font-family:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;font-size:15px;line-height:1.4;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.dark .mm,.mm.dark{--hdr:#0A383D;--btn:#2A9A9A;--outline:#B8EAEA;--accent:#E0B84A;--paper:#0B181A;--card:#143033;--ink:#E6F2F2;--mute:#A5C2C4;--line:#2A484C;--paid_bg:#173A2E;--paid:#7DDCB0;--due_bg:#3A2F18;--due:#E0B45A;--od_bg:#3A2420;--od:#F0B3A4;--pill:#1E4548;--on_btn:#062022;--tile_main:#1A3F42;color-scheme:dark}
+.mm *{box-sizing:border-box}
+.mm button,.mm input,.mm select,.mm textarea{font-family:inherit}
+.mm button,.mm a.btn{cursor:pointer}
+.mm button:focus-visible,.mm a:focus-visible,.mm input:focus-visible,.mm textarea:focus-visible,.mm select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mm svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mm .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;max-width:620px;margin:0 auto;background:var(--paper)}
+.mm .logo{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover}
+.mm .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.mm .icon-btn svg{width:20px;height:20px}
+.mm .pill-lang{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:13px}
+.mm .hdr{background:var(--hdr);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:none}
+.mm .b-top{display:flex;align-items:center;gap:8px}
+.mm .b-brand{font-weight:700;font-size:14px;letter-spacing:.04em}
+.mm .hacts{display:flex;gap:6px;margin-left:auto;align-items:center}
+.mm .b-title{margin:6px 0 2px;font-size:24px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.mm .b-sub{margin:0 0 4px;font-size:13px;color:#fff}
+.mm .backrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.mm .backrow .b-title{margin:0;font-size:21px}
+.mm .main{flex:1;overflow:auto;padding:10px 12px 12px;min-height:0;overscroll-behavior:contain}
+.mm .tabbar{display:flex;border-top:1px solid var(--line);background:var(--card);padding:4px 2px calc(6px + env(safe-area-inset-bottom));flex:none}
+.mm .tb{flex:1;min-width:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-weight:500;font-size:12.5px;color:var(--mute);padding:6px 1px}
+.mm .tb.on{color:var(--outline);font-weight:700}
+.mm .tb-ic{width:54px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;position:relative}
+.mm .tb.on .tb-ic{background:var(--pill)}
+.mm .tb-ic svg{width:22px;height:22px}
+.mm .tb-ic i{position:absolute;right:10px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--od);border:2px solid var(--card)}
+.mm .seg{display:flex;gap:4px;margin-bottom:9px}
+.mm .seg button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:500;font-size:14px;color:var(--mute);padding:0 8px}
+.mm .seg button.on{background:var(--btn);color:var(--on_btn);border-color:var(--btn);font-weight:600}
+.mm .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 10px}
+.mm .bar i{display:block;height:100%;background:var(--paid);border-radius:999px}
+.mm .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -12px 8px;padding:2px 12px;scrollbar-width:none;min-height:48px;align-items:center}
+.mm .chips.wrapit{flex-wrap:wrap;overflow:visible;margin:0 0 8px;padding:0}
+.mm .chips::-webkit-scrollbar{display:none}
+.mm .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;color:var(--ink);flex:none;white-space:nowrap}
+.mm .chip.on{background:var(--btn);color:var(--on_btn);border-color:var(--btn);font-weight:600}
+.mm .btn{min-height:48px;min-width:64px;border-radius:12px;border:1.5px solid transparent;font-weight:600;font-size:15px;line-height:1.2;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;gap:8px}
+.mm .btn.solid{background:var(--btn);color:var(--on_btn)}
+.mm .btn.outline{background:transparent;color:var(--outline);border-color:var(--outline)}
+.mm .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.mm .btn.danger-ghost{color:var(--od);border-color:var(--od);background:transparent}
+.mm .btn.block{width:100%}
+.mm .btn[disabled]{opacity:.55;cursor:default}
+.mm .btn + .btn.block,.mm .btn.block + .btn{margin-top:8px}
+.mm .foot{flex:none;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.mm .foot .btn + .btn{margin-top:0}
+.mm .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:9px}
+.mm .card.bad{border-color:var(--od)}
+.mm .card.warn{border-color:var(--due)}
+.mm .card h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.mm .card h3.sm{font-size:15px}
+.mm .gap{height:8px}
+.mm .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mm .big{font-size:30px;font-weight:700;line-height:1.1}
+.mm .mut{color:var(--mute);font-size:13.5px;line-height:1.4;margin:4px 0 0}
+.mm .txt{font-size:15px;line-height:1.4;margin:6px 0 10px}
+.mm .sec{font-size:14px;font-weight:700;margin:6px 2px 8px}
+.mm .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mm .kv:last-child{border-bottom:0}
+.mm .kv span{color:var(--mute)}
+.mm .kv b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.mm .kv small{display:block;font-size:13px}
+.mm .kv b.ok{color:var(--paid)}
+.mm .kv b.no{color:var(--od)}
+.mm .total-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;margin-top:4px;border-top:1px solid var(--line)}
+.mm .total-row b{font-size:22px}
+.mm .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mm .tile{background:var(--tile_main);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px}
+.mm .tile span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.mm .tile b{font-size:22px;line-height:1.3}
+.mm .tile small{display:block;font-size:13px;color:var(--mute)}
+.mm .pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;flex:none;background:var(--pill);color:var(--ink)}
+.mm .pill.due{background:var(--due_bg);color:var(--due)}
+.mm .pill.ok{background:var(--paid_bg);color:var(--paid)}
+.mm .pill.bad{background:var(--od_bg);color:var(--od)}
+.mm .note{background:var(--pill);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin:0 0 10px}
+.mm .note.warn{background:var(--due_bg);color:var(--due)}
+.mm .note.bad{background:var(--od_bg);color:var(--od)}
+.mm .note b.h{display:block}
+.mm .note .btn{margin-top:8px}
+.mm .steps{list-style:none;margin:0 0 10px;padding:0;counter-reset:s}
+.mm .steps li{counter-increment:s;position:relative;padding:5px 0 5px 36px;font-size:14.5px;line-height:1.4}
+.mm .steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:25px;height:25px;border-radius:50%;background:var(--btn);color:var(--on_btn);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mm .qr{background:#fff;border-radius:14px;padding:4px;margin:0 auto;border:1px solid var(--line);width:max-content}
+.mm .qr canvas{display:block}
+.mm .bk{display:flex;gap:12px;align-items:center}
+.mm .bk>div:last-child{flex:1;display:flex;flex-direction:column;gap:8px}
+.mm .bk .btn{margin:0 !important}
+.mm .copy{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;background:var(--card);margin-bottom:8px}
+.mm .copy span{display:block;font-size:13px;color:var(--mute)}
+.mm .copy b{font-size:15px;overflow-wrap:anywhere}
+.mm .copy .btn{min-width:78px;min-height:44px;flex:none}
+.mm .payb{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.mm .payb .btn{min-height:52px;font-size:16.5px;margin:0}
+.mm .app{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 14px;margin-bottom:8px;text-align:left;font-size:15px;font-weight:600}
+.mm .app small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.mm .app .go{margin-left:auto;color:var(--mute);width:20px;height:20px;flex:none}
+.mm .opt{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:9px 12px;margin-bottom:8px;font-size:15px;line-height:1.35}
+.mm .opt.on{border-color:var(--btn);background:var(--pill)}
+.mm .opt>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.mm .opt b{display:block}
+.mm .opt small{font-size:13px;color:var(--mute);display:block}
+.mm .opt.on small{color:var(--ink)}
+.mm .opt .r{margin-left:auto;font-weight:700;font-size:17px;flex:none}
+.mm .opt.off{border-style:dashed;background:transparent;color:var(--mute)}
+.mm .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);flex:none;display:flex;align-items:center;justify-content:center;color:var(--on_btn)}
+.mm .box svg{width:16px;height:16px;stroke-width:3;display:none}
+.mm .box.round{border-radius:50%}
+.mm .on>.box{background:var(--btn);border-color:var(--btn)}
+.mm .on>.box svg{display:block}
+.mm .sw{width:46px;height:27px;border-radius:99px;background:var(--mute);position:relative;flex:none;margin-left:auto}
+.mm .sw:after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff}
+.mm .on>.sw{background:var(--paid)}
+.mm .on>.sw:after{left:auto;right:3px}
+.mm .fld{margin:0 0 12px}
+.mm .fld:last-child{margin-bottom:4px}
+.mm .fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.mm .in{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:17px;font-weight:600;background:var(--card);color:var(--ink);min-width:0;-webkit-appearance:none;appearance:none}
+.mm textarea.in{padding:10px 12px;font-size:15px;line-height:1.4;font-weight:500;resize:vertical;display:block}
+.mm .in::placeholder{color:var(--mute);opacity:1;font-weight:500}
+.mm .in.wrong{border-color:var(--od)}
+.mm .fld small{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+.mm .err{color:var(--od);font-size:14px;font-weight:600;margin:0 0 10px;line-height:1.4}
+.mm .err:empty{display:none}
+.mm .pwrow{position:relative}
+.mm .pwrow .in{padding-right:76px}
+.mm .pwrow button{position:absolute;right:4px;top:3px;height:44px;min-width:64px;border:0;background:transparent;color:var(--outline);font-weight:600;font-size:13.5px}
+.mm .tl{list-style:none;margin:8px 0 0;padding:0}
+.mm .tl li{position:relative;padding:0 0 14px 32px;font-size:14.5px;line-height:1.35}
+.mm .tl li:last-child{padding-bottom:4px}
+.mm .tl li:before{content:'';position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--mute);background:var(--card)}
+.mm .tl li.d:before{background:var(--paid);border-color:var(--paid)}
+.mm .tl li.n:before{border-color:var(--due);background:var(--due_bg)}
+.mm .tl li.x:before{border-color:var(--od);background:var(--od)}
+.mm .tl li:not(:last-child):after{content:'';position:absolute;left:12px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.mm .tl small{display:block;color:var(--mute);font-size:13px}
+.mm .hist{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px;margin-bottom:8px;font-size:15px;line-height:1.35}
+.mm .hist b{display:block}
+.mm .hist small{font-size:13px;color:var(--mute)}
+.mm .hist .rr{text-align:right;flex:none}
+.mm .a2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm .a2 .btn{margin:0 !important}
+.mm .scrim{position:absolute;inset:0;background:rgba(6,20,22,.55);z-index:8;display:flex;flex-direction:column;justify-content:flex-end}
+.mm .sheet{background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92%;overflow:auto;border-top:1px solid var(--line)}
+.mm .sheet h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.mm .sheet .in-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0 10px}
+.mm .amt-lg{font-size:28px;font-weight:700;margin:4px 0}
+.mm .stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mm .stack .btn{margin:0 !important}
+.mm .hero{background:var(--hdr);color:#fff;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 24px;flex:none}
+.mm .hero img{width:76px;height:76px;border-radius:50%;background:#fff;margin:4px auto 8px;display:block}
+.mm .hero h1{font-size:26px;margin:0;line-height:1.2}
+.mm .hero p{margin:2px 0 0;font-size:14.5px}
+.mm .hero .hacts{justify-content:flex-end}
+.mm .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mm .av{width:52px;height:52px;border-radius:50%;background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.mm .ph b{font-size:18px;display:block;line-height:1.3}
+.mm .ph small{color:var(--mute);font-size:13.5px}
+.mm .bday{background:var(--due_bg);border-color:var(--accent);color:var(--due)}
+.mm .shot{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin:6px 0 4px}
+.mm .shot div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14.5px;gap:8px}
+.mm .shot div:last-child{border-bottom:0}
+.mm .shot .hl{background:var(--pill);font-weight:700}
+.mm .shot img{width:34px;height:34px;border-radius:9px;background:#fff}
+.mm .shic{width:30px;height:30px;vertical-align:middle;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card)}
+.mm .pin{font-size:40px;font-weight:700;letter-spacing:.22em;text-align:center;padding:10px 0 10px .22em;border:1.5px dashed var(--btn);border-radius:14px;margin:10px 0;line-height:1.2}
+.mm .ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35;padding:6px 0;border-bottom:1px solid var(--line)}
+.mm .ck:last-child{border-bottom:0}
+.mm .ck i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paid_bg);color:var(--paid);font-style:normal;font-weight:700}
+.mm .ck.no i{background:var(--od_bg);color:var(--od)}
+.mm .ck.wa i{background:var(--due_bg);color:var(--due)}
+.mm .ck i svg{width:13px;height:13px;stroke-width:3}
+.mm .ck small{display:block;color:var(--mute);font-size:13px}
+.mm .pc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;color:var(--ink);text-align:left;font-size:15px;line-height:1.35}
+.mm .pc.on{border-color:var(--btn)}
+.mm .pc .mid{flex:1;min-width:0;overflow-wrap:anywhere}
+.mm .pc b{display:block}
+.mm .pc small{display:block;font-size:13px;color:var(--mute)}
+.mm .pc .r{font-size:17px;font-weight:700;flex:none}
+.mm .load{padding:40px 16px;text-align:center;color:var(--mute);font-size:15px}
+.mm .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--btn);margin:0 auto 12px;animation:mmspin .9s linear infinite}
+.mm .toast{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;text-align:center;z-index:20}
+.mm ul.pl{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.mm .old{opacity:.6;text-decoration:line-through}
+@keyframes mmspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mm .spin{animation-duration:3s}}
+#mmAdmin{position:fixed;inset:0;z-index:1200;overflow:hidden}
+#mmAdmin[hidden]{display:none}
+html.mm-open{overflow:hidden}
+.mm.mm-in{background:transparent}
+/* On the admin side the measures are those of the admin page: 44 px buttons with 14 px letters, cards with 12 px at the sides. */
+#mmAdmin .wrap{max-width:720px}
+#mmAdmin .main{margin:0;max-width:none;width:100%;padding:10px 12px 12px !important}
+#mmAdmin .foot{width:100%}
+#mmAdmin .pill-lang{font-size:14px}
+#mmAdmin .backrow .b-title{font-size:24px}
+#mmAdmin .btn,.mm-in .btn{min-height:44px;font-size:14px;line-height:1.25}
+#mmAdmin .card,.mm-in .card{padding:10px 12px;border-radius:14px;margin-bottom:8px}
+#mmAdmin .kv,.mm-in .kv{font-size:14px}
+#mmAdmin .txt,.mm-in .txt{font-size:14px}
+#mmAdmin .pill,.mm-in .pill{font-size:12.5px}
+#mmAdmin .chip,#mmAdmin .seg button{font-weight:600}
+#mmAdmin .seg button{color:var(--ink)}
+#mmAdmin .seg button.on{color:var(--on_btn)}
+#mmHome{display:flex;flex-direction:column;gap:6px;line-height:1.4}
+#mmHome:empty{display:none}
+#mmHome .card,#mmHome .note{margin:0}
+#mmProf{margin:8px 0}
+#mmProf:empty{display:none}
+#mmHomeSlot:empty,#mmProfSlot:empty{display:none}
+</style>
+</head>
+<body><div id="app" class="mm"></div>
+<noscript>WITH US Society needs JavaScript.</noscript>
+<script>/* Small helpers for all member-module screens. Everything that comes from the server or a file goes through esc(). */
+var MMUI = (function(){
+  var P = {
+    moon:'<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', back:'<path d="M15 6 9 12l6 6"/>', go:'<path d="M9 6l6 6-6 6"/>', tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path d="M6 6l12 12M18 6 6 18"/>',
+    home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', loan:'<path d="M9 12.5 11 14.5 15.5 10"/><circle cx="12" cy="12" r="9"/>', pay:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
+    hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
+  };
+  var M = { en:['January','February','March','April','May','June','July','August','September','October','November','December'], mr:['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'] };
+  var U = { lang:'en' };
+  U.esc = function(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+  U.svg = function(k, c){ return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (c ? ' class="' + c + '"' : '') + '>' + P[k] + '</svg>'; };
+  // Words: { key: [English, Marathi] }. {n} is filled in and made safe; {!n} is markup that the program itself made.
+  U.words = function(W){ return function(k, v){ var e = W[k]; if(!e) return k; var s = (U.lang === 'mr' && e[1]) || e[0]; return s.replace(/\{(!?)(\w+)\}/g, function(_, raw, n){ var x = v && v[n] !== undefined ? v[n] : ''; return raw ? x : U.esc(x); }); }; };
+  U.rs = function(n){ n = Math.round(Number(n || 0) * 100) / 100; var neg = n < 0, a = Math.abs(n), w = Math.floor(a), d = Math.round((a - w) * 100), s = String(w), t = s.slice(-3), h = s.slice(0, -3).replace(/\B(?=(\d\d)+(?!\d))/g, ','); return (neg ? '-' : '') + '₹' + (h ? h + ',' : '') + t + (d ? '.' + ('0' + d).slice(-2) : ''); };
+  U.date = function(s){ s = String(s || ''); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; };
+  U.time = function(s){ s = String(s || ''); if(!/T\d\d:\d\d/.test(s)) return ''; var h = +s.slice(11, 13), m = s.slice(14, 16), k = (h % 12) || 12; return U.lang === 'mr' ? (h < 4 ? 'रात्री' : h < 12 ? 'सकाळी' : h < 16 ? 'दुपारी' : h < 20 ? 'संध्याकाळी' : 'रात्री') + ' ' + k + ':' + m : k + ':' + m + (h < 12 ? ' am' : ' pm'); };
+  U.when = function(s){ var t = U.time(s); return U.date(s) + (t ? ', ' + t : ''); };
+  U.month = function(k, short){ var m = /^(\d{4})-(\d{2})$/.exec(String(k || '')); if(!m) return ''; var n = M[U.lang === 'mr' ? 'mr' : 'en'][+m[2] - 1]; return (short && U.lang !== 'mr' ? n.slice(0, 3) : n) + ' ' + m[1]; };
+  U.months = function(a){ a = a || []; if(a.length < 2) return U.month(a[0]); var y = a[0].slice(0, 4), one = a.every(function(k){ return k.slice(0, 4) === y; }), and = U.lang === 'mr' ? ' आणि ' : ' and '; var n = a.map(function(k){ return one ? U.month(k).replace(/ \d{4}$/, '') : U.month(k); }); return n.slice(0, -1).join(', ') + and + n[n.length - 1] + (one ? ' ' + y : ''); };
+  U.monthEnd = function(k){ var y = +k.slice(0, 4), m = +k.slice(5, 7); return k + '-' + ('0' + new Date(y, m, 0).getDate()).slice(-2); };
+  U.mob = function(s){ s = String(s || '').replace(/\D/g, '').slice(-10); return s ? s.slice(0, 5) + ' ' + s.slice(5) : ''; };
+  U.name = function(s){ s = String(s || '').replace(/\s+/g, ' ').trim(); return s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s.\-])([a-z])/g, function(_, a, b){ return a + b.toUpperCase(); }) : s; };
+  var att = function(a, v){ return (a ? ' data-a="' + a + '"' : '') + (v !== undefined && v !== null ? ' data-v="' + U.esc(v) + '"' : ''); };
+  U.btn = function(t, a, c, v, more){ return '<button type="button" class="btn ' + (c || 'solid') + '"' + att(a, v) + (more ? ' ' + more : '') + '>' + t + '</button>'; };
+  U.ib = function(k, l, a){ return '<button type="button" class="icon-btn" aria-label="' + l + '"' + att(a) + '>' + U.svg(k) + '</button>'; };
+  U.kv = function(a, b, c){ return '<div class="kv"><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>'; };
+  U.pill = function(t, c){ return '<span class="pill ' + (c || '') + '">' + t + '</span>'; };
+  U.note = function(h, t, c){ return '<div class="note ' + (c || '') + '">' + (h ? '<b class="h">' + h + '</b>' : '') + (t || '') + '</div>'; };
+  U.card = function(h, c){ return '<div class="card ' + (c || '') + '">' + h + '</div>'; };
+  U.opt = function(t, s, on, a, v, o){ o = o || {}; return '<button type="button" class="opt' + (on ? ' on' : '') + (o.off ? ' off' : '') + '"' + (o.off ? ' aria-disabled="true"' : att(a, v)) + ' role="' + (o.role || (o.round ? 'radio' : 'checkbox')) + '" aria-checked="' + (on ? 'true' : 'false') + '">' + (o.sw ? '' : '<span class="box' + (o.round ? ' round' : '') + '">' + U.svg('tick') + '</span>') + '<span><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + (o.r ? '<span class="r">' + o.r + '</span>' : '') + (o.sw ? '<span class="sw"></span>' : '') + '</button>'; };
+  U.row = function(t, a, s, v){ return '<button type="button" class="app"' + att(a, v) + '><span>' + t + (s ? '<small>' + s + '</small>' : '') + '</span>' + U.svg('go', 'go') + '</button>'; };
+  U.fld = function(l, id, v, o){ o = o || {}; return '<div class="fld"><label for="' + id + '">' + l + '</label><input class="in" id="' + id + '" type="' + (o.type || 'text') + '" value="' + U.esc(v) + '"' + (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + ' autocomplete="' + (o.auto || 'off') + '"' + (o.ph ? ' placeholder="' + U.esc(o.ph) + '"' : '') + (o.more ? ' ' + o.more : '') + '>' + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
+  U.copy = function(l, v, b, raw){ return '<div class="copy"><div><span>' + l + '</span><b>' + U.esc(v) + '</b></div>' + U.btn(b, 'copy', 'outline', raw || v) + '</div>'; };
+  U.sheet = function(h){ return '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true">' + h + '</div></div>'; };
+  U.load = function(t){ return '<div class="load" role="status"><div class="spin"></div>' + t + '</div>'; };
+  U.copyText = function(s){
+    var old = function(){ var t = document.createElement('textarea'), ok = false; t.value = s; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, s.length); try{ ok = document.execCommand('copy'); }catch(e){} t.remove(); return ok; };
+    return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(s).then(function(){ return true; }, old) : Promise.resolve(old());
+  };
+  U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
+  // a picture to save or share: rows of text on white, with the logo and an optional QR code
+  U.picture = function(o){
+    var W = 900, c = document.createElement('canvas'), x = c.getContext('2d'), f = function(s, w){ return (w || 500) + ' ' + s + "px Mukta,'Noto Sans Devanagari',sans-serif"; }, H = 190 + (o.qr ? 700 : 0) + (o.big ? 110 : 0) + (o.sub || []).length * 46 + (o.rows || []).length * 70 + (o.foot ? 90 : 30); c.width = W; c.height = H;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#0F5C63'; x.fillRect(0, 0, W, 120); if(o.logo){ x.save(); x.beginPath(); x.arc(75, 60, 40, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip(); try{ x.drawImage(o.logo, 35, 20, 80, 80); }catch(e){} x.restore(); }
+    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Society', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
+    x.textAlign = 'center'; x.fillStyle = '#14323A'; if(o.title){ fit(o.title, 38, 700, 820); x.fillText(o.title, W / 2, y); y += 40; } if(o.big){ x.font = f(76, 700); x.fillText(o.big, W / 2, y + 45); y += 105; }
+    (o.sub || []).forEach(function(t){ x.fillStyle = '#4A6670'; fit(t, 30, 500, 840); x.fillText(t, W / 2, y + 12); y += 46; }); if(o.qr){ MMQR.draw(x, o.qr, W / 2 - 330, y + 5, 660); y += 690; }
+    (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
+    if(o.foot){ x.textAlign = 'center'; x.fillStyle = '#7A4E10'; fit(o.foot, 32, 700, 840); x.fillText(o.foot, W / 2, y + 42); }
+    return new Promise(function(ok){ c.toBlob(ok, 'image/png'); });
+  };
+  U.save = function(blob, name){ var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 30000); };
+  // gives 'shared', 'saved' or 'stopped'
+  U.share = function(blob, name){ var f; try{ f = new File([blob], name, { type:'image/png' }); }catch(e){} if(f && navigator.canShare && navigator.canShare({ files:[f] })) return navigator.share({ files:[f] }).then(function(){ return 'shared'; }, function(e){ if(e && e.name === 'AbortError') return 'stopped'; U.save(blob, name); return 'saved'; }); U.save(blob, name); return Promise.resolve('saved'); };
+  U.phone = function(){ var u = navigator.userAgent; return /Android/i.test(u) ? 'Android' : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPhone' : 'Computer'); };
+  U.app = function(){ var w = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0; try{ if(w) sessionStorage.setItem('withusApp', '1'); else w = sessionStorage.getItem('withusApp') === '1'; }catch(e){} return w; };
+  U.rid = function(){ var a = new Uint8Array(16), s = ''; crypto.getRandomValues(a); a.forEach(function(b){ s += ('0' + b.toString(16)).slice(-2); }); return 'r-' + s; };
+  U.setLook = function(){ var d = ''; try{ d = localStorage.getItem('withusTheme') || ''; U.lang = localStorage.getItem('withusLang') === 'mr' ? 'mr' : 'en'; }catch(e){} if(!d) d = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; U.dark = d === 'dark'; var h = document.documentElement; h.lang = U.lang; h.classList.toggle('dark', U.dark); h.setAttribute('data-theme', U.dark ? 'dark' : 'light'); var m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = U.dark ? '#0A383D' : '#0F5C63'; };
+  U.flip = function(what){ try{ if(what === 'lang') localStorage.setItem('withusLang', U.lang === 'mr' ? 'en' : 'mr'); else localStorage.setItem('withusTheme', U.dark ? 'light' : 'dark'); }catch(e){} U.setLook(); };
+  // one request to the script; keys go in the body, never in the address
+  U.post = function(url, body){ var c = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if(c) c.abort(); }, 45000); return fetch(url, { method:'POST', body:JSON.stringify(body), signal:c ? c.signal : undefined, cache:'no-store' }).then(function(r){ return r.json(); }).then(function(x){ clearTimeout(t); return x || { ok:false, error:'net' }; }, function(){ clearTimeout(t); return { ok:false, error:'net' }; }); };
+  return U;
+})();
+
+/* QR codes made on the phone: byte mode, error correction M, versions 1 to 20. No outside service. */
+var MMQR = (function(){
+  // for each version at level M: error-correction bytes per block, then [blocks, data bytes] groups
+  var B = [0, [10,1,16], [16,1,28], [26,1,44], [18,2,32], [24,2,43], [16,4,27], [18,4,31], [22,2,38,2,39], [22,3,36,2,37], [26,4,43,1,44], [30,1,50,4,51], [22,6,36,2,37], [22,8,37,1,38], [24,4,40,5,41], [24,5,41,5,42], [28,7,45,3,46], [28,10,46,1,47], [26,9,43,4,44], [26,3,44,11,45], [26,3,41,13,42]];
+  var A = [0, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58], [6,34,62], [6,26,46,66], [6,26,48,70], [6,26,50,74], [6,30,54,78], [6,30,56,82], [6,30,58,86], [6,34,62,90]];
+  var EXP = [], LOG = [], x = 1, i; for(i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if(x & 256) x ^= 285; } for(i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  var mul = function(a, b){ return a && b ? EXP[LOG[a] + LOG[b]] : 0; };
+  function ecc(data, n){
+    var g = [1], i, j; for(i = 0; i < n; i++){ g.push(0); for(j = g.length - 1; j > 0; j--) g[j] ^= mul(g[j - 1], EXP[i]); }
+    var r = data.concat(Array.apply(null, Array(n)).map(function(){ return 0; }));
+    for(i = 0; i < data.length; i++){ var c = r[i]; if(c) for(j = 1; j < g.length; j++) r[i + j] ^= mul(g[j], c); }
+    return r.slice(data.length);
+  }
+  function bytes(s){ return unescape(encodeURIComponent(s)).split('').map(function(c){ return c.charCodeAt(0); }); }
+  function total(v){ var b = B[v], n = b[1] * b[2]; return n + (b[3] ? b[3] * b[4] : 0); }
+  function words(d, v){
+    var bits = [], put = function(n, l){ for(var i = l - 1; i >= 0; i--) bits.push(n >> i & 1); }, cap = total(v) * 8;
+    put(4, 4); put(d.length, v < 10 ? 8 : 16); d.forEach(function(b){ put(b, 8); }); put(0, Math.min(4, cap - bits.length)); while(bits.length % 8) bits.push(0);
+    var w = []; for(var i = 0; i < bits.length; i += 8) w.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for(i = 0; w.length < cap / 8; i++) w.push(i % 2 ? 17 : 236);
+    var b = B[v], bl = [], at = 0; [[b[1], b[2]], [b[3] || 0, b[4] || 0]].forEach(function(g){ for(var k = 0; k < g[0]; k++){ bl.push(w.slice(at, at + g[1])); at += g[1]; } });
+    var ec = bl.map(function(x){ return ecc(x, b[0]); }), out = [], m = Math.max.apply(null, bl.map(function(x){ return x.length; }));
+    for(i = 0; i < m; i++) bl.forEach(function(x){ if(i < x.length) out.push(x[i]); }); for(i = 0; i < b[0]; i++) ec.forEach(function(x){ out.push(x[i]); });
+    return out;
+  }
+  function bch(n, poly, len){ var r = n << len; while(r.toString(2).length > len) r ^= poly << (r.toString(2).length - len - 1); return n << len | r; }
+  var MASK = [function(r, c){ return (r + c) % 2 === 0; }, function(r){ return r % 2 === 0; }, function(r, c){ return c % 3 === 0; }, function(r, c){ return (r + c) % 3 === 0; }, function(r, c){ return ((r >> 1) + Math.floor(c / 3)) % 2 === 0; }, function(r, c){ return r * c % 2 + r * c % 3 === 0; }, function(r, c){ return (r * c % 2 + r * c % 3) % 2 === 0; }, function(r, c){ return ((r + c) % 2 + r * c % 3) % 2 === 0; }];
+  function matrix(v, w, mask){
+    var n = 17 + 4 * v, m = [], f = [], r, c, i; for(r = 0; r < n; r++){ m.push([]); f.push([]); for(c = 0; c < n; c++){ m[r].push(0); f[r].push(0); } }
+    var set = function(r, c, b){ if(r < 0 || c < 0 || r >= n || c >= n) return; m[r][c] = b ? 1 : 0; f[r][c] = 1; };
+    [[0, 0], [0, n - 7], [n - 7, 0]].forEach(function(p){ for(var a = -1; a < 8; a++) for(var b = -1; b < 8; b++){ var e = Math.max(Math.abs(a - 3), Math.abs(b - 3)); set(p[0] + a, p[1] + b, e !== 2 && e < 4); } });
+    A[v].forEach(function(a){ A[v].forEach(function(b){ if(f[a][b] && !(a === 6 || b === 6)) return; if((a === 6 && (b === 6 || b === n - 7)) || (b === 6 && a === n - 7)) return; for(var y = -2; y < 3; y++) for(var x = -2; x < 3; x++) set(a + y, b + x, Math.max(Math.abs(y), Math.abs(x)) !== 1); }); });
+    for(i = 8; i < n - 8; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    var fm = bch(mask, 1335, 10) ^ 21522, bit = function(i){ return fm >> i & 1; };                  // level M is 00
+    for(i = 0; i < 6; i++) set(i, 8, bit(i)); set(7, 8, bit(6)); set(8, 8, bit(7)); set(8, 7, bit(8)); for(i = 9; i < 15; i++) set(8, 14 - i, bit(i));
+    for(i = 0; i < 8; i++) set(8, n - 1 - i, bit(i)); for(i = 8; i < 15; i++) set(n - 15 + i, 8, bit(i)); set(n - 8, 8, 1);
+    if(v > 6){ var vi = bch(v, 7973, 12); for(i = 0; i < 18; i++){ var q = Math.floor(i / 3), s = n - 11 + i % 3; set(q, s, vi >> i & 1); set(s, q, vi >> i & 1); } }
+    var k = 0, up = true; for(c = n - 1; c > 0; c -= 2){ if(c === 6) c--; for(i = 0; i < n; i++){ r = up ? n - 1 - i : i; for(var d = 0; d < 2; d++){ var cc = c - d; if(f[r][cc]) continue; var b = k < w.length * 8 ? w[k >> 3] >> (7 - (k & 7)) & 1 : 0; k++; m[r][cc] = b ^ (MASK[mask](r, cc) ? 1 : 0); } } up = !up; }
+    return m;
+  }
+  function cost(m){
+    var n = m.length, s = 0, dark = 0, line = function(get){ for(var i = 0; i < n; i++){ var run = 0, last = -1, str = ''; for(var j = 0; j < n; j++){ var b = get(i, j); str += b; if(b === last) run++; else { if(run > 4) s += run - 2; run = 1; last = b; } } if(run > 4) s += run - 2; ['10111010000', '00001011101'].forEach(function(p){ for(var a = str.indexOf(p); a >= 0; a = str.indexOf(p, a + 1)) s += 40; }); } };
+    line(function(i, j){ return m[i][j]; }); line(function(i, j){ return m[j][i]; });
+    for(var r = 0; r < n; r++) for(var c = 0; c < n; c++){ dark += m[r][c]; if(r + 1 < n && c + 1 < n && m[r][c] === m[r + 1][c] && m[r][c] === m[r][c + 1] && m[r][c] === m[r + 1][c + 1]) s += 3; }
+    return s + Math.floor(Math.abs(dark / (n * n) * 100 - 50) / 5) * 10;
+  }
+  function make(text){
+    var d = bytes(text), v = 1; while(v < 21 && 4 + (v < 10 ? 8 : 16) + d.length * 8 > total(v) * 8) v++; if(v > 20) throw new Error('qr-too-long');
+    var w = words(d, v), best = null, low = 1e9; for(var k = 0; k < 8; k++){ var m = matrix(v, w, k), s = cost(m); if(s < low){ low = s; best = m; } } return best;
+  }
+  function draw(ctx, m, x, y, size){ var n = m.length + 8, u = Math.floor(size / n), o = Math.floor((size - u * n) / 2) + 4 * u; ctx.fillStyle = '#fff'; ctx.fillRect(x, y, size, size); ctx.fillStyle = '#000'; m.forEach(function(r, i){ r.forEach(function(b, j){ if(b) ctx.fillRect(x + o + j * u, y + o + i * u, u, u); }); }); }
+  return { make:make, draw:draw };
+})();
+if(typeof module !== 'undefined') module.exports = MMQR;
+
+/* Every text of the member's app: [English, Marathi]. Names of apps, banks and people, and the UPI ID, stay as they are. */
+var MW = {
+ back:['Back','मागे'], theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], close:['Close','बंद करा'], yes:['Yes','होय'], no:['No','नाही'], none:['None','नाही'], again:['Try again','पुन्हा प्रयत्न करा'], goback:['Go back','मागे जा'], copy:['Copy','कॉपी'], copied:['Copied','कॉपी झाले'], saved:['Picture saved. You will find it in Downloads or Photos.','फोटो जतन झाला. तो Downloads किंवा Photos मध्ये दिसेल.'],
+ tHome:['Home','मुख्यपृष्ठ'], tPay:['Pay','पैसे भरा'], tLoan:['Loans','कर्ज'], tHist:['History','इतिहास'], tMe:['Profile','माझी माहिती'],
+ loading:['Loading your records…','तुमची माहिती येत आहे…'], sending:['Sending…','पाठवत आहे…'], opening:['Getting the payment details…','पैसे भरण्याची माहिती येत आहे…'],
+ failT:['Could not load. Your records are safe.','माहिती आली नाही. तुमच्या नोंदी सुरक्षित आहेत.'], failD:['Check the internet and try again.','इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.'],
+ offT:['No internet','इंटरनेट नाही'], offD:['These are the figures from {at}. You can pay and report when you are online again.','ही {at} ची माहिती आहे. इंटरनेट आल्यावर तुम्ही पैसे भरू शकता आणि कळवू शकता.'],
+ stActive:['Active member','सक्रिय सदस्य'], stSusp:['Suspended','निलंबित'],
+ suspT:['Your membership is suspended','तुमचे सदस्यत्व निलंबित आहे'], suspD:['You can still see your records and pay. Please speak to an admin.','तुम्ही तुमच्या नोंदी पाहू शकता आणि पैसे भरू शकता. कृपया ॲडमिनशी बोला.'],
+ dep:['Total deposit','एकूण ठेव'], left:['Loan left to pay','बाकी कर्ज'], byD:['by {d}','{d} पर्यंत'], wasD:['was due {d}','{d} पर्यंत भरायचे होते'], nMonths:['{n} months paid','{n} महिने भरले'], oneMonth:['1 month paid','1 महिना भरला'], noLoan:['No open loan','चालू कर्ज नाही'],
+ notPaid:['Not paid yet','अजून भरले नाही'], paidP:['Paid','भरले'], waitP:['Waiting','प्रतीक्षेत'], monthly:['Monthly contribution, due by {d}','मासिक वर्गणी, {d} पर्यंत भरा'], payN:['Pay {a}','{a} भरा'], owed:['Earlier months unpaid: {m}','मागील बाकी महिने: {m}'], penOwed:['Penalties unpaid: {a}','बाकी दंड: {a}'], allPaid:['Nothing to pay. The next {a} is for {m}.','काहीही बाकी नाही. पुढचे {a} {m} साठी आहेत.'], payDue:['Pay what is due','बाकी रक्कम भरा'],
+ yourLoan:['Your loan','तुमचे कर्ज'], paidBack:['{a} of {b} paid back','{b} पैकी {a} परत केले'], payBack:['Pay back loan','कर्ज परत करा'],
+ canDo:['What you can do now','सध्या तुम्ही काय करू शकता'], newLoan:['Take a new loan','नवीन कर्ज घेणे'], beG:['Be a guarantor','जामीनदार होणे'], askLoan:['Ask for a loan','कर्जासाठी विनंती करा'],
+ lastPay:['Last payment','शेवटचे पैसे भरले'], cLoan:['loan','कर्ज'], cPen:['penalty','दंड'], asOf:['As of {at}','{at} पर्यंतची माहिती'], update:['Update','नवीन माहिती घ्या'], firstPay:['Your first payment will appear here.','तुमची पहिली रक्कम इथे दिसेल.'],
+ wReq:['Your loan request is still open','तुमची कर्जाची विनंती अजून चालू आहे'], wLoan:['Return this loan first','आधी हे कर्ज परत करा'], wSusp:['Your membership is suspended','तुमचे सदस्यत्व निलंबित आहे'], wArr:['Pay the earlier months first','आधी मागील बाकी महिने भरा'], wPen:['Pay the penalties first','आधी दंड भरा'], wBan:['After an overdue loan, no new loan before {d}','थकीत कर्जानंतर {d} आधी नवीन कर्ज नाही'], wNew:['From {d}, after 6 months as a member','सदस्यत्वाला 6 महिने झाल्यावर, {d} पासून'], wMon:['You closed a loan this month. You can ask again from {d}','या महिन्यात तुम्ही एक कर्ज फेडले. {d} पासून पुन्हा विनंती करू शकता'], wAdm:['Please ask an admin','कृपया ॲडमिनला विचारा'],
+ bdT:['HAPPY BIRTHDAY, {n}','वाढदिवसाच्या हार्दिक शुभेच्छा, {n}'], bd1:['Wishing you good health, happiness and a year full of success. Thank you for being a valued part of our WITH US family.','तुम्हाला उत्तम आरोग्य, आनंद आणि यशाने भरलेले वर्ष लाभो. आमच्या WITH US परिवाराचा महत्त्वाचा भाग असल्याबद्दल धन्यवाद.'], bd2:['With warm wishes, all members of WITH US Society','मनःपूर्वक शुभेच्छांसह, WITH US सोसायटीचे सर्व सदस्य'], share:['Share','शेअर करा'],
+ gnT:['Your guarantor can see your open loan','तुमचे जामीनदार तुमचे चालू कर्ज पाहू शकतात'], gnD:['{n} can see your name, the loan amount, the return date and whether the loan is on time, until the loan is closed. Nothing else is shown.','{n} यांना तुमचे नाव, कर्जाची रक्कम, परत करण्याची तारीख आणि कर्ज वेळेवर आहे का हे दिसते, कर्ज पूर्ण फेडेपर्यंत. बाकी काहीही दिसत नाही.'], ok:['I have read this','मी हे वाचले'],
+ // waiting, rejected, unfinished, unsent
+ unT:['Did you finish this payment?','हे पेमेंट पूर्ण झाले का?'], unD:['You started to pay {a} for {w} on {d}.','{w} साठी {a} भरायला तुम्ही {d} रोजी सुरुवात केली होती.'], unA:['Answer now','आता सांगा'],
+ nsT:['Not sent yet','अजून पाठवले नाही'], nsD:['Your report of {a} for {w} is saved on this phone. Send it when you have internet.','{w} साठी {a} भरल्याची माहिती या फोनवर जतन आहे. इंटरनेट आल्यावर ती पाठवा.'], nsB:['Send again','पुन्हा पाठवा'], nsX:['Delete it','काढून टाका'], nsErr:['It could not be sent: {e}','पाठवता आले नाही: {e}'],
+ rjP:['Not confirmed','खात्री झाली नाही'], rjNF:['The admin did not find this money in the bank.','ॲडमिनला हे पैसे बँकेत दिसले नाहीत.'], rjAM:['The amount in the bank is different.','बँकेतील रक्कम वेगळी आहे.'], rjRE:['This payment had already been recorded.','हे पेमेंट आधीच नोंदवले होते.'], rjTW:['This report was sent twice.','ही माहिती दोनदा पाठवली होती.'], rjOT:['The admin could not confirm this payment.','ॲडमिनला या पेमेंटची खात्री करता आली नाही.'], rjOn:['You reported','तुम्ही कळवले'], ref:['UPI reference','UPI संदर्भ क्रमांक'], bref:['Bank reference','बँक संदर्भ क्रमांक'], noRef:['Not given','दिला नाही'], rjBy:['Checked by','तपासणारे'], rjHelp:['Check in your UPI app or bank that the payment was successful. Your deposit has not changed.','पेमेंट यशस्वी झाले का ते तुमच्या UPI ॲपमध्ये किंवा बँकेत तपासा. तुमची ठेव बदललेली नाही.'], rjFix:['Correct and send again','दुरुस्त करून पुन्हा पाठवा'], rjNo:['I did not pay','मी पैसे भरले नाहीत'], rjOk:['I have read this','मी हे वाचले'],
+ // pay
+ sCon:['Contribution','वर्गणी'], sLoan:['Loan','कर्ज'], what:['What you are paying','तुम्ही काय भरत आहात'], dueBy:['Due by {d}','{d} पर्यंत भरा'], late:['Was due by {d}','{d} पर्यंत भरायचे होते'], waitS:['Reported, waiting for an admin','कळवले आहे, ॲडमिन तपासतील'], early:['Earlier months unpaid','मागील बाकी महिने'], pens:['Penalties','दंड'], penS:['You can pay all or part','पूर्ण किंवा थोडा दंड भरू शकता'], penA:['How much of the penalties','दंडापैकी किती रक्कम'], total:['Total to pay','एकूण भरायचे'], noExtra:['There is no extra charge. You can pay on any day. Do not wait for the last one, in case a payment fails.','कोणतेही जादा शुल्क नाही. तुम्ही कोणत्याही दिवशी पैसे भरू शकता. शेवटच्या दिवसाची वाट पाहू नका, कारण पेमेंट अयशस्वी होऊ शकते.'], cont:['Continue with {a}','{a} भरण्यासाठी पुढे जा'], already:['I have already paid this','हे पैसे मी आधीच भरले'], nothing:['Nothing to pay now','आता काहीही भरायचे नाही'],
+ oldest:['The oldest unpaid month is always paid first.','सर्वात जुना बाकी महिना नेहमी आधी भरला जातो.'], noLoanPay:['You have no loan to pay back.','परत करायचे कोणतेही कर्ज नाही.'], loanN:['Loan {id}','कर्ज {id}'], all:['Everything','पूर्ण रक्कम'], allS:['Closes the loan','कर्ज पूर्ण फिटेल'], some:['Another amount','दुसरी रक्कम'], someS:['Part of the loan','कर्जाचा काही भाग'], nowAmt:['Amount to pay now','आता भरायची रक्कम'], leftNow:['Left now','सध्या बाकी'], leftAfter:['Left after this payment','यानंतर बाकी'], ret:['Return date','परत करण्याची तारीख'], earlyT:['Paying early costs nothing more','लवकर परत केल्यास जादा खर्च नाही'], earlyD:['The extra {a} stays the same. Return everything by {d} to avoid another {a}.','जादा आकार {a} तेवढाच राहतो. आणखी {a} टाळण्यासाठी {d} पर्यंत सर्व परत करा.'], waitLoan:['You have reported {a}, which is still waiting. You can pay up to {b} more.','तुम्ही कळवलेले {a} तपासणीसाठी आहेत. तुम्ही आणखी {b} पर्यंत भरू शकता.'], lateIn:['This includes the late extra of {a}.','यात उशिराचा जादा आकार {a} धरला आहे.'], heldN:['You reported a repayment in time. No late extra is added until an admin has checked it.','तुम्ही वेळेत परतफेड कळवली आहे. ॲडमिनने तपासेपर्यंत उशिराचा जादा आकार धरला जाणार नाही.'],
+ newT:['New {k} since {d}','{d} पासून नवीन {k}'], newUpi:['UPI ID','UPI आयडी'], newUpiN:['UPI ID and name','UPI आयडी आणि नाव'], newBank:['bank account','बँक खाते'], newD:['Do not use an old QR picture or a saved contact.','जुना QR फोटो किंवा जतन केलेला संपर्क वापरू नका.'],
+ paT:['Payments are paused. Please wait for the admins.','पैसे भरणे सध्या थांबवले आहे. कृपया ॲडमिनची वाट पहा.'], paD:['Do not pay to a saved QR picture, UPI ID or bank account.','जतन केलेल्या QR फोटोवर, UPI आयडीवर किंवा बँक खात्यावर पैसे पाठवू नका.'], dueT:['What is due','काय बाकी आहे'], dueByL:['Due by','शेवटची तारीख'], didT:['Did you already pay?','तुम्ही आधीच पैसे भरले का?'], didD:['Do not pay again. Report it, and an admin will check the bank.','पुन्हा पैसे भरू नका. कळवा, ॲडमिन बँकेत तपासतील.'], rep:['Report a payment','पैसे भरल्याचे कळवा'], still:['You can still see your records.','तुम्ही तुमच्या नोंदी पाहू शकता.'],
+ noDet:['The admins have not entered the payment details yet. Please ask an admin how to pay.','ॲडमिनने पैसे भरण्याची माहिती अजून टाकलेली नाही. कसे भरायचे ते ॲडमिनला विचारा.'],
+ forW:['For','कशासाठी'], nameS:['Name you should see','हे नाव दिसले पाहिजे'], nameSm:['Receives money for WITH US Society','WITH US सोसायटीसाठी पैसे स्वीकारतात'], bG:['Pay with GPay','GPay ने भरा'], bP:['Pay with PhonePe','PhonePe ने भरा'], bO:['Other UPI app','दुसरे UPI ॲप'], hint:['The UPI ID, amount and note are filled in. Check the name before you enter your UPI PIN.','UPI आयडी, रक्कम आणि नोंद आधीच भरलेली असते. UPI PIN टाकण्याआधी नाव तपासा.'], alt:['If a button does not work','बटण चालले नाही तर'], qSave:['Save QR picture','QR फोटो जतन करा'], qShare:['Share QR','QR शेअर करा'], qHow:['Save it, open your UPI app, tap Scan and choose the picture.','फोटो जतन करा, UPI ॲप उघडा, Scan दाबा आणि हा फोटो निवडा.'], orCopy:['Or copy the UPI ID','किंवा UPI आयडी कॉपी करा'], upi:['UPI ID','UPI आयडी'], amount:['Amount','रक्कम'], note:['Note','नोंद'], neft:['Bank transfer (NEFT) instead','त्याऐवजी बँक ट्रान्सफर (NEFT)'], paid:['I have paid','मी पैसे भरले'], toN:['{a} to {n}','{n} यांना {a}'],
+ q1:['Save the QR picture.','QR फोटो जतन करा.'], q2:['Open your UPI app, tap {!s}, then choose the picture from your photos.','तुमचे UPI ॲप उघडा, {!s} दाबा आणि फोटोंमधून हा फोटो निवडा.'], q3:['Check the name and {a}, then pay.','नाव आणि {a} तपासा, मग पैसे भरा.'], q4:['Come back here and tap {!s}.','इथे परत या आणि {!s} दाबा.'], qc:['Scan this with the UPI app on your phone.','तुमच्या फोनमधील UPI ॲपने हा QR स्कॅन करा.'],
+ c1:['Copy the UPI ID.','UPI आयडी कॉपी करा.'], c2:['Open your UPI app, choose to pay a {!s}, and paste it.','तुमचे UPI ॲप उघडा, {!s} वर पैसे पाठवण्याचा पर्याय निवडा आणि आयडी पेस्ट करा.'], c3:['Check that the name is {!s}.','नाव {!s} आहे ना ते तपासा.'], c4:['Type {a}, paste the note and pay.','{a} टाका, नोंद पेस्ट करा आणि पैसे भरा.'],
+ qrDate:['Made on {d}','{d} रोजी तयार केले'], qrOnce:['Use once only','फक्त एकदाच वापरा'],
+ bigT:['More than ₹1,00,000','₹1,00,000 पेक्षा जास्त'], bigD:['UPI usually allows only ₹1,00,000 in 24 hours. You can pay {a} in one of these ways.','UPI ने साधारणपणे 24 तासांत फक्त ₹1,00,000 पाठवता येतात. {a} तुम्ही यापैकी एका पद्धतीने भरू शकता.'], bigB:['Bank transfer (NEFT)','बँक ट्रान्सफर (NEFT)'], bigBs:['The whole amount in one payment','पूर्ण रक्कम एकाच वेळी'], bigU:['Two UPI payments on two days','दोन दिवशी दोन UPI पेमेंट'], bigUs:['₹1,00,000 today and {a} tomorrow. Report each one.','आज ₹1,00,000 आणि उद्या {a}. प्रत्येक पेमेंट कळवा.'],
+ bkT:['Pay {a} by bank','बँकेतून {a} भरा'], bkN:['Your bank should show {n}','तुमच्या बँकेत {n} हे नाव दिसले पाहिजे'], bkD:['This account receives money for WITH US Society. If you see any other name, stop and call an admin.','या खात्यात WITH US सोसायटीचे पैसे जमा होतात. दुसरे नाव दिसल्यास थांबा आणि ॲडमिनला फोन करा.'], bkS:['UPI apps show the same name.','UPI ॲपमध्येही हेच नाव दिसते.'], bkO:['UPI apps show another name: {n}.','UPI ॲपमध्ये वेगळे नाव दिसते: {n}.'], holder:['Account holder','खातेदार'], accNo:['Account number','खाते क्रमांक'], bank:['Bank','बँक'], accT:['Account type','खात्याचा प्रकार'], Savings:['Savings','बचत (Savings)'], Current:['Current','चालू (Current)'], b1:['Add this account as a payee in your bank’s app.','तुमच्या बँकेच्या ॲपमध्ये हे खाते payee म्हणून जोडा.'], b2:['Check the name that your bank shows.','बँकेत दिसणारे नाव तपासा.'], b3:['Choose {!s} and send {a}.','{!s} निवडा आणि {a} पाठवा.'],
+ rtT:['Did the payment go through?','पेमेंट पूर्ण झाले का?'], rtD:['Look in {app} for {a} paid to {n}.','{app} मध्ये {n} यांना {a} गेले का ते पहा.'], rtDx:['Look in {app} for the payment of {a}.','{app} मध्ये {a} चे पेमेंट पहा.'], rtY:['Yes, it was successful','होय, यशस्वी झाले'], rtN:['No, it failed','नाही, अयशस्वी झाले'], rtU:['I am not sure','मला खात्री नाही'], rtNot:['I did not pay','मी पैसे भरले नाहीत'], rtW:['Not sure? Check {app} or your bank balance first. {!b}','खात्री नाही? आधी {app} किंवा बँकेतील शिल्लक तपासा. {!b}'], twice:['Do not pay twice.','दोनदा पैसे भरू नका.'], yourApp:['your UPI app','तुमचे UPI ॲप'], yourBank:['your bank’s app','तुमच्या बँकेचे ॲप'], nsHome:['This payment stays on Home as a reminder. Check it before you pay again.','आठवण म्हणून हे पेमेंट मुख्यपृष्ठावर राहील. पुन्हा भरण्याआधी तपासा.'],
+ chT:['The {k} for payments has just changed','पैसे भरण्याचे {k} नुकतेच बदलले आहे'], chP:['Payments have just been paused','पैसे भरणे नुकतेच थांबवले आहे'], chS:['You were shown the old one.','तुम्हाला जुनी माहिती दाखवली होती.'], chQ:['Did you already pay {a}?','तुम्ही {a} आधीच भरले का?'], chD:['If you paid to the old ID, your money is safe. Report it as usual and {!b}.','जुन्या आयडीवर पैसे भरले असतील, तर ते सुरक्षित आहेत. नेहमीप्रमाणे कळवा आणि {!b}.'], chDb:['do not pay again','पुन्हा पैसे भरू नका'], chDp:['Report it as usual and {!b}. An admin will check the bank.','नेहमीप्रमाणे कळवा आणि {!b}. ॲडमिन बँकेत तपासतील.'], chY:['Yes, I have paid','होय, मी पैसे भरले'], chN:['No, pay to the new one','नाही, नवीन माहितीवर भरतो'], chNo:['No, I have not paid','नाही, मी भरले नाहीत'], chH:['Not sure? Look in {app} under History before you do anything else.','खात्री नाही? आधी {app} मधील History पहा.'],
+ faT:['The payment failed','पेमेंट अयशस्वी झाले'], faP:['Still to pay','अजून बाकी'], faD:['You told us that the payment failed. Nothing has been recorded.','पेमेंट अयशस्वी झाल्याचे तुम्ही कळवले. काहीही नोंदवलेले नाही.'], faW:['What to do','आता काय करायचे'], fa1:['Look in {app}. If it says {!f}, no money was sent to the society.','{app} मध्ये पहा. तिथे {!f} दिसत असेल, तर सोसायटीला पैसे गेलेले नाहीत.'], fa2:['You can try again now. If the button did not work, use the QR picture or copy the UPI ID.','तुम्ही आता पुन्हा प्रयत्न करू शकता. बटण चालले नसेल, तर QR फोटो वापरा किंवा UPI आयडी कॉपी करा.'], fa3:['If it fails again, try the next day. Do not wait for the last day.','पुन्हा अयशस्वी झाले, तर दुसऱ्या दिवशी प्रयत्न करा. शेवटच्या दिवसाची वाट पाहू नका.'], faY:['Why did it fail?','पेमेंट का अयशस्वी झाले?'], faYd:['This app cannot see the reason. {app} may show it. One possible reason is that the receiving bank takes only a limited number of UPI payments a day.','या ॲपला कारण दिसत नाही. {app} मध्ये ते दिसू शकते. एक शक्यता अशी: पैसे घेणारी बँक एका दिवसात ठरावीक संख्येपर्यंतच UPI पेमेंट स्वीकारते.'], faM:['It says Pending, or money left your account?','Pending दिसते, किंवा खात्यातून पैसे गेले?'], faMd:['Do not pay again yet. Wait until {app} shows Success or Failed. Your bank must return the money of a failed payment.','लगेच पुन्हा पैसे भरू नका. {app} मध्ये Success किंवा Failed दिसेपर्यंत थांबा. अयशस्वी पेमेंटचे पैसे बँकेने परत केलेच पाहिजेत.'], faA:['Try again now','आता पुन्हा प्रयत्न करा'], faL:['Pay later','नंतर भरा'],
+ rpT:['Report your payment','पैसे भरल्याचे कळवा'], rpFix:['Correct your report','माहिती दुरुस्त करा'], rpU:['Paid by UPI','UPI ने भरले'], rpUt:['Paid by UPI to','UPI ने कोणाला'], rpB:['Paid by bank transfer','बँक ट्रान्सफरने भरले'], rpBt:['Paid by bank transfer to','बँक ट्रान्सफरने कोणाला'], rpA:['Amount you paid','भरलेली रक्कम'], rpD:['Date you paid','पैसे भरल्याची तारीख'], rpR:['UPI reference number (12 digits)','UPI संदर्भ क्रमांक (12 अंक)'], rpRs:['In {app}: open History, tap this payment and copy the UTR number.','{app} मध्ये History उघडा, हे पेमेंट निवडा आणि UTR क्रमांक कॉपी करा.'], rpBr:['Bank reference (UTR)','बँक संदर्भ क्रमांक (UTR)'], rpBs:['Letters and numbers. Your bank’s app shows it with the transfer.','अक्षरे आणि अंक. बँकेच्या ॲपमध्ये ट्रान्सफरसोबत दिसतो.'], rpNo:['I cannot find the number','मला क्रमांक सापडत नाही'], rpYes:['I have the number','माझ्याकडे क्रमांक आहे'], rpNoD:['You can send it without the number. An admin then checks it by hand, which takes longer.','क्रमांकाशिवाय पाठवू शकता. मग ॲडमिन हाताने तपासतील, त्याला जास्त वेळ लागेल.'], rpHelp:['With this number, an admin can find your payment quickly.','या क्रमांकाने ॲडमिनला तुमचे पेमेंट लवकर सापडते.'], rpSend:['Send to admin','ॲडमिनला पाठवा'], rpSave:['Save the correction','दुरुस्ती जतन करा'], toBank:['I paid by bank transfer instead','मी बँक ट्रान्सफरने भरले'], toUpi:['I paid by UPI instead','मी UPI ने भरले'],
+ wtT:['Payment sent for checking','तपासणीसाठी पाठवले'], wt1:['You reported it','तुम्ही कळवले'], wt2:['An admin checks the bank','ॲडमिन बँकेत तपासतील'], wt2s:['Usually within a day or two','साधारण एक-दोन दिवसांत'], wt3:['Your deposit is updated','तुमची ठेव वाढेल'], wt3l:['Your loan is updated','तुमच्या कर्जाची नोंद होईल'], wt3p:['Your penalty is updated','तुमच्या दंडाची नोंद होईल'], wt3s:['You will find the receipt in History','पावती इतिहासात दिसेल'], depNow:['Deposit now','सध्याची ठेव'], after:['After confirmation','खात्री झाल्यावर'], wtN:['Please do not pay again','कृपया पुन्हा पैसे भरू नका'], wtD:['Your payment date is saved. You will not be late because an admin checks it later.','तुम्ही पैसे भरल्याची तारीख नोंदवली आहे. तपासणीला वेळ लागला तरी उशीर धरला जाणार नाही.'], wtE:['Correct or cancel this report','माहिती दुरुस्त करा किंवा रद्द करा'], toHome:['Back to home','मुख्यपृष्ठावर जा'], open:['See this report','ही माहिती पहा'], wdQ:['Cancel this report?','ही माहिती रद्द करायची?'], wdD:['Only do this if you did not pay. If you paid, correct the report instead.','पैसे भरले नसतील तरच रद्द करा. भरले असतील तर माहिती दुरुस्त करा.'], wdY:['Cancel the report','माहिती रद्द करा'], wdN:['Keep it','राहू द्या'], fixB:['Correct it','दुरुस्त करा'], wdOk:['The report is cancelled','माहिती रद्द झाली'], fixOk:['The correction is saved','दुरुस्ती जतन झाली'],
+ // loans
+ daysL:['{n} days left','{n} दिवस बाकी'], day1:['1 day left','1 दिवस बाकी'], today:['Due today','आज शेवटची तारीख'], past:['Past the return date','तारीख उलटली'], over:['Overdue','थकीत'], onTime:['On time','वेळेवर'], leftBy:['left to pay by {d}','{d} पर्यंत भरायचे बाकी'], leftWas:['left to pay, was due {d}','बाकी, {d} पर्यंत भरायचे होते'], taken:['Loan taken on {d}','{d} रोजी घेतलेले कर्ज'], extra:['Extra amount','जादा आकार'], lateX:['Late extra','उशिराचा जादा आकार'], toRet:['Total to return','एकूण परत करायचे'], pBack:['Paid back','परत केले'], guar:['Guarantor','जामीनदार'], guars:['Guarantors','जामीनदार'], canSee:['Can see this loan until it is closed','कर्ज फिटेपर्यंत हे कर्ज पाहू शकतात'], reps:['Repayments','परतफेड'], youG:['You are a guarantor for','तुम्ही यांचे जामीनदार आहात'], retD:['Return date {d}','परत करण्याची तारीख {d}'], closed:['Closed loans','फिटलेली कर्जे'], closedOn:['Closed on {d}','{d} रोजी फिटले'], noLoans:['You have no loan.','तुमचे कोणतेही कर्ज नाही.'],
+ rqT:['My loan request','माझी कर्जाची विनंती'], rqC:['Loan request','कर्जाची विनंती'], rqOpen:['See my request','माझी विनंती पहा'], sWG:['Waiting for guarantor','जामीनदारांची प्रतीक्षा'], sWA:['With the admins','ॲडमिनकडे'], sAC:['Accepted','मंजूर'], sGV:['Money given','पैसे दिले'], sRJ:['Not accepted','मंजूर झाले नाही'], sCA:['Cancelled','रद्द'], l1:['You sent the request','तुम्ही विनंती पाठवली'], l2:['{n} answers','{n} उत्तर देतील'], l2s:['Not answered yet','अजून उत्तर नाही'], l2y:['{n} agreed','{n} यांनी होकार दिला'], l2n:['{n} is not your guarantor','{n} तुमचे जामीनदार नाहीत'], l2nS:['Please name somebody else','कृपया दुसऱ्याचे नाव द्या'], l3:['An admin decides','ॲडमिन निर्णय घेतील'], l3s:['After your guarantor agrees','जामीनदारांनी होकार दिल्यावर'], l3a:['Usually within a few days','साधारण काही दिवसांत'], l3y:['{n} accepted it','{n} यांनी मंजूर केली'], l4:['You receive the money','तुम्हाला पैसे मिळतील'], l4s:['The loan then appears under Loans','मग कर्ज "कर्ज" मध्ये दिसेल'], l4a:['An admin sends it to your bank account','ॲडमिन तुमच्या बँक खात्यात पाठवतील'], remind:['Remind {n} on WhatsApp','WhatsApp वर {n} यांना आठवण करा'], remD:['The app sends no messages itself. The message says only that you named him, without the amount.','हे ॲप स्वतः संदेश पाठवत नाही. संदेशात फक्त तुम्ही नाव दिल्याचे असते, रक्कम नसते.'], remM:['Hello {g}, I have named you as my guarantor in the WITH US Society app. Please open the app and answer, or speak to an admin. {n}','नमस्कार {g}, WITH US सोसायटी ॲपमध्ये मी तुमचे नाव जामीनदार म्हणून दिले आहे. कृपया ॲप उघडून उत्तर द्या किंवा ॲडमिनशी बोला. {n}'], change:['Change','बदल करा'], cancelR:['Cancel request','विनंती रद्द करा'], d3:['No answer after 3 days?','3 दिवसांत उत्तर नाही?'], d3d:['Check the number with him, or name somebody else.','त्यांच्याकडून क्रमांक तपासून घ्या किंवा दुसऱ्याचे नाव द्या.'], youRet:['You return','तुम्ही परत कराल'], ifGiven:['If the money is given in {m}','{m} मध्ये पैसे दिले तर'], acN:['To change or cancel now, speak to an admin.','आता बदल किंवा रद्द करण्यासाठी ॲडमिनशी बोला.'], asked:['You asked','तुम्ही विचारले'], decided:['Decided','निर्णय'], rjNote:['Nothing has changed in your records','तुमच्या नोंदी बदललेल्या नाहीत'], rjFree:['Your guarantor is free again.','तुमचे जामीनदार पुन्हा मोकळे आहेत.'], newReq:['Send a new request','नवीन विनंती पाठवा'], exp:['Nobody answered for 30 days, so the request was closed.','30 दिवस उत्तर न आल्याने विनंती बंद झाली.'], byYou:['You cancelled this request.','तुम्ही ही विनंती रद्द केली.'], byAdm:['An admin cancelled this request.','ॲडमिनने ही विनंती रद्द केली.'], cxQ:['Cancel your loan request?','कर्जाची विनंती रद्द करायची?'], cxD:['Your guarantor is then free again. You can send a new request later.','मग तुमचे जामीनदार मोकळे होतील. तुम्ही नंतर नवीन विनंती पाठवू शकता.'], cxOk:['The request is cancelled','विनंती रद्द झाली'],
+ aT:['Ask for a loan','कर्जासाठी विनंती'], aCh:['Change your request','विनंती बदला'], retN:['Return {a}','{a} परत करायचे'], g0:['no guarantor','जामीनदार नाही'], g1:['1 guarantor','1 जामीनदार'], g2:['2 guarantors','2 जामीनदार'], aNew:['You can ask after {n} as a member, from {d}','सदस्यत्वाला {n} झाल्यावर, {d} पासून विनंती करू शकता'], y1:['6 months','6 महिने'], yN:['{n} years','{n} वर्षे'], aFull:['Full for this month. You can ask again from {d}','या महिन्याची मर्यादा पूर्ण झाली. {d} पासून पुन्हा विचारा'], aNo:['Not possible now','सध्या शक्य नाही'], youGet:['You receive','तुम्हाला मिळतील'], prom:['This is a request, not a promise','ही विनंती आहे, हमी नाही'], promD:['An admin decides, and also checks the money available.','ॲडमिन निर्णय घेतात आणि उपलब्ध पैसेही तपासतात.'],
+ gT:['Name your guarantor','जामीनदाराचे नाव द्या'], gTs:['Name your 2 guarantors','2 जामीनदारांची नावे द्या'], gI:['Speak to him first. He must be a member, and must agree before an admin decides. He answers in his app, or an admin records his answer.','आधी त्यांच्याशी बोला. ते सदस्य असले पाहिजेत आणि ॲडमिनच्या निर्णयाआधी त्यांनी होकार दिला पाहिजे. ते ॲपमध्ये उत्तर देतात किंवा ॲडमिन त्यांचे उत्तर नोंदवतात.'], gName:['His or her name','त्यांचे नाव'], gMob:['Mobile number','मोबाईल क्रमांक'], gMobS:['The app does not show whose number it is. Please check it yourself.','हा क्रमांक कोणाचा आहे ते ॲप दाखवत नाही. कृपया स्वतः तपासा.'], gN:['Guarantor {n}','जामीनदार {n}'], gSee:['What a guarantor will see','जामीनदाराला काय दिसेल'], gSeeD:['Your name, {a}, the return date and whether the loan is on time, until the loan is closed.','तुमचे नाव, {a}, परत करण्याची तारीख आणि कर्ज वेळेवर आहे का, कर्ज फिटेपर्यंत.'], gAgree:['I agree that he or she can see this','हे त्यांना दिसण्यास माझी संमती आहे'], sendR:['Send my request','माझी विनंती पाठवा'], rqSent:['Your request has been sent','तुमची विनंती पाठवली'],
+ qT:['Will you be a guarantor?','तुम्ही जामीनदार व्हाल का?'], qC:['{n} asks you to be a guarantor','{n} तुम्हाला जामीनदार होण्याची विनंती करतात'], qCs:['Please answer yes or no.','कृपया हो किंवा नाही सांगा.'], qB:['See and answer','पहा आणि उत्तर द्या'], qA:['{n} asks you','{n} विचारतात'], lAmt:['Loan','कर्ज'], qRet:['To be returned','परत करायची रक्कम'], qM:['What it means for you','तुमच्यासाठी याचा अर्थ'], qMd:['If {n} does not return the loan, the society first uses the deposit of {n}. What is still missing can be taken from your deposit.','{n} यांनी कर्ज परत केले नाही, तर सोसायटी आधी {n} यांची ठेव वापरते. तरीही कमी पडलेली रक्कम तुमच्या ठेवीतून घेतली जाऊ शकते.'], q1a:['You can be a guarantor for one loan at a time.','एका वेळी एकाच कर्जासाठी जामीनदार होता येते.'], q2a:['You can take back your yes until an admin accepts the request.','ॲडमिन विनंती मंजूर करेपर्यंत तुम्ही होकार मागे घेऊ शकता.'], q3a:['If you say no, {n} sees only that you are not the guarantor, without a reason.','तुम्ही नाही म्हटल्यास {n} यांना फक्त तुम्ही जामीनदार नाही एवढेच दिसते, कारण दिसत नाही.'], qY:['Yes, I agree','होय, मी तयार आहे'], qYd:['You agreed','तुम्ही होकार दिला'], qRec:['Recorded by {n} on {d}','{n} यांनी {d} रोजी नोंदवले'], qTB:['Take back my yes','माझा होकार मागे घ्या'], qOkY:['Your yes is saved','तुमचा होकार नोंदवला'], qOkN:['Your no is saved','तुमचा नकार नोंदवला'], qSure:['Say no to {n}?','{n} यांना नाही म्हणायचे?'],
+ // history, profile
+ hAll:['All','सर्व'], hC:['Contributions','वर्गणी'], hL:['Loan','कर्ज'], hP:['Penalties','दंड'], hCy:['Contributions in {y}','{y} मधील वर्गणी'], hLy:['Loan paid back in {y}','{y} मध्ये परत केलेले कर्ज'], hPy:['Penalties paid in {y}','{y} मध्ये भरलेला दंड'], hMore:['Show earlier payments','आधीची पेमेंट दाखवा'], hLr:['Loan repayment','कर्ज परतफेड'], hPm:['Penalty','दंड'], old:['Old register','जुनी नोंदवही'],
+ rcC:['Contribution receipt {no}','वर्गणी पावती {no}'], rcL:['Repayment receipt {no}','परतफेडीची पावती {no}'], rcP:['Penalty receipt {no}','दंड पावती {no}'], rcO:['From the old register','जुन्या नोंदवहीतून'], since:['Member since {y}','{y} पासून सदस्य'], mPaid:['Month paid','भरलेला महिना'], msPaid:['Months paid','भरलेले महिने'], pOn:['Paid on','पैसे भरले'], dAfter:['Deposit after','त्यानंतरची ठेव'], lLeft:['Loan left now','सध्या बाकी कर्ज'], owedS:['Still owed','अजून बाकी'], nothingS:['Nothing','काही नाही'], conf:['Confirmed by','खात्री करणारे'], sPic:['Share as picture','फोटो म्हणून शेअर करा'], sTxt:['Copy text','मजकूर कॉपी करा'], Bank:['Bank transfer','बँक ट्रान्सफर'], UPI:['UPI','UPI'],
+ mob:['Mobile','मोबाईल'], dob:['Date of birth','जन्मतारीख'], join:['Member since','सदस्यत्व सुरू'], pinBy:['PIN set by an admin','ॲडमिनने PIN दिला'], wrongD:['Is something wrong? Ask an admin to correct it.','काही चुकीचे आहे का? ॲडमिनला दुरुस्त करायला सांगा.'], phones:['My signed-in phones ({n})','माझे साइन इन असलेले फोन ({n})'], needPin:['I need a new PIN','मला नवीन PIN हवा'], rules:['Society rules','सोसायटीचे नियम'], inst:['How to install the app','ॲप कसे घ्यायचे'], sw:['Switch account','खाते बदला'], swS:['For admins: open the admin app','ॲडमिनसाठी: ॲडमिन ॲप उघडा'], out:['Sign out','साइन आउट'], outQ:['Sign out on this phone?','या फोनवरून साइन आउट करायचे?'], outD:['The saved figures are removed from this phone. To sign in again, you need your mobile number and PIN.','या फोनवरील जतन केलेली माहिती काढली जाईल. पुन्हा साइन इन करण्यासाठी मोबाईल क्रमांक आणि PIN लागेल.'], outU:['A report on this phone has not been sent yet. It will be deleted.','या फोनवरील एक माहिती अजून पाठवलेली नाही. ती काढली जाईल.'],
+ phT:['My signed-in phones','माझे साइन इन असलेले फोन'], phMe:['This phone','हा फोन'], phL:['Last used {d}','शेवटचा वापर {d}'], phS:['Signed in on {d}','{d} रोजी साइन इन'], phO:['Sign out the other phones','बाकी फोन साइन आउट करा'], phD:['Do you see a phone that is not yours? Sign it out, and ask an admin for a new PIN.','तुमचा नसलेला फोन दिसतो का? तो साइन आउट करा आणि ॲडमिनकडून नवीन PIN घ्या.'], phOk:['The other phones are signed out','बाकी फोन साइन आउट झाले'], Android:['Android phone','Android फोन'], iPhone:['iPhone','iPhone'], Computer:['Computer','संगणक'], Phone:['Phone','फोन'],
+ pnT:['Your PIN','तुमचा PIN'], pnF:['Forgot your PIN?','PIN विसरलात?'], pn1:['Call or meet an admin you know.','तुमच्या ओळखीच्या ॲडमिनला फोन करा किंवा भेटा.'], pn2:['The admin checks that it is really you.','तुम्हीच आहात याची ॲडमिन खात्री करतात.'], pn3:['He tells you your PIN, or sets a new one.','ते तुमचा PIN सांगतात किंवा नवीन PIN देतात.'], pn4:['Sign in with the PIN he tells you.','त्यांनी सांगितलेल्या PIN ने साइन इन करा.'], pnK:['Keep your PIN to yourself','तुमचा PIN कोणालाही सांगू नका'], pnKd:['Only you and the admins can know it. If you think somebody else does, ask for a new one. It is different from your UPI PIN.','तो फक्त तुम्हाला आणि ॲडमिनना माहीत असू शकतो. दुसऱ्या कोणाला माहीत झाला असे वाटल्यास नवीन PIN मागा. हा तुमच्या UPI PIN पेक्षा वेगळा आहे.'], pnN:['Does somebody else know it?','दुसऱ्या कोणाला माहीत झाला आहे का?'], pnNd:['Ask an admin for a new one. The old PIN stops working, and you are signed out on all phones.','ॲडमिनकडून नवीन PIN घ्या. जुना PIN बंद होतो आणि तुम्ही सर्व फोनवरून साइन आउट होता.'],
+ ruT:['Society rules','सोसायटीचे नियम'], ru1:['Contributions','वर्गणी'], ru1d:['{a} every month, by the last day of the month. The date the money reaches the bank decides.','दर महिन्याला {a}, महिन्याच्या शेवटच्या दिवसापर्यंत. पैसे बँकेत पोहोचल्याची तारीख धरली जाते.'], ru2:['Loans','कर्ज'], ru2d:['{a}: return {b} within {m} months, member for at least {y}, {g}.','{a}: {m} महिन्यांत {b} परत, किमान {y} सदस्यत्व, {g}.'], ru3:['Returning a loan','कर्ज परत करणे'], ru3d:['The return date is always the 15th. After it, a late extra can be added.','परत करण्याची तारीख नेहमी 15 असते. त्यानंतर उशिराचा जादा आकार लागू शकतो.'], ru4:['Guarantors','जामीनदार'], ru4d:['A member can be a guarantor for one loan at a time.','एका वेळी एकाच कर्जासाठी जामीनदार होता येते.'],
+ // errors
+ eNet:['No answer from the server. Please try again. Nothing is counted twice.','सर्व्हरकडून उत्तर आले नाही. पुन्हा प्रयत्न करा. काहीही दोनदा धरले जाणार नाही.'], eGen:['Something went wrong. Please try again, or ask an admin.','काहीतरी चुकले. पुन्हा प्रयत्न करा किंवा ॲडमिनला विचारा.'], eBusy:['The app is busy. Nothing was saved. Please try again.','ॲप व्यस्त आहे. काहीही जतन झाले नाही. पुन्हा प्रयत्न करा.'], eAmt:['Please type the amount.','कृपया रक्कम टाका.'], eMuch:['You can pay at most {a}.','तुम्ही जास्तीत जास्त {a} भरू शकता.'], eDate:['Choose the date on which you paid. It cannot be later than today, or more than 120 days ago.','पैसे भरल्याची तारीख निवडा. ती आजच्या नंतरची किंवा 120 दिवसांपेक्षा जुनी नसावी.'], eRef:['A UPI reference has exactly 12 digits. Please check it.','UPI संदर्भ क्रमांक बरोबर 12 अंकी असतो. कृपया तपासा.'], eRefB:['A bank reference has at least 6 letters or numbers. Please check it.','बँक संदर्भ क्रमांकात किमान 6 अक्षरे किंवा अंक असतात. कृपया तपासा.'], eRefN:['Type the number, or tap “I cannot find the number”.','क्रमांक टाका किंवा “मला क्रमांक सापडत नाही” दाबा.'], eUsed:['This reference number has already been reported or recorded. Please check it.','हा संदर्भ क्रमांक आधीच कळवलेला किंवा नोंदवलेला आहे. कृपया तपासा.'], eWait:['You already have 5 reports waiting. Wait until an admin has checked them.','तुमच्या 5 माहिती आधीच तपासणीत आहेत. ॲडमिनने तपासेपर्यंत थांबा.'], eDay:['You can send at most 10 reports a day. Please try again tomorrow.','दिवसाला जास्तीत जास्त 10 वेळा कळवता येते. उद्या पुन्हा प्रयत्न करा.'], eMonth:['You have already reported one of these months. See Home.','यातील एक महिना तुम्ही आधीच कळवला आहे. मुख्यपृष्ठ पहा.'], eOld:['Your records have changed in the meantime. Please choose again.','दरम्यान तुमच्या नोंदी बदलल्या आहेत. कृपया पुन्हा निवडा.'], eNoth:['Choose at least one month or penalty.','किमान एक महिना किंवा दंड निवडा.'], eDone:['An admin has already decided this. The newest state is shown.','ॲडमिनने यावर आधीच निर्णय घेतला आहे. नवीन स्थिती दाखवली आहे.'], eLoanC:['This loan is already closed.','हे कर्ज आधीच बंद आहे.'], eHas:['You already have an open request.','तुमची एक विनंती आधीच चालू आहे.'], eAsk:['You cannot ask for this loan now: {w}.','सध्या हे कर्ज मागता येणार नाही: {w}.'], eGn:['Please type the full name.','कृपया पूर्ण नाव टाका.'], eGm:['Please type a mobile number with 10 digits.','कृपया 10 अंकी मोबाईल क्रमांक टाका.'], eGs:['Both guarantors have the same number.','दोन्ही जामीनदारांचा क्रमांक सारखाच आहे.'], eG5:['You can name at most 5 different numbers a day. Please try again tomorrow.','दिवसाला जास्तीत जास्त 5 वेगळे क्रमांक देता येतात. उद्या पुन्हा प्रयत्न करा.'], eAgree:['Please tick the box to agree.','कृपया संमतीच्या चौकोनावर खूण करा.'], eChg:['The request has changed. Please read it again.','विनंती बदलली आहे. कृपया पुन्हा वाचा.'], eCg:['You cannot be a guarantor now. Please ask an admin.','सध्या तुम्ही जामीनदार होऊ शकत नाही. कृपया ॲडमिनला विचारा.'], eGone:['This is no longer open.','हे आता चालू नाही.'],
+ cMonths:['{m} contribution','{m} वर्गणी'], cBoth:['{m} and penalty','{m} आणि दंड'], cPenO:['Penalty','दंड']
+};
+
+/* The member's app. It only shows what the server sends for this sign-in, and sends his reports, requests and answers. */
+(function(){
+  var U = MMUI, t = U.words(MW), esc = U.esc, rs = U.rs, btn = U.btn, kv = U.kv, pill = U.pill, note = U.note, card = U.card;
+  var API = window.MM_API || 'https://script.google.com/macros/s/AKfycbw4lpRg6Yk42Etzge9b6b3hZjdpAuBw_qEbzjdT2jDiXOi7mSYVJt9K1-lAxNqfkKx2/exec', root = document.getElementById('app'), LS = window.localStorage;
+  var get = function(k){ try{ return JSON.parse(LS.getItem(k) || 'null'); }catch(e){ return null; } }, put = function(k, v){ try{ if(v === null || v === undefined) LS.removeItem(k); else LS.setItem(k, JSON.stringify(v)); }catch(e){} };
+  var ses = get('mmSession');
+  if(!ses || !ses.token){ location.replace('./?as=member'); return; }
+  put('withusLast', 'member'); U.setLook();
+  var S = { tab:'home', view:'', me:get('mmMe'), old:false, fail:false, busy:'', sheet:'', toast:'', err:'', sel:null, pay:null, det:null, f:{}, hist:'all', more:8, picked:{}, arg:null }, pend = get('mmPay'), unsent = get('mmUnsent'), loadedAt = 0, hiddenAt = 0, logo = new Image();
+  logo.src = 'logo-128.png'; if(S.me && S.me.id !== ses.id) S.me = null;
+  var seen = function(k, v){ var key = 'mmSeen_' + ses.id, o = get(key) || {}; if(v !== undefined){ o[k] = v; put(key, o); } return o[k]; };
+  var nm = U.name, d = U.date, first = function(s){ return nm(s).split(' ')[0]; };
+
+  /* ---------- requests ---------- */
+  function call(kind, b){ var o = { kind:kind, token:ses.token }; Object.keys(b || {}).forEach(function(k){ o[k] = b[k]; }); return U.post(API, o).then(function(r){ if(r && (r.error === 'bad-session' || r.error === 'closed')) signedOut(r.error); return r; }); }
+  function clear(){ ['mmMe', 'mmPay', 'mmUnsent'].forEach(function(k){ put(k, null); }); try{ Object.keys(LS).forEach(function(k){ if(k.indexOf('mmSeen_') === 0) LS.removeItem(k); }); }catch(e){} }
+  function signedOut(why){ if(why) put('mmMe', null); else clear(); put('mmSession', { dk:ses.dk, gone:1 }); location.replace('./?as=member' + (why ? '&why=' + (why === 'closed' ? 'closed' : 'ended') : '')); }
+  function load(quiet){
+    if(!quiet){ S.fail = false; draw(); }
+    return call('mMe').then(function(r){
+      if(r.ok){ S.me = r; S.old = false; S.fail = false; loadedAt = Date.now(); put('mmMe', r); var s = get('mmSession'); if(s && s.name !== r.name){ s.name = r.name; put('mmSession', s); } }
+      else if(r.error !== 'bad-session' && r.error !== 'closed'){ if(S.me) S.old = true; else S.fail = true; }
+      if(!quiet || !typing()) draw(); return r;
+    });
+  }
+  function typing(){ var a = document.activeElement; return a && /INPUT|TEXTAREA/.test(a.tagName); }
+  function errText(r){
+    var e = r && r.error, m = { net:'eNet', busy:'eBusy', 'save-not-confirmed':'eNet', 'bad-amount':'eAmt', 'bad-date':'eDate', 'bad-ref':S.f.way === 'bank' ? 'eRefB' : 'eRef', 'ref-used':'eUsed', 'too-many-waiting':'eWait', 'too-many-today':'eDay', 'month-waiting':'eMonth', 'bad-months':'eOld', 'bad-penalty':'eOld', 'nothing-chosen':'eNoth', 'already-decided':'eDone', 'no-loan':'eLoanC', 'loan-closed':'eLoanC', 'has-request':'eHas', 'need-agree':'eAgree', 'bad-guarantor-name':'eGn', 'bad-guarantor-mobile':'eGm', 'same-guarantor':'eGs', 'too-many-numbers':'eG5', changed:'eChg', 'cannot-guarantee':'eCg', 'not-found':'eGone', 'no-details':'noDet' };
+    if(e === 'too-much') return t('eMuch', { a:rs(r.due) }); if(e === 'cannot-ask') return t('eAsk', { w:whyText(r.why, [], '') });
+    return t(m[e] || 'eGen');
+  }
+
+  /* ---------- figures ---------- */
+  var day = function(a, b){ return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); };
+  function waiting(){ return S.me.claims.filter(function(c){ return c.status === 'Pending'; }); }
+  function owed(){
+    var m = S.me, w = {}, pw = 0; waiting().forEach(function(c){ if(c.purpose !== 'loan'){ c.months.forEach(function(x){ w[x] = 1; }); pw += c.penalty || 0; } });
+    var all = m.arrears.concat(m.dueNow ? [m.month] : []); return { all:all, wait:w, free:all.filter(function(x){ return !w[x]; }), pen:Math.max(0, m.penDue - pw) };
+  }
+  function openLoans(){ return S.me.loans.filter(function(l){ return l.status !== 'Closed'; }); }
+  function loanFree(l){ return Math.max(0, l.left - waiting().reduce(function(s, c){ return s + (c.loanId === l.id ? c.amount : 0); }, 0)); }
+  function whyText(code, reasons, from){
+    if(code === 'has-request') return t('wReq'); if(code === 'open-loan') return t('wLoan'); if(code === 'member-too-new') return t('wNew', { d:d(from) }); if(code === 'repaid-this-month') return t('wMon', { d:d(from) }); if(code === 'monthly-cap') return t('aFull', { d:d(from) });
+    var o = (reasons || []).map(function(r){ return r.type === 'suspended' ? t('wSusp') : r.type === 'arrears' ? t('wArr') : r.type === 'penalty' ? t('wPen') : r.type === 'loan-suspension' ? t('wBan', { d:d(r.until) }) : t('wAdm'); }); return o.length ? o.join('. ') : t('wAdm');
+  }
+  function whatOf(c){ if(c.purpose === 'loan') return t('loanN', { id:c.loanId }); var p = (c.penalty || 0) > 0; return c.months.length ? (p ? t('cBoth', { m:U.months(c.months) }) : U.months(c.months)) : t('cPenO'); }
+  function noteOf(c){ var id = S.me.id, sh = function(k){ var l = U.lang; U.lang = 'en'; var s = U.month(k, true); U.lang = l; return s; }; if(c.purpose === 'loan') return id + ' loan ' + c.loanId; var n = c.months.length; return n ? id + (n > 1 ? ' ' + n + ' months to ' : ' ') + sh(c.months[n - 1]) : id + ' penalty'; }
+  var appName = function(a){ return a === 'GPay' || a === 'PhonePe' ? a : a === 'Bank' ? t('yourBank') : t('yourApp'); };
+
+  /* ---------- frame ---------- */
+  function hdr(title, sub, back){ return '<header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span><div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div></div>' + (back ? '<div class="backrow">' + U.ib('back', t('back'), 'back') + '<h1 class="b-title">' + title + '</h1></div>' : '<h1 class="b-title">' + title + '</h1>') + (sub ? '<p class="b-sub">' + sub + '</p>' : '') + '</header>'; }
+  function tabs(){ var ask = S.me && S.me.asks.some(function(a){ return !a.a; }); return '<nav class="tabbar">' + [['home', 'home', 'tHome'], ['pay', 'pay', 'tPay'], ['loans', 'loan', 'tLoan'], ['hist', 'hist', 'tHist'], ['me', 'me', 'tMe']].map(function(x){ return '<button type="button" class="tb' + (S.tab === x[0] ? ' on' : '') + '" data-a="tab" data-v="' + x[0] + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '><span class="tb-ic">' + U.svg(x[1]) + (x[0] === 'loans' && ask ? '<i></i>' : '') + '</span><span>' + t(x[2]) + '</span></button>'; }).join('') + '</nav>'; }
+  function page(o){ return hdr(o.title, o.sub, o.back) + '<main class="main" id="main">' + (S.err ? '<p class="err" role="alert">' + S.err + '</p>' : '') + o.main + '</main>' + (o.foot ? '<div class="foot">' + o.foot + '</div>' : '') + (o.back ? '' : tabs()); }
+  var last = '';
+  function draw(){
+    var h, key = S.tab + '|' + S.view, m = document.getElementById('main'), top = m && last === key ? m.scrollTop : 0;
+    if(S.busy) h = hdr('WITH US Society') + '<main class="main" id="main">' + U.load(S.busy) + '</main>';
+    else if(!S.me) h = hdr(esc(nm(ses.name)) || 'WITH US Society') + '<main class="main" id="main">' + (S.fail ? note(t('failT'), t('failD'), 'warn') + btn(t('again'), 'reload', 'solid block') + '<div class="gap"></div>' + btn(t('out'), 'signout', 'ghost block') : U.load(t('loading'))) + '</main>';
+    else h = page((V[S.view || S.tab] || V.home)());
+    root.innerHTML = '<div class="wrap">' + h + (S.sheet ? U.sheet(S.sheet) : '') + (S.toast && !S.sheet ? '<div class="toast" role="status">' + S.toast + '</div>' : '') + '</div>'; last = key;
+    m = document.getElementById('main'); if(m) m.scrollTop = top; if(S.det && S.view === 'ways') drawQr(); sync();
+  }
+  // One extra step in the browser's history while something is open, so that the phone's Back button goes back inside the app.
+  var hs = false, skip = false;
+  function sync(){ var need = !!(S.me && (S.view || S.sheet || S.tab !== 'home')); if(skip) return; if(need && !hs){ hs = true; history.pushState({ mm:1 }, ''); } else if(!need && hs){ hs = false; skip = true; history.back(); } }
+  function go(view, arg){ S.toast = ''; S.view = view; S.arg = arg === undefined ? null : arg; S.err = ''; S.sheet = ''; draw(); }
+  function swap(view, arg){ S.toast = ''; S.view = view; if(arg !== undefined) S.arg = arg; S.err = ''; S.sheet = ''; draw(); }
+  function tab(n){ S.toast = ''; S.tab = n; S.view = ''; S.err = ''; S.sheet = ''; S.arg = null; draw(); }
+  function toast(s){ S.toast = s; draw(); clearTimeout(toast.t); toast.t = setTimeout(function(){ S.toast = ''; var e = root.querySelector('.toast'); if(e) e.remove(); }, 3500); }
+  function fail(r){ S.busy = ''; S.err = errText(r); draw(); var m = document.getElementById('main'); if(m) m.scrollTop = 0; }
+
+  /* ---------- screens ---------- */
+  var V = {};
+  function loanPill(l){ var n = day(S.me.today, l.due); return l.word === 'overdue' ? pill(t('over'), 'bad') : l.word === 'past' || n < 0 ? pill(t('past'), 'due') : pill(n === 0 ? t('today') : n === 1 ? t('day1') : t('daysL', { n:n }), n < 8 ? 'due' : 'ok'); }
+  function subLine(){ return S.me.id + ' · ' + (S.me.status === 'Suspended' ? t('stSusp') : t('stActive')); }
+  function notices(){
+    var m = S.me, h = '';
+    if(S.old) h += note(t('offT'), t('offD', { at:U.when(m.at) }) + '<br>' + btn(t('again'), 'reload', 'outline'), 'warn');
+    if(m.status === 'Suspended') h += note(t('suspT'), t('suspD'), 'bad');
+    return h;
+  }
+  function bday(){
+    var m = S.me; if(!/^\d{4}-\d\d-\d\d$/.test(m.dob)) return ''; var y = +m.today.slice(0, 4), leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0, md = m.dob.slice(5) === '02-29' && !leap ? '02-28' : m.dob.slice(5), n = day(y + '-' + md, m.today);
+    if(md === '12-31' && m.today.slice(5) === '01-01'){ n = 1; y--; }
+    if((n !== 0 && n !== 1) || seen('bday') === y) return '';
+    return '<div class="card bday"><h3>' + t('bdT', { n:nm(m.name) }) + '</h3><p class="txt">' + t('bd1') + '</p><p class="mut" style="color:inherit;margin-bottom:10px">' + t('bd2') + '</p><div class="a2">' + btn(t('share'), 'bshare', 'outline') + btn(t('close'), 'bclose', 'ghost', y) + '</div></div>';
+  }
+  function reasonText(c){ var p = String(c.reason || '').split('|'), k = { 'not-found':'rjNF', amount:'rjAM', recorded:'rjRE', twice:'rjTW', other:'rjOT' }[p[0]] || 'rjOT', x = p.slice(1).join('|'); return p[0] === 'other' && x ? esc(x) : t(k) + (x ? ' ' + esc(x) : ''); }
+  V.home = function(){
+    var m = S.me, o = owed(), ls = openLoans(), l = ls[0], h = notices() + bday(), left = ls.reduce(function(s, x){ return s + x.left; }, 0), lastP = m.history[0], on = !S.old;
+    if(unsent && unsent.id === m.id) h += '<div class="card warn"><h3>' + t('nsT') + '</h3><p class="txt">' + t('nsD', { a:rs(unsent.b.amount), w:whatOf(unsent.b) }) + '</p>' + (unsent.e ? '<p class="err">' + t('nsErr', { e:'' }) + esc(unsent.e) + '</p>' : '') + '<div class="a2">' + btn(t('nsB'), 'resend') + btn(t('nsX'), 'dropunsent', 'ghost') + '</div></div>';
+    else if(pend && pend.id === m.id && on) h += '<div class="card warn"><h3>' + t('unT') + '</h3><p class="txt">' + t('unD', { a:rs(pend.amount), w:whatOf(pend), d:d(pend.on) }) + '</p>' + btn(t('unA'), 'askback', 'solid block') + '</div>';
+    m.asks.filter(function(a){ return !a.a; }).forEach(function(a){ h += '<div class="card warn"><h3>' + t('qC', { n:nm(a.name) }) + '</h3><p class="mut" style="margin-bottom:10px">' + t('qCs') + '</p>' + btn(t('qB'), 'ask', 'solid block', a.id) + '</div>'; });
+    m.claims.filter(function(c){ return c.status === 'Rejected' && !seen('rj' + c.id); }).forEach(function(c){
+      var fix = !/^(recorded|twice)/.test(c.reason);
+      h += '<div class="card bad"><div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('rjP'), 'bad') + '</div><p class="txt"><b>' + reasonText(c) + '</b></p>' + kv(t('rjOn'), d(c.paidOn)) + kv(t(c.app === 'Bank' ? 'bref' : 'ref'), esc(c.ref) || t('noRef')) + kv(t('rjBy'), esc(c.by) + ', ' + d(c.decidedAt)) + (fix ? '<p class="mut" style="margin:8px 0 10px">' + t('rjHelp') + '</p>' + (on ? btn(t('rjFix'), 'refix', 'solid block', c.id) + '<div class="gap"></div>' : '') + btn(t('rjNo'), 'hide', 'ghost block', 'rj' + c.id) : '<div class="gap"></div>' + btn(t('rjOk'), 'hide', 'ghost block', 'rj' + c.id)) + '</div>';
+    });
+    if(l && l.g.length && !seen('gsee')) h += note(t('gnT'), t('gnD', { n:l.g.map(nm).join(', ') }) + '<br>' + btn(t('ok'), 'hide', 'outline', 'gsee'));
+    h += '<div class="tiles"><div class="tile"><span>' + t('dep') + '</span><b>' + rs(m.deposit) + '</b><small>' + (m.paidN === 1 ? t('oneMonth') : t('nMonths', { n:m.paidN })) + '</small></div><div class="tile"><span>' + t('left') + '</span><b>' + (l ? rs(left) : t('none')) + '</b><small>' + (l ? t(day(m.today, l.due) < 0 ? 'wasD' : 'byD', { d:d(l.due) }) : t('noLoan')) + '</small></div></div>';
+    waiting().forEach(function(c){ h += '<div class="card"><div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('waitP'), 'due') + '</div><p class="mut" style="margin-bottom:10px">' + t('wt2') + '. ' + t('wt2s') + '.</p>' + btn(t('open'), 'claim', 'outline block', c.id) + '</div>'; });
+    if(m.paused) h += note(t('paT'), t('paD'), 'warn');
+    var cw = o.wait[m.month], due = o.free.length * m.amount + o.pen;
+    h += '<div class="card"><div class="top"><h3>' + U.month(m.month) + '</h3>' + (m.dueNow ? pill(t(cw ? 'waitP' : 'notPaid'), 'due') : pill(t('paidP'), 'ok')) + '</div>' + (m.dueNow && !cw ? '<div class="big">' + rs(m.amount) + '</div><p class="mut" style="margin-bottom:8px">' + t('monthly', { d:d(U.monthEnd(m.month)) }) + '</p>' : '')
+      + (m.arrears.filter(function(x){ return !o.wait[x]; }).length ? '<p class="err">' + t('owed', { m:U.months(m.arrears.filter(function(x){ return !o.wait[x]; })) }) + '</p>' : '') + (o.pen > 0 ? '<p class="err">' + t('penOwed', { a:rs(o.pen) }) + '</p>' : '') + (due > 0 ? (on && !m.paused ? btn(due === m.amount ? t('payN', { a:rs(due) }) : t('payDue'), 'topay', 'solid block') : '') : (cw ? '' : '<p class="mut">' + t('allPaid', { a:rs(m.amount), m:U.month(nextMonth(m.month)) }) + '</p>')) + '</div>';
+    ls.forEach(function(x){ h += '<div class="card"><div class="top"><h3>' + (ls.length > 1 || x.word !== 'ontime' ? t('loanN', { id:x.id }) : t('yourLoan')) + '</h3>' + (x.word !== 'ontime' ? loanPill(x) : '') + '</div><p class="mut" style="margin:2px 0 6px">' + t('paidBack', { a:rs(x.paid), b:rs(x.total) }) + '</p><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * x.paid / (x.total || 1))) + '%"></i></div>' + (x.late > 0 ? '<p class="mut" style="margin:0 0 8px">' + t('lateIn', { a:rs(x.late) }) + '</p>' : '') + (x.held ? '<p class="mut" style="margin:0 0 8px">' + t('heldN') + '</p>' : '') + (on && !m.paused ? btn(t('payBack'), 'topayloan', 'outline block', x.id) : '') + '</div>'; });
+    if(m.request && /WaitGuarantor|WithAdmin|Accepted/.test(m.request.status)) h += reqCard(true);
+    h += '<div class="card"><h3>' + t('canDo') + '</h3>' + kv(t('newLoan') + (m.canAsk ? '' : '<small>' + whyText(m.whyNot, m.reasons, m.whyFrom) + '</small>'), m.canAsk ? t('yes') : t('no'), m.canAsk ? 'ok' : '') + kv(t('beG'), m.canGuarantee ? t('yes') : t('no'), m.canGuarantee ? 'ok' : '') + (m.canAsk && on ? '<div class="gap"></div>' + btn(t('askLoan'), 'asknew', 'outline block') : '') + '</div>';
+    h += '<p class="mut" style="margin:0 4px">' + (lastP ? t('lastPay') + ': ' + rs(lastP.amount) + (lastP.t === 'loan' ? ' · ' + t('cLoan') : lastP.t === 'penalty' ? ' · ' + t('cPen') : '') + ' · ' + d(lastP.date) : t('firstPay')) + '<br>' + t('asOf', { at:U.when(m.at) }) + '</p>' + (on ? '<div class="gap"></div>' + btn(t('update'), 'reload', 'ghost block') : '');
+    return { title:esc(nm(m.name)), sub:subLine(), main:h };
+  };
+  function nextMonth(k){ var y = +k.slice(0, 4), n = +k.slice(5) + 1; if(n > 12){ n = 1; y++; } return y + '-' + ('0' + n).slice(-2); }
+
+  /* ---------- pay ---------- */
+  function selPay(){                                            // what is chosen on the Pay screen
+    var o = owed(), s = S.sel || (S.sel = { p:'contribution', n:o.free.length ? Math.max(1, o.free.length) : 0, pen:o.pen > 0, penA:'', loan:'', all:true, amt:'' }); s.n = Math.min(s.n, o.free.length);
+    if(s.p === 'loan'){ var ls = openLoans(), l = ls.filter(function(x){ return x.id === s.loan; })[0] || ls[0]; if(!l) return { o:o, s:s, l:null, amount:0 }; s.loan = l.id; var fr = loanFree(l), a = s.all ? fr : Number(String(s.amt).replace(/[^\d.]/g, '')) || 0; return { o:o, s:s, l:l, free:fr, amount:Math.round(a * 100) / 100, bad:a > fr + 0.001 || !(a > 0) }; }
+    var pen = s.pen ? (s.penA === '' ? o.pen : Number(String(s.penA).replace(/[^\d.]/g, '')) || 0) : 0; return { o:o, s:s, months:o.free.slice(0, s.n), pen:pen, amount:s.n * S.me.amount + pen, bad:pen > o.pen + 0.001 || !(s.n * S.me.amount + pen > 0) };
+  }
+  function changedNote(){ var m = S.me, c = m.upiNew ? [m.upiNew, m.upiNew.name ? 'newUpiN' : 'newUpi'] : m.bankNew ? [m.bankNew, 'newBank'] : null; return c ? note(t('newT', { k:t(c[1]), d:d(c[0].since) }), t('newD'), 'warn') : ''; }
+  V.pay = function(){
+    var m = S.me, x = selPay(), s = x.s, h = notices(), foot = '', o = x.o;
+    if(S.old) return { title:t('tPay'), main:h };
+    if(m.paused) h += note(t('paT'), t('paD'), 'warn'); else if(!m.upiReady && !m.bankReady) h += note('', t('noDet'), 'warn'); else h += changedNote();
+    if(openLoans().length) h += '<div class="seg"><button type="button" class="' + (s.p === 'loan' ? '' : 'on') + '" data-a="seg" data-v="contribution">' + t('sCon') + '</button><button type="button" class="' + (s.p === 'loan' ? 'on' : '') + '" data-a="seg" data-v="loan">' + t('sLoan') + '</button></div>';
+    if(s.p === 'loan' && x.l){
+      var l = x.l; openLoans().length > 1 && (h += '<div class="chips wrapit">' + openLoans().map(function(y){ return '<button type="button" class="chip' + (y.id === l.id ? ' on' : '') + '" data-a="pickloan" data-v="' + y.id + '">' + t('loanN', { id:y.id }) + '</button>'; }).join('') + '</div>');
+      h += '<div class="card"><h3 style="margin-bottom:8px">' + t('loanN', { id:l.id }) + '</h3>' + (x.free < l.left ? '<p class="mut" style="margin-bottom:8px">' + t('waitLoan', { a:rs(l.left - x.free), b:rs(x.free) }) + '</p>' : '') + (x.free > 0 ? U.opt(t('all'), x.free < l.left ? '' : t('allS'), s.all, 'lall', '', { round:1, r:rs(x.free) }) + U.opt(t('some'), t('someS'), !s.all, 'lsome', '', { round:1 }) + (s.all ? '' : U.fld(t('nowAmt'), 'fAmt', s.amt, { mode:'decimal', max:10, more:'data-f="amt"' })) : '') + kv(t('leftNow'), rs(l.left)) + kv(t('leftAfter'), '<span id="after" style="color:inherit">' + rs(Math.max(0, l.left - (x.bad ? 0 : x.amount))) + '</span>') + kv(t('ret'), d(l.due)) + '</div>';
+      h += l.word === 'ontime' && day(m.today, l.due) >= 0 ? note(t('earlyT'), t('earlyD', { a:rs(l.extra), d:d(l.due) })) : (l.late > 0 ? note('', t('lateIn', { a:rs(l.late) })) : '');
+    } else {
+      s.p = 'contribution';
+      h += '<div class="card"><h3 style="margin-bottom:8px">' + t('what') + '</h3>' + (o.all.length || o.pen > 0 ? '' : '<p class="txt">' + t('nothing') + '. ' + t('allPaid', { a:rs(m.amount), m:U.month(nextMonth(m.month)) }) + '</p>');
+      o.all.forEach(function(k){ var i = o.free.indexOf(k), end = d(U.monthEnd(k)); h += o.wait[k] ? U.opt(U.month(k), t('waitS'), false, '', '', { off:1, r:rs(m.amount) }) : U.opt(U.month(k), t(k < m.month ? 'late' : 'dueBy', { d:end }), i < s.n, 'mon', i, { r:rs(m.amount) }); });
+      if(o.free.length > 1) h += '<p class="mut" style="margin-bottom:8px">' + t('oldest') + '</p>';
+      if(o.pen > 0) h += U.opt(t('pens'), t('penS'), s.pen, 'pen', '', { r:rs(o.pen) }) + (s.pen ? U.fld(t('penA'), 'fPen', s.penA === '' ? o.pen : s.penA, { mode:'decimal', max:7, more:'data-f="penA"' }) : '');
+      if(!m.arrears.length) h += kv(t('early'), t('none'), 'ok'); if(!(o.pen > 0)) h += kv(t('pens'), t('none'), 'ok');
+      h += '<div class="total-row"><span>' + t('total') + '</span><b id="sum">' + rs(x.amount) + '</b></div></div>' + (m.paused ? '' : note('', t('noExtra')));
+    }
+    if((o.free.length || o.pen > 0 || (s.p === 'loan' && x.l && x.free > 0))){
+      if(m.paused || (!m.upiReady && !m.bankReady)) h += '<div class="card"><h3>' + t('didT') + '</h3><p class="txt">' + t('didD') + '</p>' + btn(t('rep'), 'already', 'outline block') + '</div><p class="mut">' + t('still') + '</p>';
+      else { foot = '<button type="button" class="btn solid" data-a="contpay" id="cont"' + (x.bad ? ' disabled' : '') + '>' + t('cont', { a:rs(x.amount) }) + '</button>'; h += btn(t('already'), 'already', 'ghost block'); }
+    }
+    return { title:t('tPay'), main:h, foot:foot };
+  };
+  function chosen(){ var x = selPay(); if(x.bad) return null; return x.s.p === 'loan' ? { purpose:'loan', loanId:x.l.id, months:[], penalty:0, amount:x.amount } : { purpose:'contribution', loanId:'', months:x.months, penalty:x.pen, amount:x.amount }; }
+  function details(way){ S.busy = t('opening'); draw(); return call('mPayStart', { way:way }).then(function(r){ S.busy = ''; if(r.ok && r.paused){ S.me.paused = true; swap(''); S.tab = 'pay'; draw(); return null; } if(!r.ok){ fail(r); return null; } S.det = r; return r; }); }
+  function startPay(){ var c = chosen(); if(!c) return; S.pay = c; if(c.amount > 100000) return go('big'); openUpi(); }
+  function openUpi(){ var no = !S.me.upiReady; details(no ? 'bank' : 'upi').then(function(r){ if(r) go(no ? 'bank' : 'ways'); }); }
+  V.big = function(){ var a = S.pay.amount; return { title:t('bigT'), back:1, main:'<p class="txt">' + t('bigD', { a:rs(a) }) + '</p>' + (S.me.bankReady ? U.row(t('bigB'), 'tobank', t('bigBs')) : '') + (S.me.upiReady ? U.row(t('bigU'), 'bigupi', t('bigUs', { a:rs(a - 100000) })) : '') }; };
+  function upiUrl(c, det){ var q = [['pa', det.upi], ['pn', det.name], ['am', c.amount.toFixed(2)], ['cu', 'INR'], ['tn', noteOf(c)]].map(function(p){ return p[0] + '=' + encodeURIComponent(p[1]); }).join('&'); return q; }
+  function links(c, det){
+    var q = upiUrl(c, det), ph = U.phone(), a = function(app, u, k, cl){ return '<a class="btn ' + cl + '" href="' + esc(u) + '" data-a="upiopen" data-v="' + app + '">' + t(k) + '</a>'; };
+    if(ph === 'Android' && det.btnAndroid) return a('GPay', 'intent://pay?' + q + '#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end', 'bG', 'solid') + a('PhonePe', 'intent://pay?' + q + '#Intent;scheme=upi;package=com.phonepe.app;end', 'bP', 'solid') + a('UPI', 'upi://pay?' + q, 'bO', 'outline');
+    if(ph === 'iPhone' && det.btnIphone) return a('GPay', 'gpay://upi/pay?' + q, 'bG', 'solid') + a('PhonePe', 'phonepe://pay?' + q, 'bP', 'solid');
+    return '';
+  }
+  V.ways = function(){
+    var c = S.pay, det = S.det, b = links(c, det), small = c.amount <= 2000, pc = U.phone() === 'Computer', h, B = function(x){ return '<b>' + x + '</b>'; };
+    var forC = card(kv(t('forW'), whatOf(c)) + kv(t('nameS') + '<small>' + t('nameSm') + '</small>', esc(det.name))), canv = '<div class="qr"><canvas id="qr" role="img" aria-label="QR"></canvas></div>', neft = S.me.bankReady ? btn(t('neft'), 'tobank', 'ghost block') : '';
+    if(det.changed) h = note(t('newT', { k:t('newUpi'), d:d(det.changed) }), t('newD'), 'warn'); else h = '';
+    if(b){
+      h += forC + '<div class="payb">' + b + '</div><p class="mut" style="margin:0 4px 10px">' + t('hint') + '</p><p class="sec">' + t('alt') + '</p>';
+      if(small) h += card('<div class="bk">' + canv + '<div>' + btn(t('qSave'), 'qsave', 'outline') + btn(t('qShare'), 'qshare', 'outline') + '</div></div><p class="mut">' + t('qHow') + '</p>');
+      h += U.copy(small ? t('orCopy') : t('upi'), det.upi, t('copy')) + (small ? '' : U.copy(t('amount'), rs(c.amount), t('copy'), String(c.amount)) + U.copy(t('note'), noteOf(c), t('copy'))) + neft;
+    } else if(small || pc) {
+      h += '<div class="card" style="text-align:center">' + canv + '<p class="txt"><b>' + t('toN', { a:rs(c.amount), n:det.name }) + '</b></p>' + (pc ? '<p class="mut">' + t('qc') + '</p>' : '<div class="a2">' + btn(t('qSave'), 'qsave') + btn(t('qShare'), 'qshare', 'outline') + '</div>') + '</div>' + (pc ? '' : '<ol class="steps"><li>' + t('q1') + '</li><li>' + t('q2', { s:B('Scan') }) + '</li><li>' + t('q3', { a:rs(c.amount) }) + '</li><li>' + t('q4', { s:B(t('paid')) }) + '</li></ol>') + U.copy(t('orCopy'), det.upi, t('copy')) + neft;
+    } else h += forC + U.copy('1. ' + t('upi'), det.upi, t('copy')) + U.copy('2. ' + t('amount'), rs(c.amount), t('copy'), String(c.amount)) + U.copy('3. ' + t('note'), noteOf(c), t('copy')) + '<div class="gap"></div><ol class="steps"><li>' + t('c1') + '</li><li>' + t('c2', { s:B(t('upi')) }) + '</li><li>' + t('c3', { s:B(esc(det.name)) }) + '</li><li>' + t('c4', { a:rs(c.amount) }) + '</li></ol>' + neft;
+    return { title:t('payN', { a:rs(c.amount) }), back:1, main:h, foot:btn(t('paid'), 'ipaid') };
+  };
+  function qrText(){ return 'upi://pay?' + upiUrl(S.pay, S.det); }
+  function drawQr(){ var c = document.getElementById('qr'); if(!c) return; var m = MMQR.make(qrText()), big = !links(S.pay, S.det), css = big ? 190 : 132, k = Math.max(2, Math.floor(css * 3 / (m.length + 8))), px = k * (m.length + 8); c.width = c.height = px; c.style.width = c.style.height = css + 'px'; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, px, px); MMQR.draw(x, m, 0, 0, px); }
+  function qrPicture(){ var c = S.pay, det = S.det; return U.picture({ logo:logo, title:det.name, big:rs(c.amount), sub:[det.upi, whatOf(c) + ' · ' + noteOf(c), t('qrDate', { d:d(S.me.today) })], qr:MMQR.make(qrText()), foot:t('qrOnce') }); }
+  // Saved before the UPI app opens. Only the number of the receiving details is kept on the phone, never the details.
+  function remember(app){ var c = S.pay; pend = { id:S.me.id, purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:app, on:S.me.today, no:S.det ? S.det.payToNo : '', at:Date.now() }; put('mmPay', pend); }
+  V.bank = function(){
+    var c = S.pay, det = S.det, B = function(x){ return '<b>' + x + '</b>'; };
+    return { title:t('bkT', { a:rs(c.amount) }), back:1, main:(det.changed ? note(t('newT', { k:t('newBank'), d:d(det.changed) }), t('newD'), 'warn') : '') + note(t('bkN', { n:det.name }), t('bkD') + ' ' + (det.otherName ? t('bkO', { n:det.otherName }) : t('bkS')), 'warn') + U.copy(t('holder'), det.name, t('copy')) + U.copy(t('accNo'), String(det.acc).replace(/(\d{4})(?=\d)/g, '$1 '), t('copy'), det.acc) + U.copy('IFSC', det.ifsc, t('copy'))
+      + card(kv(t('bank'), esc(det.bankName)) + kv(t('accT'), t(det.type)) + kv(t('amount'), rs(c.amount)) + kv(t('note'), esc(noteOf(c)))) + '<ol class="steps"><li>' + t('b1') + '</li><li>' + t('b2') + '</li><li>' + t('b3', { s:B('NEFT'), a:rs(c.amount) }) + '</li></ol>', foot:btn(t('paid'), 'ipaid') };
+  };
+  /* back from the UPI app: the app cannot see the payment, so it asks */
+  function askBack(){
+    if(!pend || !S.me) return; S.pay = { purpose:pend.purpose, months:pend.months, penalty:pend.penalty, loanId:pend.loanId, amount:pend.amount };
+    var show = function(name){ var app = appName(pend.app); S.sheet = '<h3>' + t('rtT') + '</h3><p class="txt">' + (name ? t('rtD', { app:app, a:rs(pend.amount), n:name }) : t('rtDx', { app:app, a:rs(pend.amount) })) + '</p><div class="stack">' + btn(t('rtY'), 'didyes') + btn(t('rtN'), 'didno', 'outline') + btn(t('rtU'), 'didunsure', 'ghost') + btn(t('rtNot'), 'didnot', 'ghost') + '</div><p class="mut">' + t('rtW', { app:app, b:'<b>' + t('twice') + '</b>' }) + '</p>'; draw(); };
+    show(S.det && S.det.payToNo === pend.no ? S.det.name : '');
+    var was = pend; call('mPayStart', { way:pend.app === 'Bank' ? 'bank' : 'upi' }).then(function(r){
+      if(!pend || pend !== was || !S.sheet) return; if(!r.ok) return;
+      if(r.paused || (pend.no && r.payToNo !== pend.no)){ S.det = r.paused ? null : r; if(r.paused) S.me.paused = true; swap('changed', { paused:!!r.paused }); return; }
+      S.det = r; show(r.name);
+    });
+  }
+  V.changed = function(){
+    var p = S.arg && S.arg.paused, app = appName(pend ? pend.app : 'UPI'), a = rs(S.pay.amount), B = '<b>' + t('chDb') + '</b>', bank = pend && pend.app === 'Bank';
+    return { title:t('payN', { a:a }), back:1, main:note(p ? t('chP') : t('chT', { k:t(bank ? 'newBank' : 'newUpi') }), p ? t('paD') : t('chS'), 'warn') + '<div class="card"><h3>' + t('chQ', { a:a }) + '</h3><p class="txt">' + t(p ? 'chDp' : 'chD', { b:B }) + '</p>' + btn(t('chY'), 'didyes', 'solid block') + '<div class="gap"></div>' + (p ? btn(t('chNo'), 'didnot', 'outline block') : btn(t('chN'), 'paynew', 'outline block')) + '<div class="gap"></div>' + btn(t('rtU'), 'didunsure', 'ghost block') + '</div><p class="mut">' + t('chH', { app:app }) + '</p>' };
+  };
+  V.failed = function(){
+    var c = S.pay, app = appName(S.arg), F = '<b>Failed</b>';
+    return { title:t('faT'), back:1, main:card('<div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('faP'), 'due') + '</div><p class="txt" style="margin-bottom:2px">' + t('faD') + '</p>') + card('<h3 style="margin-bottom:4px">' + t('faW') + '</h3><ol class="steps" style="margin:0"><li>' + t('fa1', { app:app, f:F }) + '</li><li>' + t('fa2') + '</li><li>' + t('fa3') + '</li></ol>') + note(t('faY'), t('faYd', { app:app }).replace(/(\. )([a-z])/g, function(_, x, y){ return x + y.toUpperCase(); })) + note(t('faM'), t('faMd', { app:app }), 'warn'), foot:btn(t('faA'), 'tryagain') + btn(t('faL'), 'tab', 'ghost', 'home') };
+  };
+  /* report */
+  function report(o){ S.f = { way:o.app === 'Bank' ? 'bank' : 'upi', app:o.app || 'UPI', amount:o.amount, on:o.on || S.me.today, ref:o.ref || '', noref:false, no:o.no || '', name:o.name || '', edit:o.edit || '', rid:U.rid(), c:{ purpose:o.purpose, months:o.months || [], penalty:o.penalty || 0, loanId:o.loanId || '' }, from:o.from || '' }; go('report'); }
+  V.report = function(){
+    var f = S.f, bank = f.way === 'bank', app = appName(f.app);
+    return { title:t(f.edit ? 'rpFix' : 'rpT'), back:1, main:card(kv(t('forW'), whatOf(f.c)) + (f.name ? kv(t(bank ? 'rpBt' : 'rpUt'), esc(f.name)) : kv(t('amount'), rs(f.amount)))) + '<div class="card">' + U.fld(t('rpA'), 'fA', f.amount, { mode:'decimal', max:10, more:'data-f="amount"' }) + U.fld(t('rpD'), 'fD', f.on, { type:'date', more:'data-f="on" max="' + S.me.today + '"' })
+      + (f.noref ? '<p class="mut" style="margin:0 0 8px">' + t('rpNoD') + '</p>' + btn(t('rpYes'), 'hasref', 'ghost block') : U.fld(t(bank ? 'rpBr' : 'rpR'), 'fR', f.ref, { mode:bank ? 'text' : 'numeric', max:bank ? 30 : 16, more:'data-f="ref" autocapitalize="characters"', small:bank ? t('rpBs') : t('rpRs', { app:app }) }) + btn(t('rpNo'), 'noref', 'ghost block')) + '</div>' + (f.noref ? '' : note('', t('rpHelp'))) + btn(t(bank ? 'toUpi' : 'toBank'), 'swway', 'ghost block'), foot:btn(t(f.edit ? 'rpSave' : 'rpSend'), 'send') };
+  };
+  function send(){
+    var f = S.f, a = Number(String(f.amount).replace(/[^\d.]/g, '')), ref = f.noref ? '' : String(f.ref).replace(/[^A-Za-z0-9]/g, '').toUpperCase(), bank = f.way === 'bank';
+    S.err = !(a > 0) ? t('eAmt') : !/^\d{4}-\d\d-\d\d$/.test(f.on) || f.on > S.me.today ? t('eDate') : !f.noref && !ref ? t('eRefN') : ref && !bank && !/^\d{12}$/.test(ref) ? t('eRef') : ref && bank && ref.length < 6 ? t('eRefB') : ''; if(S.err){ draw(); document.getElementById('main').scrollTop = 0; return; }
+    var app = bank ? 'Bank' : (f.app === 'Bank' ? 'UPI' : f.app);
+    if(f.edit){ S.busy = t('sending'); draw(); call('mClaimEdit', { claimId:f.edit, amount:a, paidOn:f.on, ref:ref, app:app }).then(function(r){ if(!r.ok) return fail(r); load(true).then(function(){ S.busy = ''; swap('claim', f.edit); toast(t('fixOk')); }); }); return; }
+    sendClaim({ rid:f.rid, purpose:f.c.purpose, months:f.c.months, penalty:f.c.penalty, loanId:f.c.loanId, amount:a, paidOn:f.on, app:app, ref:ref, payToNo:f.no }, f.from);
+  }
+  // Kept on the phone until the server has answered. The same number goes with every try, so it can never count twice.
+  function sendClaim(b, from){
+    unsent = { id:S.me.id, b:b, from:from || '' }; put('mmUnsent', unsent); S.busy = t('sending'); draw();
+    call('mClaimAdd', b).then(function(r){
+      if(r.ok){ unsent = null; put('mmUnsent', null); pend = null; put('mmPay', null); if(from) seen('rj' + from, 1); S.sel = null; return load(true).then(function(){ S.busy = ''; S.tab = 'pay'; swap('claim', r.claimId); }); }
+      if(r.error === 'bad-session' || r.error === 'closed') return;
+      if(r.error === 'net' || r.error === 'busy' || r.error === 'save-not-confirmed'){ S.busy = ''; tab('home'); toast(t('nsT')); return; }
+      unsent = null; put('mmUnsent', null); if(S.view === 'report') return fail(r); S.busy = ''; S.tab = 'home'; swap(''); S.err = errText(r); draw();
+    });
+  }
+  V.claim = function(){
+    var c = S.me.claims.filter(function(x){ return x.id === S.arg; })[0]; if(!c) return { title:t('wtT'), back:1, main:note('', t('eGone')), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
+    if(c.status !== 'Pending') return { title:whatOf(c), back:1, main:note('', t('eDone')) + card(kv(t('amount'), rs(c.confirmed || c.amount)) + kv(t('decided'), (c.status === 'Confirmed' ? t('conf') + ' ' : '') + esc(c.by))), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
+    var l = c.purpose === 'loan' ? S.me.loans.filter(function(x){ return x.id === c.loanId; })[0] : null, add = Math.min(c.months.length * S.me.amount, c.amount);
+    return { title:t('wtT'), back:1, main:card('<div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('waitP'), 'due') + '</div><ul class="tl"><li class="d"><b>' + t('wt1') + '</b><small>' + U.when(c.at) + (c.ref ? ' · Ref ' + esc(c.ref) : '') + '</small></li><li class="n"><b>' + t('wt2') + '</b><small>' + t('wt2s') + '</small></li><li><b>' + t(l ? 'wt3l' : c.months.length ? 'wt3' : 'wt3p') + '</b><small>' + t('wt3s') + '</small></li></ul>') + (l ? card(kv(t('leftNow'), rs(l.left)) + kv(t('after'), rs(Math.max(0, l.left - c.amount)))) : add ? card(kv(t('depNow'), rs(S.me.deposit)) + kv(t('after'), rs(S.me.deposit + add))) : '') + note(t('wtN'), t('wtD'), 'warn') + (S.old ? '' : btn(t('wtE'), 'editc', 'ghost block', c.id)), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
+  };
+
+  /* ---------- loans ---------- */
+  var stP = { WaitGuarantor:['sWG', 'due'], WithAdmin:['sWA', 'due'], Accepted:['sAC', 'ok'], Given:['sGV', 'ok'], Rejected:['sRJ', 'bad'], Cancelled:['sCA', ''] };
+  function reqCard(small){ var r = S.me.request, p = stP[r.status]; return '<div class="card"><div class="top"><h3>' + t(small ? 'rqC' : 'rqT') + ' · ' + rs(r.amount) + '</h3></div><p style="margin:6px 0 10px">' + pill(t(p[0]), p[1]) + '</p>' + btn(t('rqOpen'), 'req', 'outline block') + '</div>'; }
+  V.loans = function(){
+    var m = S.me, h = notices(), op = openLoans(), cl = m.loans.filter(function(l){ return l.status === 'Closed'; });
+    m.asks.forEach(function(a){ h += '<div class="card' + (a.a ? '' : ' warn') + '"><h3>' + t('qC', { n:nm(a.name) }) + '</h3>' + (a.a === 'yes' ? '<p style="margin:6px 0 10px">' + pill(t('qYd'), 'ok') + '</p>' : '<div class="gap"></div>') + btn(t('qB'), 'ask', a.a ? 'outline block' : 'solid block', a.id) + '</div>'; });
+    if(m.request && m.request.status !== 'Given') h += reqCard();
+    op.forEach(function(l){ h += '<div class="card"><div class="top"><h3>' + t('loanN', { id:l.id }) + '</h3>' + loanPill(l) + '</div><div class="big">' + rs(l.left) + '</div><p class="mut" style="margin:0 0 6px">' + t(day(m.today, l.due) < 0 ? 'leftWas' : 'leftBy', { d:d(l.due) }) + '</p>' + kv(t('taken', { d:d(l.taken) }), rs(l.amount)) + kv(t('extra'), rs(l.extra)) + (l.late > 0 ? kv(t('lateX'), rs(l.late), 'no') : '') + kv(t('toRet'), rs(l.total)) + kv(t('pBack'), rs(l.paid), 'ok') + (l.g.length ? kv(t(l.g.length > 1 ? 'guars' : 'guar') + '<small>' + t('canSee') + '</small>', l.g.map(function(x){ return esc(nm(x)); }).join('<br>')) : '') + (l.held ? '<p class="mut">' + t('heldN') + '</p>' : '') + (S.old || m.paused ? '' : '<div class="gap"></div>' + btn(t('payBack'), 'topayloan', 'solid block', l.id)) + '</div>' + (l.pays.length ? '<div class="card"><h3>' + t('reps') + '</h3>' + l.pays.map(function(p){ return kv(d(p.date) + (p.no ? ' · ' + esc(p.no) : ''), rs(p.amount)); }).join('') + '</div>' : ''); });
+    if(!op.length) h += '<div class="card"><p class="txt" style="margin-bottom:6px">' + t('noLoans') + '</p></div>';
+    if(m.canAsk && !S.old) h += btn(t('askLoan'), 'asknew', 'solid block') + '<div class="gap"></div>'; else if(!m.canAsk && m.whyNot !== 'has-request') h += note('', t('newLoan') + ': ' + whyText(m.whyNot, m.reasons, m.whyFrom));
+    if(m.guarantees.length) h += '<div class="card"><h3>' + t('youG') + '</h3>' + m.guarantees.map(function(g){ return kv('<span style="color:var(--ink);font-weight:600">' + esc(nm(g.name)) + '</span>', rs(g.amount)) + kv(t('retD', { d:d(g.due) }), g.word === 'overdue' ? pill(t('over'), 'bad') : g.word === 'past' ? pill(t('past'), 'due') : pill(t('onTime'), 'ok')); }).join('') + '</div>';
+    if(cl.length) h += '<div class="card"><h3>' + t('closed') + '</h3>' + cl.map(function(l){ return kv(t('loanN', { id:l.id }) + '<small>' + t('closedOn', { d:d(l.closed) }) + '</small>', rs(l.amount)); }).join('') + '</div>';
+    return { title:t('tLoan'), main:h };
+  };
+  V.req = function(){
+    var r = S.me.request; if(!r) return { title:t('rqT'), back:1, main:note('', t('eGone')) }; var p = stP[r.status], one = r.g.length < 2, h = '', li = function(c, a, b){ return '<li class="' + c + '"><b>' + a + '</b>' + (b ? '<small>' + b + '</small>' : '') + '</li>'; }, mon = U.month(S.me.month);
+    if(r.status === 'Rejected' || r.status === 'Cancelled') return { title:t('rqT'), back:1, main:'<div class="card' + (r.status === 'Rejected' ? ' bad' : '') + '"><div class="top"><h3>' + rs(r.amount) + '</h3>' + pill(t(p[0]), p[1]) + '</div><p class="txt"><b>' + (r.reason === 'expired' ? t('exp') : r.reason === 'member' ? t('byYou') : r.reason === 'admin' ? t('byAdm') : esc(r.reason)) + '</b></p>' + kv(t('asked'), d(r.at)) + (r.by ? kv(t('decided'), d(r.decidedAt) + ', ' + esc(r.by)) : '') + '</div>' + note(t('rjNote'), r.g.length ? t('rjFree') : ''), foot:S.me.canAsk && !S.old ? btn(t('newReq'), 'asknew', 'outline') : '' };
+    var acc = r.status === 'Accepted' || r.status === 'Given', all = r.g.every(function(g){ return g.a === 'yes'; });
+    h = '<div class="card"><div class="top"><h3>' + rs(r.amount) + '</h3>' + pill(t(p[0]), p[1]) + '</div><ul class="tl">' + li('d', t('l1'), U.when(r.at)) + r.g.map(function(g){ return g.a === 'yes' ? li('d', t('l2y', { n:nm(g.name) }), U.when(g.at)) : g.a ? li('x', t('l2n', { n:nm(g.name) }), t('l2nS')) : li('n', t('l2', { n:nm(g.name) }), t('l2s')); }).join('') + (acc ? li('d', t('l3y', { n:r.by }), U.when(r.decidedAt)) : li(all ? 'n' : '', t('l3'), t(all ? 'l3a' : 'l3s'))) + li(r.status === 'Given' ? 'd' : acc ? 'n' : '', t('l4'), t(acc && r.status !== 'Given' ? 'l4a' : 'l4s')) + '</ul></div>';
+    if(!acc){
+      var w = r.g.filter(function(g){ return !g.a; }), bad = r.g.some(function(g){ return g.a && g.a !== 'yes'; });
+      if(!S.old){ h += w.map(function(g){ return '<a class="btn solid block" target="_blank" rel="noopener" href="' + esc(U.wa(plain(t('remM', { g:first(g.name), n:nm(S.me.name) })), g.mobile)) + '">' + t('remind', { n:first(g.name) }) + '</a><div class="gap"></div>'; }).join('') + (w.length ? '<p class="mut" style="margin:0 4px 12px">' + t('remD') + '</p>' : '') + '<div class="a2">' + btn(t('change'), 'askedit', bad ? 'solid' : 'outline') + btn(t('cancelR'), 'askcancel', 'danger-ghost') + '</div>'; }
+      if(w.length) h += '<div class="gap"></div>' + note(t('d3'), t('d3d'));
+    } else if(r.status === 'Accepted') h += note('', t('acN'));
+    return { title:t('rqT'), back:1, main:h + card(kv(t('youRet'), rs(r.total)) + kv(t('ret') + '<small>' + t('ifGiven', { m:mon }) + '</small>', d(r.due))) };
+  };
+  var yrs = function(n){ return n < 12 ? t('y1') : t('yN', { n:n / 12 }); }, gN = function(n){ return t(n > 1 ? 'g2' : n ? 'g1' : 'g0'); };
+  V.ask1 = function(){
+    var q = S.q, r = S.me.request, T = S.me.tiers, pick = T.filter(function(x){ return x.amount === q.amount; })[0];
+    return { title:t(q.id ? 'aCh' : 'aT'), back:1, main:'<div role="radiogroup">' + T.map(function(x){ var ok = x.ok || (q.id && !/member-too-new|monthly-cap/.test(x.why)); return ok ? U.opt(rs(x.amount), t('retN', { a:rs(x.total) }) + ' · ' + gN(x.g), q.amount === x.amount, 'amt', x.amount, { round:1 }) : U.opt(rs(x.amount), x.why === 'member-too-new' ? t('aNew', { n:yrs(x.minM), d:d(x.from) }) : x.why === 'monthly-cap' ? t('aFull', { d:d(x.from) }) : t('aNo'), false, '', '', { round:1, off:1 }); }).join('') + '</div>' + (pick ? card(kv(t('youGet'), rs(pick.amount)) + kv(t('extra'), rs(pick.extra)) + kv(t('youRet'), rs(pick.total)) + kv(t('ret') + '<small>' + t('ifGiven', { m:U.month(S.me.month) }) + '</small>', d(pick.due))) : '') + note(t('prom'), t('promD')), foot:pick ? btn(t('cont', { a:rs(pick.amount) }), 'asknext') : '' };
+  };
+  V.ask2 = function(){
+    var q = S.q, x = S.me.tiers.filter(function(y){ return y.amount === q.amount; })[0], h = '<p class="txt" style="margin-top:0">' + t('gI') + '</p>', i;
+    for(i = 0; i < x.g; i++) h += '<div class="card">' + (x.g > 1 ? '<p class="sec" style="margin:0 0 6px">' + t('gN', { n:i + 1 }) + '</p>' : '') + U.fld(t('gName'), 'gn' + i, q.g[i].name, { max:60, more:'data-g="name' + i + '" autocapitalize="words"' }) + U.fld(t('gMob'), 'gm' + i, q.g[i].mobile, { type:'tel', mode:'numeric', max:14, more:'data-g="mobile' + i + '"', small:t('gMobS') }) + '</div>';
+    return { title:t(x.g > 1 ? 'gTs' : 'gT'), back:1, main:h + card('<h3 class="sm">' + t('gSee') + '</h3><p class="mut" style="margin-bottom:10px">' + t('gSeeD', { a:rs(q.amount) }) + '</p>' + U.opt(t('gAgree'), '', q.agree, 'agree')), foot:btn(t('sendR'), 'asksend') };
+  };
+  function askStart(edit){ var r = S.me.request, T = S.me.tiers, ok = T.filter(function(x){ return x.ok; }); S.q = edit ? { id:r.id, amount:r.amount, g:[0, 1].map(function(i){ var g = r.g[i]; return g ? { name:g.name, mobile:g.a && g.a !== 'yes' ? '' : g.mobile } : { name:'', mobile:'' }; }), agree:false } : { id:'', amount:ok.length === 1 ? ok[0].amount : 0, g:[{ name:'', mobile:'' }, { name:'', mobile:'' }], agree:false, rid:U.rid() }; if(edit) r.g.forEach(function(g, i){ if(g.a && g.a !== 'yes') S.q.g[i] = { name:'', mobile:'' }; }); go('ask1'); }
+  function askSend(){
+    var q = S.q, n = S.me.tiers.filter(function(y){ return y.amount === q.amount; })[0].g, g = q.g.slice(0, n), b = { amount:q.amount, agree:q.agree, guarantors:g.map(function(x){ return { name:x.name.trim(), mobile:x.mobile.replace(/\D/g, '').slice(-10) }; }) };
+    S.err = g.some(function(x){ return x.name.trim().length < 3; }) ? t('eGn') : b.guarantors.some(function(x){ return x.mobile.length !== 10; }) ? t('eGm') : n && !q.agree ? t('eAgree') : ''; if(S.err){ draw(); document.getElementById('main').scrollTop = 0; return; }
+    if(q.id) b.id = q.id; else b.rid = q.rid; S.busy = t('sending'); draw();
+    call(q.id ? 'mLoanEdit' : 'mLoanAsk', b).then(function(r){ if(!r.ok) return fail(r); load(true).then(function(){ S.busy = ''; S.tab = 'loans'; swap('req'); toast(t('rqSent')); }); });
+  }
+  V.guar = function(){
+    var a = S.me.asks.filter(function(x){ return x.id === S.arg; })[0]; if(!a) return { title:t('qT'), back:1, main:note('', t('eGone')) }; var n = nm(a.name);
+    return { title:t('qT'), back:1, main:card('<h3>' + t('qA', { n:n }) + '</h3>' + kv(t('lAmt'), rs(a.amount)) + kv(t('qRet'), rs(a.total)) + kv(t('ret') + '<small>' + t('ifGiven', { m:U.month(a.month) }) + '</small>', d(a.due))) + (a.a === 'yes' ? note(t('qYd'), a.by ? t('qRec', { n:a.by, d:d(a.at) }) : U.when(a.at)) : '') + note(t('qM'), t('qMd', { n:n }), 'warn') + card('<ul class="pl"><li>' + t('q1a') + '</li><li>' + t('q2a') + '</li><li>' + t('q3a', { n:n }) + '</li></ul>'), foot:S.old ? '' : a.a === 'yes' ? btn(t('qTB'), 'gno', 'danger-ghost', a.id) : btn(t('qY'), 'gyes', 'solid', a.id) + btn(t('no'), 'gno', 'outline', a.id) };
+  };
+  function answer(id, yes){ var a = S.me.asks.filter(function(x){ return x.id === id; })[0]; S.busy = t('sending'); S.sheet = ''; draw(); call('mGuarAnswer', { id:id, amount:a.amount, yes:yes }).then(function(r){ load(true).then(function(){ if(!r.ok) return fail(r); S.busy = ''; S.tab = 'loans'; swap(''); toast(t(yes ? 'qOkY' : 'qOkN')); }); }); }
+
+  /* ---------- history, receipt, profile ---------- */
+  var hName = function(x){ return x.t === 'loan' ? t('hLr') : x.t === 'penalty' ? t('hPm') + (x.months.length ? ' · ' + U.months(x.months) : '') : U.months(x.months); };
+  V.hist = function(){
+    var m = S.me, y = m.today.slice(0, 4), L = m.history.filter(function(x){ return S.hist === 'all' || x.t === S.hist; }), sum = function(k){ return m.history.reduce(function(s, x){ return s + (x.t === k && x.date.slice(0, 4) === y ? x.amount : 0); }, 0); }, h = notices();
+    h += '<div class="chips">' + [['all', 'hAll'], ['contribution', 'hC'], ['loan', 'hL'], ['penalty', 'hP']].map(function(c){ return '<button type="button" class="chip' + (S.hist === c[0] ? ' on' : '') + '" data-a="hf" data-v="' + c[0] + '">' + t(c[1]) + '</button>'; }).join('') + '</div>';
+    h += card((S.hist === 'all' || S.hist === 'contribution' ? kv(t('hCy', { y:y }), rs(sum('contribution'))) : '') + (S.hist === 'all' || S.hist === 'loan' ? kv(t('hLy', { y:y }), rs(sum('loan'))) : '') + (S.hist === 'penalty' || (S.hist === 'all' && sum('penalty')) ? kv(t('hPy', { y:y }), rs(sum('penalty'))) : ''));
+    if(!L.length) h += '<p class="txt">' + t('firstPay') + '</p>';
+    L.slice(0, S.more).forEach(function(x){ h += '<button type="button" class="hist" data-a="rcpt" data-v="' + m.history.indexOf(x) + '"><span><b>' + hName(x) + '</b><small>' + d(x.date) + (x.no ? ' · ' + esc(x.no) : ' · ' + t('old')) + '</small></span><span class="rr"><b>' + rs(x.amount) + '</b></span></button>'; });
+    if(L.length > S.more) h += btn(t('hMore'), 'more', 'ghost block'); return { title:t('tHist'), main:h };
+  };
+  function rcRows(x){
+    var m = S.me, r = [], o = owed(), l, owe = m.arrears.length * m.amount + m.penDue; if(x.t === 'loan'){ l = m.loans.filter(function(y){ return y.id === x.loan; })[0]; r.push([t('forW'), t('loanN', { id:x.loan })]); } else r.push([t(x.t === 'penalty' ? 'hPm' : x.months.length > 1 ? 'msPaid' : 'mPaid'), U.months(x.months)]);
+    r.push([t('pOn'), d(x.date) + (x.mode ? ' · ' + t(x.mode === 'Bank' ? 'Bank' : 'UPI') : '')]); if(x.ref) r.push([t(x.mode === 'Bank' ? 'bref' : 'ref'), x.ref]); if(x.after !== undefined) r.push([t('dAfter'), rs(x.after)]); if(l) r.push([t('lLeft'), rs(l.left)]);
+    if(x.no) r.push([t('owedS'), owe > 0 ? rs(owe) : t('nothingS')]); if(x.by) r.push([t('conf'), x.by]); return r;
+  }
+  var rcTitle = function(x){ return x.no ? t(x.t === 'loan' ? 'rcL' : x.t === 'penalty' ? 'rcP' : 'rcC', { no:x.no }) : t('rcO'); };
+  function receipt(i){ var x = S.me.history[i]; S.rc = i; S.sheet = '<h3>' + rcTitle(x) + '</h3><div class="in-card"><b>' + esc(nm(S.me.name)) + '</b><div class="mut" style="margin:0">' + S.me.id + (S.me.join ? ' · ' + t('since', { y:S.me.join.slice(0, 4) }) : '') + '</div><div class="amt-lg">' + rs(x.amount) + '</div>' + rcRows(x).map(function(r){ return kv(r[0], esc(r[1])); }).join('') + '</div><div class="a2">' + btn(t('sPic'), 'rpic') + btn(t('sTxt'), 'rtxt', 'outline') + '</div><div class="gap"></div>' + btn(t('close'), 'noSheet', 'ghost block'); draw(); }
+  V.me = function(){
+    var m = S.me, ls = openLoans(), n = nm(m.name);
+    return { title:t('tMe'), main:notices() + '<div class="ph"><div class="av" aria-hidden="true">' + esc(n.split(' ').map(function(x){ return x[0]; }).join('').slice(0, 2)) + '</div><div><b>' + esc(n) + '</b><small>' + subLine() + '</small></div></div>' + card(kv(t('mob'), U.mob(m.mobile)) + kv(t('dob'), d(m.dob) || '-') + kv(t('join'), d(m.join) || '-') + kv(t('dep'), rs(m.deposit)) + kv(t('left'), ls.length ? rs(ls.reduce(function(s, l){ return s + l.left; }, 0)) : t('none')) + kv(t('pinBy'), d(m.pinAt) + (m.pinBy ? ', ' + esc(m.pinBy) : ''))) + '<p class="mut" style="margin:0 4px 10px">' + t('wrongD') + '</p>'
+      + U.row(t('phones', { n:m.phones.length }), 'view', '', 'phones') + U.row(t('needPin'), 'view', '', 'pin') + U.row(t('rules'), 'view', '', 'rules') + (U.app() ? '' : U.row(t('inst'), 'install')) + U.row(t('sw'), 'switch', t('swS')) + btn(t('out'), 'signout', 'danger-ghost block') };
+  };
+  V.phones = function(){ var p = S.me.phones; return { title:t('phT'), back:1, main:p.map(function(x){ return card('<div class="top"><h3>' + t(x.d) + '</h3>' + (x.me ? pill(t('phMe'), 'ok') : '') + '</div><p class="mut">' + t('phL', { d:U.when(x.last) }) + '<br>' + t('phS', { d:d(x.since) }) + '</p>'); }).join('') + note('', t('phD')), foot:p.length > 1 && !S.old ? btn(t('phO'), 'others', 'danger-ghost') : '' }; };
+  V.pin = function(){ return { title:t('pnT'), back:1, main:card('<h3 style="margin-bottom:8px">' + t('pnF') + '</h3><ol class="steps"><li>' + t('pn1') + '</li><li>' + t('pn2') + '</li><li>' + t('pn3') + '</li><li>' + t('pn4') + '</li></ol>') + note(t('pnN'), t('pnNd'), 'warn') + note(t('pnK'), t('pnKd')) }; };
+  V.rules = function(){ var m = S.me, own = U.lang === 'mr' ? m.rules.mr || m.rules.en : m.rules.en || m.rules.mr; return { title:t('ruT'), back:1, main:own ? card('<p class="txt" style="white-space:pre-line;margin-bottom:6px">' + esc(own) + '</p>') : note(t('ru1'), t('ru1d', { a:rs(m.amount) })) + card('<h3 style="margin-bottom:4px">' + t('ru2') + '</h3><ul class="pl">' + m.tiers.map(function(x){ return '<li>' + t('ru2d', { a:rs(x.amount), b:rs(x.total), m:x.months, y:yrs(x.minM), g:gN(x.g) }) + '</li>'; }).join('') + '</ul>') + note(t('ru3'), t('ru3d')) + note(t('ru4'), t('ru4d')) }; };
+
+  /* ---------- taps ---------- */
+  var A = {
+    theme:function(){ U.flip('theme'); draw(); }, lang:function(){ U.flip('lang'); draw(); }, back:function(){ history.back(); }, tab:tab, reload:function(){ if(!S.me) return load(); S.busy = t('loading'); draw(); load(true).then(function(){ S.busy = ''; draw(); }); }, noSheet:function(){ S.sheet = ''; draw(); }, scrim:function(v, e, ev){ if(ev.target === e && S.view !== 'ways' && S.view !== 'bank'){ S.sheet = ''; draw(); } },
+    view:function(v){ go(v); }, hide:function(v){ seen(v, 1); draw(); }, bclose:function(v){ seen('bday', +v); draw(); },
+    bshare:function(){ var s = plain(t('bdT', { n:nm(S.me.name) }) + '\n\n' + t('bd1') + '\n\n' + t('bd2')); if(navigator.share) navigator.share({ text:s }).catch(function(){}); else window.open(U.wa(s), '_blank', 'noopener'); },
+    topay:function(){ S.sel = null; tab('pay'); }, topayloan:function(v){ S.sel = null; selPay(); S.sel.p = 'loan'; S.sel.loan = v; tab('pay'); }, seg:function(v){ S.sel.p = v; draw(); }, pickloan:function(v){ S.sel.loan = v; draw(); },
+    mon:function(v){ v = +v; S.sel.n = v < S.sel.n ? v : v + 1; draw(); }, pen:function(){ S.sel.pen = !S.sel.pen; S.sel.penA = ''; draw(); }, lall:function(){ S.sel.all = true; draw(); }, lsome:function(){ S.sel.all = false; draw(); var e = document.getElementById('fAmt'); if(e) e.focus(); },
+    contpay:startPay, already:function(){ var c = chosen(); if(!c) return; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:'UPI' }); },
+    bigupi:function(){ S.pay.amount = 100000; openUpi(); }, tobank:function(){ details('bank').then(function(r){ if(r) go('bank'); }); },
+    upiopen:function(v){ remember(v); }, qsave:function(){ remember('QR'); qrPicture().then(function(b){ U.save(b, 'WITH-US-QR-' + S.me.id + '-' + S.me.today + '.png'); toast(t('saved')); }); }, qshare:function(){ remember('QR'); qrPicture().then(function(b){ U.share(b, 'WITH-US-QR-' + S.me.id + '-' + S.me.today + '.png').then(function(x){ if(x === 'saved') toast(t('saved')); }); }); },
+    copy:function(v){ if(S.view === 'ways') remember('Copy'); else if(S.view === 'bank') remember('Bank'); U.copyText(v).then(function(ok){ if(ok) toast(t('copied')); }); },
+    ipaid:function(){ var c = S.pay, bank = S.view === 'bank'; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:bank ? 'Bank' : pend && pend.app !== 'Bank' ? pend.app : 'UPI', no:S.det.payToNo, name:S.det.name }); },
+    askback:askBack, didyes:function(){ var p = pend; S.sheet = ''; report({ purpose:p.purpose, months:p.months, penalty:p.penalty, loanId:p.loanId, amount:p.amount, app:p.app, on:p.on, no:p.no, name:S.det && S.det.payToNo === p.no ? S.det.name : '' }); },
+    didno:function(){ var a = pend.app; pend = null; put('mmPay', null); go('failed', a); }, didnot:function(){ pend = null; put('mmPay', null); S.det = null; tab('pay'); }, didunsure:function(){ S.det = null; tab('home'); toast(t('nsHome')); }, paynew:function(){ pend = null; put('mmPay', null); openUpi(); }, tryagain:function(){ openUpi(); },
+    noref:function(){ S.f.noref = true; S.err = ''; draw(); }, hasref:function(){ S.f.noref = false; draw(); }, swway:function(){ var f = S.f; f.way = f.way === 'bank' ? 'upi' : 'bank'; f.app = f.way === 'bank' ? 'Bank' : 'UPI'; f.name = ''; f.ref = ''; f.no = ''; S.err = ''; draw(); }, send:send, resend:function(){ sendClaim(unsent.b, unsent.from); }, dropunsent:function(){ unsent = null; put('mmUnsent', null); draw(); },
+    claim:function(v){ go('claim', v); }, editc:function(v){ S.arg = v; S.sheet = '<h3>' + t('wtE') + '</h3><p class="txt">' + t('wdD') + '</p><div class="stack">' + btn(t('fixB'), 'fixc', 'solid', v) + btn(t('wdY'), 'wdc', 'danger-ghost', v) + btn(t('wdN'), 'noSheet', 'ghost') + '</div>'; draw(); },
+    fixc:function(v){ var c = S.me.claims.filter(function(x){ return x.id === v; })[0]; S.sheet = ''; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:c.app, on:c.paidOn, ref:c.ref, edit:c.id }); S.f.noref = !c.ref; draw(); },
+    wdc:function(v){ S.sheet = ''; S.busy = t('sending'); draw(); call('mClaimWithdraw', { claimId:v }).then(function(r){ load(true).then(function(){ if(!r.ok) return fail(r); S.busy = ''; S.sel = null; tab('home'); toast(t('wdOk')); }); }); },
+    refix:function(v){ var c = S.me.claims.filter(function(x){ return x.id === v; })[0]; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:c.app, on:c.paidOn, ref:c.ref, from:c.id }); },
+    req:function(){ go('req'); }, asknew:function(){ askStart(false); }, askedit:function(){ askStart(true); }, askcancel:function(){ S.sheet = '<h3>' + t('cxQ') + '</h3><p class="txt">' + (S.me.request.g.length ? t('cxD') : '') + '</p><div class="stack">' + btn(t('cancelR'), 'askcancel2', 'danger-ghost') + btn(t('wdN'), 'noSheet', 'ghost') + '</div>'; draw(); },
+    askcancel2:function(){ S.sheet = ''; S.busy = t('sending'); draw(); call('mLoanCancel', { id:S.me.request.id }).then(function(r){ load(true).then(function(){ if(!r.ok) return fail(r); S.busy = ''; S.tab = 'loans'; swap(''); toast(t('cxOk')); }); }); },
+    amt:function(v){ S.q.amount = +v; draw(); }, asknext:function(){ var x = S.me.tiers.filter(function(y){ return y.amount === S.q.amount; })[0]; if(x.g) go('ask2'); else askSend(); }, agree:function(){ S.q.agree = !S.q.agree; draw(); }, asksend:askSend,
+    ask:function(v){ go('guar', v); }, gyes:function(v){ answer(v, true); }, gno:function(v){ var a = S.me.asks.filter(function(x){ return x.id === v; })[0]; S.sheet = '<h3>' + t('qSure', { n:nm(a.name) }) + '</h3><p class="txt">' + t('q3a', { n:nm(a.name) }) + '</p><div class="stack">' + btn(t('no'), 'gno2', 'danger-ghost', v) + btn(t('goback'), 'noSheet', 'ghost') + '</div>'; draw(); }, gno2:function(v){ answer(v, false); },
+    hf:function(v){ S.hist = v; S.more = 8; draw(); }, more:function(){ S.more += 24; draw(); }, rcpt:function(v){ receipt(+v); },
+    rpic:function(){ var x = S.me.history[S.rc]; U.picture({ logo:logo, title:plain(rcTitle(x)), big:rs(x.amount), sub:[nm(S.me.name) + ' · ' + S.me.id], rows:rcRows(x).map(function(r){ return [plain(r[0]), plain(r[1])]; }) }).then(function(b){ return U.share(b, 'WITH-US-' + (x.no || 'receipt') + '.png'); }).then(function(r){ if(r === 'saved') toast(t('saved')); }); },
+    rtxt:function(){ var x = S.me.history[S.rc]; U.copyText(plain(['WITH US Society', rcTitle(x), nm(S.me.name) + ' · ' + S.me.id, t('amount') + ': ' + rs(x.amount)].concat(rcRows(x).map(function(r){ return r[0] + ': ' + r[1]; })).join('\n'))).then(function(ok){ if(ok) toast(t('copied')); }); },
+    install:function(){ location.href = './?install=1'; }, switch:function(){ var has = false; try{ has = !!(LS.getItem('withusSession') || sessionStorage.getItem('withusSession')); }catch(e){} put('withusLast', 'admin'); location.href = has ? 'admin.html' : './?as=admin'; },
+    others:function(){ S.busy = t('sending'); draw(); call('mSignOutOthers').then(function(r){ if(!r.ok) return fail(r); load(true).then(function(){ S.busy = ''; draw(); toast(t('phOk')); }); }); },
+    signout:function(){ S.sheet = '<h3>' + t('outQ') + '</h3><p class="txt">' + t('outD') + (unsent ? ' <b>' + t('outU') + '</b>' : '') + '</p><div class="stack">' + btn(t('out'), 'signout2', 'danger-ghost') + btn(t('goback'), 'noSheet', 'ghost') + '</div>'; draw(); },
+    signout2:function(){ S.busy = t('sending'); S.sheet = ''; draw(); var done = function(){ signedOut(''); }; U.post(API, { kind:'mSignOut', token:ses.token }).then(done, done); }
+  };
+  function plain(s){ var e = document.createElement('textarea'); e.innerHTML = String(s).replace(/</g, '&lt;'); return e.value; }
+  root.addEventListener('click', function(ev){ var e = ev.target.closest('[data-a]'); if(!e || !root.contains(e) || e.disabled) return; var f = A[e.getAttribute('data-a')]; if(f) f(e.getAttribute('data-v'), e, ev); });
+  root.addEventListener('input', function(ev){
+    var e = ev.target, k = e.getAttribute('data-f'), g = e.getAttribute('data-g');
+    if(g){ S.q.g[+g.slice(-1)][g.slice(0, -1)] = e.value; return; } if(!k) return;
+    if(k === 'amt' || k === 'penA'){ S.sel[k] = e.value; var x = selPay(), c = document.getElementById('cont'), s = document.getElementById('sum'), f = document.getElementById('after'); if(c){ c.disabled = !!x.bad; c.innerHTML = t('cont', { a:rs(x.amount) }); } if(s) s.textContent = rs(x.amount); if(f) f.textContent = rs(Math.max(0, x.l.left - (x.bad ? 0 : x.amount))); e.classList.toggle('wrong', !!x.bad && e.value !== ''); return; }
+    S.f[k] = e.value;
+  });
+  window.addEventListener('popstate', function(){ if(skip){ skip = false; sync(); return; } hs = false; S.toast = ''; if(S.busy){ sync(); return; } if(S.sheet) S.sheet = ''; else if(S.view){ S.view = S.view === 'ask2' ? 'ask1' : ''; S.err = ''; S.arg = null; } else S.tab = 'home'; draw(); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ hiddenAt = Date.now(); return; }
+    var away = Date.now() - hiddenAt; if(pend && S.me && pend.id === S.me.id && (S.view === 'ways' || S.view === 'bank') && away > 1500) askBack();
+    else if(Date.now() - loadedAt > 60000 && !S.busy && !typing() && !S.view) load(true);
+  });
+  window.addEventListener('online', function(){ if(S.old || S.fail) load(true); });
+  if(pend && Date.now() - pend.at > 20 * 864e5){ pend = null; put('mmPay', null); }
+  // A newer version of this page has arrived: load it once, when nothing is open or being typed.
+  window.MM_FRESH = function(){ try{ if(sessionStorage.getItem('mmFresh') && Date.now() - sessionStorage.getItem('mmFresh') < 60000) return; if(S.view || S.sheet || S.busy || typing()) return; sessionStorage.setItem('mmFresh', Date.now()); location.reload(); }catch(e){} };
+  draw(); load(!!S.me);
+})();
+
+/* Used by all pages: starts the one service worker, and loads a newer page when nothing is open. */
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.type === 'updated' && window.MM_FRESH) window.MM_FRESH(); });
+}
+</script>
+</body>
+</html>

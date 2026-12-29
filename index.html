@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5C63">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WITH US">
+<title>WITH US Society</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>html,body{margin:0;height:100%;background:#F2F7F7}html.dark,html.dark body{background:#0B181A}
+.mm{--hdr:#0F5C63;--btn:#0F5C63;--outline:#0F5C63;--accent:#D4A017;--paper:#F2F7F7;--card:#FFFFFF;--ink:#14323A;--mute:#4A6670;--line:#D9E6E7;--paid_bg:#E3F5EE;--paid:#1F5C42;--due_bg:#F7ECDA;--due:#7A4E10;--od_bg:#FDE8E6;--od:#9B1C1C;--pill:#DDF1F2;--on_btn:#FFFFFF;--tile_main:#E7F5F4;color-scheme:light;font-family:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;font-size:15px;line-height:1.4;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.dark .mm,.mm.dark{--hdr:#0A383D;--btn:#2A9A9A;--outline:#B8EAEA;--accent:#E0B84A;--paper:#0B181A;--card:#143033;--ink:#E6F2F2;--mute:#A5C2C4;--line:#2A484C;--paid_bg:#173A2E;--paid:#7DDCB0;--due_bg:#3A2F18;--due:#E0B45A;--od_bg:#3A2420;--od:#F0B3A4;--pill:#1E4548;--on_btn:#062022;--tile_main:#1A3F42;color-scheme:dark}
+.mm *{box-sizing:border-box}
+.mm button,.mm input,.mm select,.mm textarea{font-family:inherit}
+.mm button,.mm a.btn{cursor:pointer}
+.mm button:focus-visible,.mm a:focus-visible,.mm input:focus-visible,.mm textarea:focus-visible,.mm select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mm svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mm .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;max-width:620px;margin:0 auto;background:var(--paper)}
+.mm .logo{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover}
+.mm .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.mm .icon-btn svg{width:20px;height:20px}
+.mm .pill-lang{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:13px}
+.mm .hdr{background:var(--hdr);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:none}
+.mm .b-top{display:flex;align-items:center;gap:8px}
+.mm .b-brand{font-weight:700;font-size:14px;letter-spacing:.04em}
+.mm .hacts{display:flex;gap:6px;margin-left:auto;align-items:center}
+.mm .b-title{margin:6px 0 2px;font-size:24px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.mm .b-sub{margin:0 0 4px;font-size:13px;color:#fff}
+.mm .backrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.mm .backrow .b-title{margin:0;font-size:21px}
+.mm .main{flex:1;overflow:auto;padding:10px 12px 12px;min-height:0;overscroll-behavior:contain}
+.mm .tabbar{display:flex;border-top:1px solid var(--line);background:var(--card);padding:4px 2px calc(6px + env(safe-area-inset-bottom));flex:none}
+.mm .tb{flex:1;min-width:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-weight:500;font-size:12.5px;color:var(--mute);padding:6px 1px}
+.mm .tb.on{color:var(--outline);font-weight:700}
+.mm .tb-ic{width:54px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;position:relative}
+.mm .tb.on .tb-ic{background:var(--pill)}
+.mm .tb-ic svg{width:22px;height:22px}
+.mm .tb-ic i{position:absolute;right:10px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--od);border:2px solid var(--card)}
+.mm .seg{display:flex;gap:4px;margin-bottom:9px}
+.mm .seg button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:500;font-size:14px;color:var(--mute);padding:0 8px}
+.mm .seg button.on{background:var(--btn);color:var(--on_btn);border-color:var(--btn);font-weight:600}
+.mm .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 10px}
+.mm .bar i{display:block;height:100%;background:var(--paid);border-radius:999px}
+.mm .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -12px 8px;padding:2px 12px;scrollbar-width:none;min-height:48px;align-items:center}
+.mm .chips.wrapit{flex-wrap:wrap;overflow:visible;margin:0 0 8px;padding:0}
+.mm .chips::-webkit-scrollbar{display:none}
+.mm .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;color:var(--ink);flex:none;white-space:nowrap}
+.mm .chip.on{background:var(--btn);color:var(--on_btn);border-color:var(--btn);font-weight:600}
+.mm .btn{min-height:48px;min-width:64px;border-radius:12px;border:1.5px solid transparent;font-weight:600;font-size:15px;line-height:1.2;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;gap:8px}
+.mm .btn.solid{background:var(--btn);color:var(--on_btn)}
+.mm .btn.outline{background:transparent;color:var(--outline);border-color:var(--outline)}
+.mm .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.mm .btn.danger-ghost{color:var(--od);border-color:var(--od);background:transparent}
+.mm .btn.block{width:100%}
+.mm .btn[disabled]{opacity:.55;cursor:default}
+.mm .btn + .btn.block,.mm .btn.block + .btn{margin-top:8px}
+.mm .foot{flex:none;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.mm .foot .btn + .btn{margin-top:0}
+.mm .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:9px}
+.mm .card.bad{border-color:var(--od)}
+.mm .card.warn{border-color:var(--due)}
+.mm .card h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.mm .card h3.sm{font-size:15px}
+.mm .gap{height:8px}
+.mm .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mm .big{font-size:30px;font-weight:700;line-height:1.1}
+.mm .mut{color:var(--mute);font-size:13.5px;line-height:1.4;margin:4px 0 0}
+.mm .txt{font-size:15px;line-height:1.4;margin:6px 0 10px}
+.mm .sec{font-size:14px;font-weight:700;margin:6px 2px 8px}
+.mm .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mm .kv:last-child{border-bottom:0}
+.mm .kv span{color:var(--mute)}
+.mm .kv b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.mm .kv small{display:block;font-size:13px}
+.mm .kv b.ok{color:var(--paid)}
+.mm .kv b.no{color:var(--od)}
+.mm .total-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;margin-top:4px;border-top:1px solid var(--line)}
+.mm .total-row b{font-size:22px}
+.mm .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mm .tile{background:var(--tile_main);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px}
+.mm .tile span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.mm .tile b{font-size:22px;line-height:1.3}
+.mm .tile small{display:block;font-size:13px;color:var(--mute)}
+.mm .pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;flex:none;background:var(--pill);color:var(--ink)}
+.mm .pill.due{background:var(--due_bg);color:var(--due)}
+.mm .pill.ok{background:var(--paid_bg);color:var(--paid)}
+.mm .pill.bad{background:var(--od_bg);color:var(--od)}
+.mm .note{background:var(--pill);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin:0 0 10px}
+.mm .note.warn{background:var(--due_bg);color:var(--due)}
+.mm .note.bad{background:var(--od_bg);color:var(--od)}
+.mm .note b.h{display:block}
+.mm .note .btn{margin-top:8px}
+.mm .steps{list-style:none;margin:0 0 10px;padding:0;counter-reset:s}
+.mm .steps li{counter-increment:s;position:relative;padding:5px 0 5px 36px;font-size:14.5px;line-height:1.4}
+.mm .steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:25px;height:25px;border-radius:50%;background:var(--btn);color:var(--on_btn);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mm .qr{background:#fff;border-radius:14px;padding:4px;margin:0 auto;border:1px solid var(--line);width:max-content}
+.mm .qr canvas{display:block}
+.mm .bk{display:flex;gap:12px;align-items:center}
+.mm .bk>div:last-child{flex:1;display:flex;flex-direction:column;gap:8px}
+.mm .bk .btn{margin:0 !important}
+.mm .copy{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;background:var(--card);margin-bottom:8px}
+.mm .copy span{display:block;font-size:13px;color:var(--mute)}
+.mm .copy b{font-size:15px;overflow-wrap:anywhere}
+.mm .copy .btn{min-width:78px;min-height:44px;flex:none}
+.mm .payb{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.mm .payb .btn{min-height:52px;font-size:16.5px;margin:0}
+.mm .app{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 14px;margin-bottom:8px;text-align:left;font-size:15px;font-weight:600}
+.mm .app small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.mm .app .go{margin-left:auto;color:var(--mute);width:20px;height:20px;flex:none}
+.mm .opt{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:9px 12px;margin-bottom:8px;font-size:15px;line-height:1.35}
+.mm .opt.on{border-color:var(--btn);background:var(--pill)}
+.mm .opt>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.mm .opt b{display:block}
+.mm .opt small{font-size:13px;color:var(--mute);display:block}
+.mm .opt.on small{color:var(--ink)}
+.mm .opt .r{margin-left:auto;font-weight:700;font-size:17px;flex:none}
+.mm .opt.off{border-style:dashed;background:transparent;color:var(--mute)}
+.mm .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);flex:none;display:flex;align-items:center;justify-content:center;color:var(--on_btn)}
+.mm .box svg{width:16px;height:16px;stroke-width:3;display:none}
+.mm .box.round{border-radius:50%}
+.mm .on>.box{background:var(--btn);border-color:var(--btn)}
+.mm .on>.box svg{display:block}
+.mm .sw{width:46px;height:27px;border-radius:99px;background:var(--mute);position:relative;flex:none;margin-left:auto}
+.mm .sw:after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff}
+.mm .on>.sw{background:var(--paid)}
+.mm .on>.sw:after{left:auto;right:3px}
+.mm .fld{margin:0 0 12px}
+.mm .fld:last-child{margin-bottom:4px}
+.mm .fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.mm .in{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:17px;font-weight:600;background:var(--card);color:var(--ink);min-width:0;-webkit-appearance:none;appearance:none}
+.mm textarea.in{padding:10px 12px;font-size:15px;line-height:1.4;font-weight:500;resize:vertical;display:block}
+.mm .in::placeholder{color:var(--mute);opacity:1;font-weight:500}
+.mm .in.wrong{border-color:var(--od)}
+.mm .fld small{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.35}
+.mm .err{color:var(--od);font-size:14px;font-weight:600;margin:0 0 10px;line-height:1.4}
+.mm .err:empty{display:none}
+.mm .pwrow{position:relative}
+.mm .pwrow .in{padding-right:76px}
+.mm .pwrow button{position:absolute;right:4px;top:3px;height:44px;min-width:64px;border:0;background:transparent;color:var(--outline);font-weight:600;font-size:13.5px}
+.mm .tl{list-style:none;margin:8px 0 0;padding:0}
+.mm .tl li{position:relative;padding:0 0 14px 32px;font-size:14.5px;line-height:1.35}
+.mm .tl li:last-child{padding-bottom:4px}
+.mm .tl li:before{content:'';position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--mute);background:var(--card)}
+.mm .tl li.d:before{background:var(--paid);border-color:var(--paid)}
+.mm .tl li.n:before{border-color:var(--due);background:var(--due_bg)}
+.mm .tl li.x:before{border-color:var(--od);background:var(--od)}
+.mm .tl li:not(:last-child):after{content:'';position:absolute;left:12px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.mm .tl small{display:block;color:var(--mute);font-size:13px}
+.mm .hist{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px;margin-bottom:8px;font-size:15px;line-height:1.35}
+.mm .hist b{display:block}
+.mm .hist small{font-size:13px;color:var(--mute)}
+.mm .hist .rr{text-align:right;flex:none}
+.mm .a2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm .a2 .btn{margin:0 !important}
+.mm .scrim{position:absolute;inset:0;background:rgba(6,20,22,.55);z-index:8;display:flex;flex-direction:column;justify-content:flex-end}
+.mm .sheet{background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92%;overflow:auto;border-top:1px solid var(--line)}
+.mm .sheet h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.mm .sheet .in-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0 10px}
+.mm .amt-lg{font-size:28px;font-weight:700;margin:4px 0}
+.mm .stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mm .stack .btn{margin:0 !important}
+.mm .hero{background:var(--hdr);color:#fff;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 24px;flex:none}
+.mm .hero img{width:76px;height:76px;border-radius:50%;background:#fff;margin:4px auto 8px;display:block}
+.mm .hero h1{font-size:26px;margin:0;line-height:1.2}
+.mm .hero p{margin:2px 0 0;font-size:14.5px}
+.mm .hero .hacts{justify-content:flex-end}
+.mm .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mm .av{width:52px;height:52px;border-radius:50%;background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.mm .ph b{font-size:18px;display:block;line-height:1.3}
+.mm .ph small{color:var(--mute);font-size:13.5px}
+.mm .bday{background:var(--due_bg);border-color:var(--accent);color:var(--due)}
+.mm .shot{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin:6px 0 4px}
+.mm .shot div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14.5px;gap:8px}
+.mm .shot div:last-child{border-bottom:0}
+.mm .shot .hl{background:var(--pill);font-weight:700}
+.mm .shot img{width:34px;height:34px;border-radius:9px;background:#fff}
+.mm .shic{width:30px;height:30px;vertical-align:middle;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card)}
+.mm .pin{font-size:40px;font-weight:700;letter-spacing:.22em;text-align:center;padding:10px 0 10px .22em;border:1.5px dashed var(--btn);border-radius:14px;margin:10px 0;line-height:1.2}
+.mm .ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35;padding:6px 0;border-bottom:1px solid var(--line)}
+.mm .ck:last-child{border-bottom:0}
+.mm .ck i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paid_bg);color:var(--paid);font-style:normal;font-weight:700}
+.mm .ck.no i{background:var(--od_bg);color:var(--od)}
+.mm .ck.wa i{background:var(--due_bg);color:var(--due)}
+.mm .ck i svg{width:13px;height:13px;stroke-width:3}
+.mm .ck small{display:block;color:var(--mute);font-size:13px}
+.mm .pc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;color:var(--ink);text-align:left;font-size:15px;line-height:1.35}
+.mm .pc.on{border-color:var(--btn)}
+.mm .pc .mid{flex:1;min-width:0;overflow-wrap:anywhere}
+.mm .pc b{display:block}
+.mm .pc small{display:block;font-size:13px;color:var(--mute)}
+.mm .pc .r{font-size:17px;font-weight:700;flex:none}
+.mm .load{padding:40px 16px;text-align:center;color:var(--mute);font-size:15px}
+.mm .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--btn);margin:0 auto 12px;animation:mmspin .9s linear infinite}
+.mm .toast{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;text-align:center;z-index:20}
+.mm ul.pl{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.mm .old{opacity:.6;text-decoration:line-through}
+@keyframes mmspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mm .spin{animation-duration:3s}}
+#mmAdmin{position:fixed;inset:0;z-index:1200;overflow:hidden}
+#mmAdmin[hidden]{display:none}
+html.mm-open{overflow:hidden}
+.mm.mm-in{background:transparent}
+/* On the admin side the measures are those of the admin page: 44 px buttons with 14 px letters, cards with 12 px at the sides. */
+#mmAdmin .wrap{max-width:720px}
+#mmAdmin .main{margin:0;max-width:none;width:100%;padding:10px 12px 12px !important}
+#mmAdmin .foot{width:100%}
+#mmAdmin .pill-lang{font-size:14px}
+#mmAdmin .backrow .b-title{font-size:24px}
+#mmAdmin .btn,.mm-in .btn{min-height:44px;font-size:14px;line-height:1.25}
+#mmAdmin .card,.mm-in .card{padding:10px 12px;border-radius:14px;margin-bottom:8px}
+#mmAdmin .kv,.mm-in .kv{font-size:14px}
+#mmAdmin .txt,.mm-in .txt{font-size:14px}
+#mmAdmin .pill,.mm-in .pill{font-size:12.5px}
+#mmAdmin .chip,#mmAdmin .seg button{font-weight:600}
+#mmAdmin .seg button{color:var(--ink)}
+#mmAdmin .seg button.on{color:var(--on_btn)}
+#mmHome{display:flex;flex-direction:column;gap:6px;line-height:1.4}
+#mmHome:empty{display:none}
+#mmHome .card,#mmHome .note{margin:0}
+#mmProf{margin:8px 0}
+#mmProf:empty{display:none}
+#mmHomeSlot:empty,#mmProfSlot:empty{display:none}
+</style>
+</head>
+<body><div id="app" class="mm"></div>
+<noscript>WITH US Society needs JavaScript.</noscript>
+<script>/* Small helpers for all member-module screens. Everything that comes from the server or a file goes through esc(). */
+var MMUI = (function(){
+  var P = {
+    moon:'<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', back:'<path d="M15 6 9 12l6 6"/>', go:'<path d="M9 6l6 6-6 6"/>', tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path d="M6 6l12 12M18 6 6 18"/>',
+    home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', loan:'<path d="M9 12.5 11 14.5 15.5 10"/><circle cx="12" cy="12" r="9"/>', pay:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
+    hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
+  };
+  var M = { en:['January','February','March','April','May','June','July','August','September','October','November','December'], mr:['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'] };
+  var U = { lang:'en' };
+  U.esc = function(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+  U.svg = function(k, c){ return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (c ? ' class="' + c + '"' : '') + '>' + P[k] + '</svg>'; };
+  // Words: { key: [English, Marathi] }. {n} is filled in and made safe; {!n} is markup that the program itself made.
+  U.words = function(W){ return function(k, v){ var e = W[k]; if(!e) return k; var s = (U.lang === 'mr' && e[1]) || e[0]; return s.replace(/\{(!?)(\w+)\}/g, function(_, raw, n){ var x = v && v[n] !== undefined ? v[n] : ''; return raw ? x : U.esc(x); }); }; };
+  U.rs = function(n){ n = Math.round(Number(n || 0) * 100) / 100; var neg = n < 0, a = Math.abs(n), w = Math.floor(a), d = Math.round((a - w) * 100), s = String(w), t = s.slice(-3), h = s.slice(0, -3).replace(/\B(?=(\d\d)+(?!\d))/g, ','); return (neg ? '-' : '') + '₹' + (h ? h + ',' : '') + t + (d ? '.' + ('0' + d).slice(-2) : ''); };
+  U.date = function(s){ s = String(s || ''); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; };
+  U.time = function(s){ s = String(s || ''); if(!/T\d\d:\d\d/.test(s)) return ''; var h = +s.slice(11, 13), m = s.slice(14, 16), k = (h % 12) || 12; return U.lang === 'mr' ? (h < 4 ? 'रात्री' : h < 12 ? 'सकाळी' : h < 16 ? 'दुपारी' : h < 20 ? 'संध्याकाळी' : 'रात्री') + ' ' + k + ':' + m : k + ':' + m + (h < 12 ? ' am' : ' pm'); };
+  U.when = function(s){ var t = U.time(s); return U.date(s) + (t ? ', ' + t : ''); };
+  U.month = function(k, short){ var m = /^(\d{4})-(\d{2})$/.exec(String(k || '')); if(!m) return ''; var n = M[U.lang === 'mr' ? 'mr' : 'en'][+m[2] - 1]; return (short && U.lang !== 'mr' ? n.slice(0, 3) : n) + ' ' + m[1]; };
+  U.months = function(a){ a = a || []; if(a.length < 2) return U.month(a[0]); var y = a[0].slice(0, 4), one = a.every(function(k){ return k.slice(0, 4) === y; }), and = U.lang === 'mr' ? ' आणि ' : ' and '; var n = a.map(function(k){ return one ? U.month(k).replace(/ \d{4}$/, '') : U.month(k); }); return n.slice(0, -1).join(', ') + and + n[n.length - 1] + (one ? ' ' + y : ''); };
+  U.monthEnd = function(k){ var y = +k.slice(0, 4), m = +k.slice(5, 7); return k + '-' + ('0' + new Date(y, m, 0).getDate()).slice(-2); };
+  U.mob = function(s){ s = String(s || '').replace(/\D/g, '').slice(-10); return s ? s.slice(0, 5) + ' ' + s.slice(5) : ''; };
+  U.name = function(s){ s = String(s || '').replace(/\s+/g, ' ').trim(); return s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s.\-])([a-z])/g, function(_, a, b){ return a + b.toUpperCase(); }) : s; };
+  var att = function(a, v){ return (a ? ' data-a="' + a + '"' : '') + (v !== undefined && v !== null ? ' data-v="' + U.esc(v) + '"' : ''); };
+  U.btn = function(t, a, c, v, more){ return '<button type="button" class="btn ' + (c || 'solid') + '"' + att(a, v) + (more ? ' ' + more : '') + '>' + t + '</button>'; };
+  U.ib = function(k, l, a){ return '<button type="button" class="icon-btn" aria-label="' + l + '"' + att(a) + '>' + U.svg(k) + '</button>'; };
+  U.kv = function(a, b, c){ return '<div class="kv"><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>'; };
+  U.pill = function(t, c){ return '<span class="pill ' + (c || '') + '">' + t + '</span>'; };
+  U.note = function(h, t, c){ return '<div class="note ' + (c || '') + '">' + (h ? '<b class="h">' + h + '</b>' : '') + (t || '') + '</div>'; };
+  U.card = function(h, c){ return '<div class="card ' + (c || '') + '">' + h + '</div>'; };
+  U.opt = function(t, s, on, a, v, o){ o = o || {}; return '<button type="button" class="opt' + (on ? ' on' : '') + (o.off ? ' off' : '') + '"' + (o.off ? ' aria-disabled="true"' : att(a, v)) + ' role="' + (o.role || (o.round ? 'radio' : 'checkbox')) + '" aria-checked="' + (on ? 'true' : 'false') + '">' + (o.sw ? '' : '<span class="box' + (o.round ? ' round' : '') + '">' + U.svg('tick') + '</span>') + '<span><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + (o.r ? '<span class="r">' + o.r + '</span>' : '') + (o.sw ? '<span class="sw"></span>' : '') + '</button>'; };
+  U.row = function(t, a, s, v){ return '<button type="button" class="app"' + att(a, v) + '><span>' + t + (s ? '<small>' + s + '</small>' : '') + '</span>' + U.svg('go', 'go') + '</button>'; };
+  U.fld = function(l, id, v, o){ o = o || {}; return '<div class="fld"><label for="' + id + '">' + l + '</label><input class="in" id="' + id + '" type="' + (o.type || 'text') + '" value="' + U.esc(v) + '"' + (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + ' autocomplete="' + (o.auto || 'off') + '"' + (o.ph ? ' placeholder="' + U.esc(o.ph) + '"' : '') + (o.more ? ' ' + o.more : '') + '>' + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
+  U.copy = function(l, v, b, raw){ return '<div class="copy"><div><span>' + l + '</span><b>' + U.esc(v) + '</b></div>' + U.btn(b, 'copy', 'outline', raw || v) + '</div>'; };
+  U.sheet = function(h){ return '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true">' + h + '</div></div>'; };
+  U.load = function(t){ return '<div class="load" role="status"><div class="spin"></div>' + t + '</div>'; };
+  U.copyText = function(s){
+    var old = function(){ var t = document.createElement('textarea'), ok = false; t.value = s; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, s.length); try{ ok = document.execCommand('copy'); }catch(e){} t.remove(); return ok; };
+    return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(s).then(function(){ return true; }, old) : Promise.resolve(old());
+  };
+  U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
+  // a picture to save or share: rows of text on white, with the logo and an optional QR code
+  U.picture = function(o){
+    var W = 900, c = document.createElement('canvas'), x = c.getContext('2d'), f = function(s, w){ return (w || 500) + ' ' + s + "px Mukta,'Noto Sans Devanagari',sans-serif"; }, H = 190 + (o.qr ? 700 : 0) + (o.big ? 110 : 0) + (o.sub || []).length * 46 + (o.rows || []).length * 70 + (o.foot ? 90 : 30); c.width = W; c.height = H;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#0F5C63'; x.fillRect(0, 0, W, 120); if(o.logo){ x.save(); x.beginPath(); x.arc(75, 60, 40, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip(); try{ x.drawImage(o.logo, 35, 20, 80, 80); }catch(e){} x.restore(); }
+    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Society', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
+    x.textAlign = 'center'; x.fillStyle = '#14323A'; if(o.title){ fit(o.title, 38, 700, 820); x.fillText(o.title, W / 2, y); y += 40; } if(o.big){ x.font = f(76, 700); x.fillText(o.big, W / 2, y + 45); y += 105; }
+    (o.sub || []).forEach(function(t){ x.fillStyle = '#4A6670'; fit(t, 30, 500, 840); x.fillText(t, W / 2, y + 12); y += 46; }); if(o.qr){ MMQR.draw(x, o.qr, W / 2 - 330, y + 5, 660); y += 690; }
+    (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
+    if(o.foot){ x.textAlign = 'center'; x.fillStyle = '#7A4E10'; fit(o.foot, 32, 700, 840); x.fillText(o.foot, W / 2, y + 42); }
+    return new Promise(function(ok){ c.toBlob(ok, 'image/png'); });
+  };
+  U.save = function(blob, name){ var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 30000); };
+  // gives 'shared', 'saved' or 'stopped'
+  U.share = function(blob, name){ var f; try{ f = new File([blob], name, { type:'image/png' }); }catch(e){} if(f && navigator.canShare && navigator.canShare({ files:[f] })) return navigator.share({ files:[f] }).then(function(){ return 'shared'; }, function(e){ if(e && e.name === 'AbortError') return 'stopped'; U.save(blob, name); return 'saved'; }); U.save(blob, name); return Promise.resolve('saved'); };
+  U.phone = function(){ var u = navigator.userAgent; return /Android/i.test(u) ? 'Android' : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPhone' : 'Computer'); };
+  U.app = function(){ var w = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0; try{ if(w) sessionStorage.setItem('withusApp', '1'); else w = sessionStorage.getItem('withusApp') === '1'; }catch(e){} return w; };
+  U.rid = function(){ var a = new Uint8Array(16), s = ''; crypto.getRandomValues(a); a.forEach(function(b){ s += ('0' + b.toString(16)).slice(-2); }); return 'r-' + s; };
+  U.setLook = function(){ var d = ''; try{ d = localStorage.getItem('withusTheme') || ''; U.lang = localStorage.getItem('withusLang') === 'mr' ? 'mr' : 'en'; }catch(e){} if(!d) d = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; U.dark = d === 'dark'; var h = document.documentElement; h.lang = U.lang; h.classList.toggle('dark', U.dark); h.setAttribute('data-theme', U.dark ? 'dark' : 'light'); var m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = U.dark ? '#0A383D' : '#0F5C63'; };
+  U.flip = function(what){ try{ if(what === 'lang') localStorage.setItem('withusLang', U.lang === 'mr' ? 'en' : 'mr'); else localStorage.setItem('withusTheme', U.dark ? 'light' : 'dark'); }catch(e){} U.setLook(); };
+  // one request to the script; keys go in the body, never in the address
+  U.post = function(url, body){ var c = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if(c) c.abort(); }, 45000); return fetch(url, { method:'POST', body:JSON.stringify(body), signal:c ? c.signal : undefined, cache:'no-store' }).then(function(r){ return r.json(); }).then(function(x){ clearTimeout(t); return x || { ok:false, error:'net' }; }, function(){ clearTimeout(t); return { ok:false, error:'net' }; }); };
+  return U;
+})();
+
+/* Every text of the opening page: [English, Marathi]. Words that a phone shows in English stay in English. */
+var OW = {
+ theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], back:['Back','मागे'], show:['Show','दाखवा'], hide:['Hide','लपवा'],
+ sub:['Savings and loans, together','बचत आणि कर्ज, सगळे मिळून'], in:['Sign in','साइन इन करा'], who:['Mobile number or username','मोबाईल क्रमांक किंवा युजरनेम'], pin:['6-digit PIN','6 अंकी PIN'], pass:['Password','पासवर्ड'], keep:['Remember me on this phone','या फोनवर मला लक्षात ठेवा'], busy:['Signing in…','साइन इन होत आहे…'],
+ fPin:['I forgot my PIN','मी PIN विसरलो'], fPass:['I forgot my password','मी पासवर्ड विसरलो'], first:['First time?','पहिल्यांदा येत आहात?'], firstD:['Use the 6-digit PIN that an admin gave you. No PIN yet? Ask an admin.','ॲडमिनने दिलेला 6 अंकी PIN वापरा. PIN नाही? ॲडमिनला विचारा.'], adm:['Admins','ॲडमिनसाठी'], admD:['To see your own savings, sign in with your mobile number and PIN.','स्वतःची बचत पाहण्यासाठी तुमचा मोबाईल क्रमांक आणि PIN वापरा.'],
+ get:['Get the app on this phone','या फोनवर ॲप घ्या'], getS:['Free, with its own icon','मोफत, स्वतःच्या आयकॉनसह'],
+ eWho:['Type your 10-digit mobile number.','तुमचा 10 अंकी मोबाईल क्रमांक टाका.'], ePin:['Type your 6-digit PIN.','तुमचा 6 अंकी PIN टाका.'], ePass:['Type your username and password.','युजरनेम आणि पासवर्ड टाका.'], eNet:['No connection. Check the internet and try again.','संपर्क झाला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.'], eBadM:['The mobile number or the PIN is not right. {n} tries left.','मोबाईल क्रमांक किंवा PIN बरोबर नाही. {n} प्रयत्न बाकी.'], eBad1:['The mobile number or the PIN is not right. 1 try left.','मोबाईल क्रमांक किंवा PIN बरोबर नाही. 1 प्रयत्न बाकी.'], eBadA:['Wrong username or password. Tries left: {n}.','युजरनेम किंवा पासवर्ड चुकीचा. उरलेले प्रयत्न: {n}.'], eLock:['Too many wrong tries. Sign-in is paused for {n} minutes.','खूप चुकीचे प्रयत्न झाले. साइन इन {n} मिनिटे बंद आहे.'], eDay:['Too many wrong tries today. Try again tomorrow, or ask an admin.','आज खूप चुकीचे प्रयत्न झाले. उद्या पुन्हा प्रयत्न करा किंवा ॲडमिनला विचारा.'], eBusy:['The app is busy. Please try again.','ॲप व्यस्त आहे. पुन्हा प्रयत्न करा.'], eGen:['Sign-in did not work. Please try again.','साइन इन झाले नाही. पुन्हा प्रयत्न करा.'],
+ closed:['The member app is closed for now','सदस्यांचे ॲप सध्या बंद आहे'], closedD:['Your records are safe. Pay and ask as you did before. An admin will tell you when it opens.','तुमच्या नोंदी सुरक्षित आहेत. पूर्वीप्रमाणे पैसे भरा आणि विचारा. ॲप सुरू झाल्यावर ॲडमिन सांगतील.'], ended:['Please sign in again','कृपया पुन्हा साइन इन करा'], endedD:['You were signed out. This happens after 60 days without use, with a new PIN, or when a phone is signed out.','तुम्ही साइन आउट झालात. 60 दिवस वापर नसल्यास, नवीन PIN दिल्यास किंवा फोन साइन आउट केल्यास असे होते.'], endedA:['Your session has ended. Please sign in again.','तुमचे सत्र संपले. कृपया पुन्हा साइन इन करा.'],
+ hT:['Cannot sign in?','साइन इन होत नाही?'], lockT:['Sign-in is paused for {n} minutes','साइन इन {n} मिनिटे बंद आहे'], lockD:['There were 5 wrong tries. Wait, or ask an admin to unlock it.','5 चुकीचे प्रयत्न झाले. थांबा किंवा ॲडमिनला ते सुरू करायला सांगा.'], forgot:['Forgot your PIN?','PIN विसरलात?'], h1:['Call or meet an admin you know.','तुमच्या ओळखीच्या ॲडमिनला फोन करा किंवा भेटा.'], h2:['The admin checks that it is really you.','तुम्हीच आहात याची ॲडमिन खात्री करतात.'], h3:['He tells you your PIN, or sets a new one.','ते तुमचा PIN सांगतात किंवा नवीन PIN देतात.'], h4:['Sign in with the PIN he tells you.','त्यांनी सांगितलेल्या PIN ने साइन इन करा.'], own:['Keep your PIN to yourself','तुमचा PIN कोणालाही सांगू नका'], ownD:['Only you and the admins can know it. If you think somebody else does, ask for a new one. It is different from your UPI PIN.','तो फक्त तुम्हाला आणि ॲडमिनना माहीत असू शकतो. दुसऱ्या कोणाला माहीत झाला असे वाटल्यास नवीन PIN मागा. हा तुमच्या UPI PIN पेक्षा वेगळा आहे.'], toIn:['Back to sign in','साइन इनकडे परत'],
+ paT:['Forgot your password?','पासवर्ड विसरलात?'], pa1:['Admin2 asks admin1 to reset the password.','ॲडमिन2 ने ॲडमिन1 ला पासवर्ड बदलायला सांगावे.'], pa2:['Admin1 can reset his own password only in the script editor, as the README describes.','ॲडमिन1 ला स्वतःचा पासवर्ड फक्त स्क्रिप्ट एडिटरमध्ये बदलता येतो. कृती README मध्ये आहे.'],
+ // installing
+ gT:['Get the app','ॲप घ्या'], g1:['You need only one of these. Both give the same app and the same icon.','यापैकी फक्त एकच घ्या. दोन्हींमध्ये तेच ॲप आणि तोच आयकॉन मिळतो.'], g0:['This gives you the app with its own icon, free.','यातून तुम्हाला स्वतःच्या आयकॉनसह ॲप मोफत मिळते.'], gc:['No file and no warnings.','फाइल नाही, इशारे नाहीत.'], ga:['This is a file. The phone warns you and asks you to allow it.','ही एक फाइल आहे. फोन इशारा देतो आणि परवानगी मागतो.'],
+ iA:['Install the app file','ॲप फाइल इन्स्टॉल करा'], a1:['The download has started. If it has not, open the society’s link in {!c} and tap {!d}.','डाउनलोड सुरू झाले आहे. झाले नसेल, तर सोसायटीची लिंक {!c} मध्ये उघडा आणि {!d} दाबा.'], a2:['Chrome warns about app files. Check the file name and tap {!s}. On older phones the button is {!o}.','Chrome ॲप फाइलबद्दल इशारा देते. फाइलचे नाव तपासा आणि {!s} दाबा. जुन्या फोनवर बटण {!o} असते.'], a3:['Tap {!s} when the download ends. If the phone asks, tap {!t} and allow it for now.','डाउनलोड संपल्यावर {!s} दाबा. फोनने विचारल्यास {!t} दाबा आणि आत्तापुरती परवानगी द्या.'], a4:['Tap {!s}, then open {!w} and sign in.','{!s} दाबा, मग {!w} उघडा आणि साइन इन करा.'], a5:['Switch that permission off again.','ती परवानगी पुन्हा बंद करा.'],
+ real:['How to know the real app','खरे ॲप कसे ओळखायचे'], realD:['Download it only from {!u}. We never send it as a file. It never asks for your UPI PIN, SMS or contacts.','ते फक्त {!u} वरून घ्या. आम्ही ते कधीही फाइल म्हणून पाठवत नाही. ते कधीही UPI PIN, SMS किंवा संपर्क मागत नाही.'], sam:['Samsung phone, or a warning that blocks it?','Samsung फोन, किंवा इशारा येऊन अडले?'], samD:['Newer Samsung phones have {!b}, which stops apps from outside the store. Do not switch it off. Use “Install from Chrome” instead.','नव्या Samsung फोनमध्ये {!b} असते. ते स्टोअरबाहेरील ॲप थांबवते. ते बंद करू नका. त्याऐवजी “Chrome मधून घ्या” वापरा.'], dl:['Download the app (APK)','ॲप डाउनलोड करा (APK)'], dl2:['Download again','पुन्हा डाउनलोड करा'], ch:['Install from Chrome','Chrome मधून घ्या'],
+ iC:['Install from Chrome','Chrome मधून घ्या'], cM:['Chrome does not offer the install by itself on this phone. Use its menu instead.','या फोनवर Chrome स्वतःहून इन्स्टॉल सुचवत नाही. त्याऐवजी मेनू वापरा.'], c1:['Open the society’s link in {!c}.','सोसायटीची लिंक {!c} मध्ये उघडा.'], c2:['Tap the three dots at the top right.','वर उजवीकडील तीन ठिपके दाबा.'], c3:['Tap {!a}.','{!a} दाबा.'], c3b:['Tap {!s}.','{!s} दाबा.'], c4:['Open {!w} from your home screen or app list, and sign in.','होम स्क्रीन किंवा ॲपच्या यादीतून {!w} उघडा आणि साइन इन करा.'], cIn:['Already installed?','आधीच घेतले आहे?'], cInD:['Then look for the WITH US icon on your phone.','मग फोनवर WITH US चा आयकॉन शोधा.'], done:['The app is installed. Open WITH US from your home screen.','ॲप घेतले आहे. होम स्क्रीनवरून WITH US उघडा.'],
+ iI:['Add WITH US to your iPhone','iPhone वर WITH US घ्या'], i1:['Open the society’s link in {!s}.','सोसायटीची लिंक {!s} मध्ये उघडा.'], i2:['Tap {!s} {!i}. On some iPhones, tap the three dots first.','{!s} {!i} दाबा. काही iPhone वर आधी तीन ठिपके दाबा.'], i3:['Scroll down and tap {!s}.','खाली जा आणि {!s} दाबा.'], i4:['Keep {!o} on, then tap {!a}.','{!o} चालू ठेवा, मग {!a} दाबा.'], i5:['Open the new {!w} icon and sign in there.','नवीन {!w} आयकॉन उघडा आणि तिथे साइन इन करा.'], iN:['You need to sign in once more','पुन्हा एकदा साइन इन करावे लागेल'], iND:['The icon does not share the sign-in with Safari. After that, always use the icon.','आयकॉन आणि Safari यांचे साइन इन वेगळे असते. त्यानंतर नेहमी आयकॉन वापरा.'], added:['I have added it','मी घेतले'],
+ iP:['On your phone','तुमच्या फोनवर'], pD:['Open this address on your phone to get the app there. On this computer you can use the page as it is.','ॲप घेण्यासाठी हा पत्ता तुमच्या फोनवर उघडा. या संगणकावर हे पान असेच वापरता येते.']
+};
+
+/* The one opening page: sign-in for members and admins, PIN help, and how to put the app on the phone. */
+(function(){
+  var U = MMUI, t = U.words(OW), btn = U.btn, note = U.note, root = document.getElementById('app'), API = window.MM_API || 'https://script.google.com/macros/s/AKfycbw4lpRg6Yk42Etzge9b6b3hZjdpAuBw_qEbzjdT2jDiXOi7mSYVJt9K1-lAxNqfkKx2/exec', q = new URLSearchParams(location.search), LS = window.localStorage;
+  var get = function(k){ try{ return LS.getItem(k); }catch(e){ return null; } }, js = function(k){ try{ return JSON.parse(get(k) || 'null'); }catch(e){ return null; } }, B = function(s){ return '<b>' + s + '</b>'; }, SITE = 'husenmiyanbobade.github.io/with-us-society';
+  var mem = js('mmSession'), adm = false; try{ adm = !!(LS.getItem('withusSession') || sessionStorage.getItem('withusSession')); }catch(e){}
+  var last = get('withusLast'), as = q.get('as') || '';
+  // Signed in already: straight on, to the side that was used last. An older admin phone has a session but no "last" mark.
+  if(!as && !q.get('install')){
+    var to = mem && mem.token && (last === '"member"' || !adm) ? 'app.html' : adm ? 'admin.html' : ''; if(to){ location.replace(to); return; }
+  }
+  if(as === 'member' && mem && mem.token){ location.replace('app.html'); return; } if(as === 'admin' && adm){ location.replace('admin.html'); return; }
+  U.setLook();
+  var S = { v:'', who:'', pw:'', show:false, keep:true, err:'', busy:false, lock:0, why:q.get('why') || '', apk:false, ask:null, msg:'' }, ph = U.phone(), inApp = U.app();
+  if(q.get('install')) S.v = ph === 'iPhone' ? 'ios' : ph === 'Android' ? 'get' : 'pc';
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  var isAdm = function(){ return S.who ? !/^[\d+\s\-]*$/.test(S.who) : as === 'admin'; }, mob = function(){ return S.who.replace(/\D/g, '').replace(/^(?:0|91)(?=\d{10}$)/, ''); };
+  function top(big, title){ var a = '<div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div>'; return big ? '<div class="hero">' + a + '<img src="logo-128.png" alt="WITH US logo"><h1>WITH US Society</h1><p>' + t('sub') + '</p></div>' : '<header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span>' + a + '</div><div class="backrow">' + U.ib('back', t('back'), 'home') + '<h1 class="b-title">' + title + '</h1></div></header>'; }
+  var li = function(a){ return '<ol class="steps">' + a.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'; }, shot = function(h){ return '<div class="shot">' + h + '</div>'; }, ico = '<span style="display:flex;gap:10px;align-items:center"><img src="icon-192.png" alt=""><span><b>WITH US</b><br><small style="color:var(--mute);font-size:13px">' + SITE.split('/')[0] + '</small></span></span>';
+  var apkBtn = function(k, c){ return '<a class="btn ' + c + '" href="WITH-US.apk" download="WITH-US.apk" data-a="dl">' + t(k) + '</a>'; }, choice = function(b, k){ return '<div class="card">' + b + '<p class="mut" style="margin-top:8px;font-size:14.5px">' + t(k) + '</p></div>'; };
+  var V = {
+    '':function(){
+      var a = isAdm(), h = S.why === 'closed' ? note(t('closed'), t('closedD'), 'warn') : S.why === 'ended' ? note(t('ended'), t(as === 'admin' ? 'endedA' : 'endedD')) : '';
+      h += '<form class="card" style="padding:16px 14px" id="f" autocomplete="on" novalidate><h3 style="font-size:20px;margin-bottom:12px">' + t('in') + '</h3><p class="err" id="err" role="alert">' + S.err + '</p>'
+        + '<div class="fld"><label for="who">' + t('who') + '</label><input class="in" id="who" name="username" type="text" value="' + U.esc(S.who) + '" maxlength="40" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>'
+        + '<div class="fld"><label for="pw" id="pwl">' + t(a ? 'pass' : 'pin') + '</label><div class="pwrow"><input class="in" id="pw" name="password" type="' + (S.show ? 'text' : 'password') + '" value="' + U.esc(S.pw) + '" maxlength="' + (a ? 100 : 6) + '"' + (a ? '' : ' inputmode="numeric"') + ' autocomplete="current-password" autocapitalize="none"><button type="button" data-a="eye">' + t(S.show ? 'hide' : 'show') + '</button></div></div>'
+        + '<div id="kp"' + (a ? '' : ' hidden') + '>' + U.opt(t('keep'), '', S.keep, 'keep') + '</div><button type="submit" class="btn solid block" id="go"' + (S.busy ? ' disabled' : '') + '>' + t(S.busy ? 'busy' : 'in') + '</button><div class="gap"></div><button type="button" class="btn ghost block" data-a="help" id="fg">' + t(a ? 'fPass' : 'fPin') + '</button></form><div id="hint">' + hint(a) + '</div>';
+      if(!inApp) h += U.row(t('get'), 'inst', t('getS'));
+      return [top(true), h, ''];
+    },
+    help:function(){ return isAdm() ? [top(false, t('hT')), '<div class="card"><h3 style="margin-bottom:8px">' + t('paT') + '</h3>' + li([t('pa1'), t('pa2')]) + '</div>', btn(t('toIn'), 'home', 'outline')] : [top(false, t('hT')), (S.lock ? note(t('lockT', { n:S.lock }), t('lockD'), 'bad') : '') + '<div class="card"><h3 style="margin-bottom:8px">' + t('forgot') + '</h3>' + li([t('h1'), t('h2'), t('h3'), t('h4')]) + '</div>' + note(t('own'), t('ownD')), btn(t('toIn'), 'home', 'outline')]; },
+    // Two choices of the same weight. The second is there only when the app file is on the website.
+    get:function(){ return [top(false, t('gT')), (S.msg ? note('', S.msg) : '') + '<p class="txt" style="margin-top:0">' + t(S.apk ? 'g1' : 'g0') + '</p>' + choice(btn(t('ch'), 'ask', 'solid block'), 'gc') + (S.apk ? choice(apkBtn('dl', 'solid block'), 'ga') + realNote() : ''), '']; },
+    apk:function(){ return [top(false, t('iA')), li([t('a1', { c:B('Chrome'), d:B(t('dl2')) }), t('a2', { s:B('Download anyway'), o:B('OK') }) + shot('<div class="hl">WITH-US.apk<span>Download anyway</span></div>'), t('a3', { s:B('Open'), t:B('Settings') }) + shot('<div class="hl">Allow from this source<span class="on"><span class="sw"></span></span></div>'), t('a4', { s:B('Install'), w:B('WITH US') }), t('a5')]) + realNote() + note(t('sam'), t('samD', { b:B('Auto Blocker') }), 'warn'), apkBtn('dl2', 'outline') + btn(t('ch'), 'ask', 'outline')]; },
+    chrome:function(){ return [top(false, t('iC')), note('', t('cM')) + li([t('c1', { c:B('Chrome') }), t('c2'), t('c3', { a:B('Add to home screen') }) + shot('<div class="hl">Add to home screen</div>'), t('c3b', { s:B('Install') }) + shot('<div>' + ico + '</div><div class="hl" style="justify-content:flex-end">Install</div>'), t('c4', { w:B('WITH US') })]) + note(t('cIn'), t('cInD')), btn(t('back'), 'up', 'outline')]; },
+    ios:function(){ return [top(false, t('iI')), li([t('i1', { s:B('Safari') }), t('i2', { s:B('Share'), i:U.svg('share', 'shic') }), t('i3', { s:B('Add to Home Screen') }) + shot('<div>Add to Favourites</div><div class="hl">Add to Home Screen<span aria-hidden="true" style="font-size:20px">+</span></div>'), t('i4', { o:B('Open as Web App'), a:B('Add') }) + shot('<div>' + ico + '</div><div class="hl">Open as Web App<span class="on"><span class="sw"></span></span></div>'), t('i5', { w:B('WITH US') })]) + note(t('iN'), t('iND')), btn(t('added'), 'home', 'outline')]; },
+    pc:function(){ return [top(false, t('iP')), '<p class="txt">' + t('pD') + '</p><div class="card"><b style="overflow-wrap:anywhere">' + SITE + '</b></div>', btn(t('toIn'), 'home', 'outline')]; }
+  };
+  function realNote(){ return note(t('real'), t('realD', { u:'<span style="overflow-wrap:anywhere">' + SITE + '</span>' })); }
+  function hint(a){ return a ? note(t('adm'), t('admD')) : note(t('first'), t('firstD')); }
+  function draw(){ var p = V[S.v](); root.innerHTML = '<div class="wrap">' + (S.v ? p[0] : '') + '<main class="main" id="main"' + (S.v ? '' : ' style="padding:0"') + '>' + (S.v ? p[1] : p[0] + '<div style="padding:16px 12px">' + p[1] + '</div>') + '</main>' + (p[2] ? '<div class="foot">' + p[2] + '</div>' : '') + '</div>'; }
+  function go(v){ if(v && !S.v) try{ history.pushState({}, ''); }catch(e){} S.v = v; S.msg = ''; draw(); }
+  function err(s){ S.err = s; S.busy = false; if(!S.v) draw(); }
+  function send(){
+    var a = isAdm(), m = mob(); S.why = ''; if(S.busy) return;
+    if(a ? !S.who.trim() || !S.pw : false) return err(t('ePass')); if(!a && m.length !== 10) return err(t('eWho')); if(!a && !/^\d{6}$/.test(S.pw)) return err(t('ePin'));
+    S.busy = true; S.err = ''; draw();
+    if(a){
+      var dev = get('withusDevice'); if(!dev){ dev = 'd' + U.rid().slice(2); try{ LS.setItem('withusDevice', dev); }catch(e){} }
+      U.post(API, { kind:'login', user:S.who.trim(), pass:S.pw, dev:dev }).then(function(r){
+        if(r.ok && r.token){ S.pw = ''; try{ LS.removeItem('withusSession'); sessionStorage.removeItem('withusSession'); var to = S.keep ? LS : sessionStorage; to.setItem('withusSession', r.token); to.setItem('withusWho', JSON.stringify({ u:r.user || S.who.trim(), r:r.role || '' })); LS.setItem('withusLast', '"admin"'); }catch(e){} location.replace('admin.html'); return; }
+        err(r.error === 'locked' ? t('eLock', { n:r.minutes || 15 }) : r.error === 'bad-login' ? t('eBadA', { n:r.left }) : r.error === 'net' ? t('eNet') : r.error === 'busy' ? t('eBusy') : t('eGen'));
+      }); return;
+    }
+    U.post(API, { kind:'mLogin', mobile:m, pin:S.pw, phone:ph, dk:(mem && mem.dk) || '' }).then(function(r){
+      if(r.ok && r.token){ S.pw = ''; try{ LS.setItem('mmSession', JSON.stringify({ token:r.token, dk:r.dk, id:r.id, name:r.name })); LS.setItem('withusLast', '"member"'); LS.removeItem('mmMe'); }catch(e){} location.replace('app.html'); return; }
+      S.pw = ''; if(r.error === 'closed'){ S.why = 'closed'; return err(''); } if(r.error === 'locked' && !r.today){ S.lock = r.minutes || 15; S.busy = false; S.err = t('eLock', { n:S.lock }); go('help'); return; }
+      err(r.error === 'locked' ? t('eDay') : r.error === 'bad-login' ? (r.left === 1 ? t('eBad1') : t('eBadM', { n:r.left })) : r.error === 'net' ? t('eNet') : r.error === 'busy' || r.error === 'save-not-confirmed' ? t('eBusy') : t('eGen'));
+    });
+  }
+  var A = { theme:function(){ U.flip('theme'); draw(); }, lang:function(){ U.flip('lang'); S.err = ''; draw(); }, home:function(){ if(history.state) history.back(); else go(''); }, help:function(){ go('help'); }, inst:function(){ go(ph === 'iPhone' ? 'ios' : ph === 'Android' ? 'get' : 'pc'); }, dl:function(){ setTimeout(function(){ if(S.v === 'get') go('apk'); }, 300); },
+    eye:function(){ S.show = !S.show; draw(); }, keep:function(){ S.keep = !S.keep; draw(); },
+    up:function(){ go('get'); },
+    // Chrome's own question when Chrome offers it, otherwise the way through its menu.
+    ask:function(){ if(!S.ask) return go('chrome'); var e = S.ask; S.ask = null; e.prompt(); e.userChoice.then(function(c){ if(c.outcome === 'accepted'){ S.v = 'get'; S.msg = t('done'); draw(); } }, function(){}); } };
+  root.addEventListener('click', function(ev){ var e = ev.target.closest('[data-a]'); if(e && A[e.getAttribute('data-a')]) A[e.getAttribute('data-a')](); });
+  root.addEventListener('submit', function(ev){ ev.preventDefault(); S.who = document.getElementById('who').value; S.pw = document.getElementById('pw').value; send(); });
+  root.addEventListener('input', function(ev){
+    var e = ev.target, was = isAdm(); if(e.id === 'pw'){ S.pw = e.value; return; } if(e.id !== 'who') return; S.who = e.value; var a = isAdm(), p = document.getElementById('pw'); if(a === was) return;
+    document.getElementById('pwl').textContent = t(a ? 'pass' : 'pin'); document.getElementById('fg').textContent = t(a ? 'fPass' : 'fPin'); document.getElementById('hint').innerHTML = hint(a); document.getElementById('kp').hidden = !a; p.maxLength = a ? 100 : 6; if(a) p.removeAttribute('inputmode'); else p.setAttribute('inputmode', 'numeric'); p.value = S.pw = '';
+  });
+  window.addEventListener('popstate', function(){ S.v = ''; S.msg = ''; draw(); });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); S.ask = e; });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) location.reload(); });
+  draw();
+  // The button for the app file appears only when the file is really there.
+  if(!inApp && ph === 'Android') fetch('WITH-US.apk', { method:'HEAD', cache:'no-store' }).then(function(r){ if(r.ok && !/text\/html/.test(r.headers.get('content-type') || '')){ S.apk = true; if(S.v === 'get') draw(); } }, function(){});
+})();
+
+/* Used by all pages: starts the one service worker, and loads a newer page when nothing is open. */
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.type === 'updated' && window.MM_FRESH) window.MM_FRESH(); });
+}
+</script>
+</body>
+</html>
