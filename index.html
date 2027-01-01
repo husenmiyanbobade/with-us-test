@@ -28,6 +28,17 @@
 .mm .logo{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover}
 .mm .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .mm .icon-btn svg{width:20px;height:20px}
+.mm .icon-btn{position:relative}
+.mm .icon-btn i{position:absolute;right:9px;top:8px;width:10px;height:10px;border-radius:50%;background:#FFC24B;border:2px solid var(--hdr)}
+.mm .picin{position:absolute;opacity:0;width:1px;height:1px}
+.mm .btn:focus-within{outline:2px solid var(--outline);outline-offset:2px}
+.mm .thumb{display:block;max-width:100%;max-height:220px;margin:0 auto 10px;border:1px solid var(--line);border-radius:10px}
+.mm .typed{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+.mm .typed a{color:inherit;text-decoration:underline;font-weight:600}
+.mm .typed.cut,.mm .cut .typed{max-height:6em;overflow:hidden}
+.mm .ptitle{font-size:20px;line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere}
+.mm .full + .typed{margin-top:12px}
+.mm .full{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
 .mm .pill-lang{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:13px}
 .mm .hdr{background:var(--hdr);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:none}
 .mm .b-top{display:flex;align-items:center;gap:8px}
@@ -238,7 +249,7 @@ var MMUI = (function(){
   var P = {
     moon:'<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', back:'<path d="M15 6 9 12l6 6"/>', go:'<path d="M9 6l6 6-6 6"/>', tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path d="M6 6l12 12M18 6 6 18"/>',
     home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', loan:'<path d="M9 12.5 11 14.5 15.5 10"/><circle cx="12" cy="12" r="9"/>', pay:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
-    hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
+    bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>', hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
   };
   var M = { en:['January','February','March','April','May','June','July','August','September','October','November','December'], mr:['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'] };
   var U = { lang:'en' };
@@ -272,6 +283,14 @@ var MMUI = (function(){
     var old = function(){ var t = document.createElement('textarea'), ok = false; t.value = s; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, s.length); try{ ok = document.execCommand('copy'); }catch(e){} t.remove(); return ok; };
     return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(s).then(function(){ return true; }, old) : Promise.resolve(old());
   };
+  U.area = function(l, id, v, o){ return '<div class="fld"><label for="' + id + '">' + l + '</label><textarea class="in" id="' + id + '" rows="' + (o.rows || 3) + '" maxlength="' + o.max + '"' + (o.more ? ' ' + o.more : '') + '>' + U.esc(v) + '</textarea>' + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
+  // Text that somebody typed: shown as it is, never as HTML. Only http and https addresses can be tapped.
+  U.typed = function(s){
+    var out = '', at = 0; String(s || '').replace(/https?:\/\/[^\s<>"'`]+/gi, function(x, i){ var u = x.replace(/[.,;:!?)\]}]+$/, ''); out += U.esc(s.slice(at, i)); at = i + u.length; out += '<a href="' + U.esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + U.esc(u) + '</a>'; return x; });
+    return '<div class="typed">' + out + U.esc(String(s || '').slice(at)) + '</div>';
+  };
+  // A notice as the members see it. pic: '' none, 'load', 'fail', or the picture itself
+  U.notice = function(p, pic, words){ return '<h2 class="ptitle">' + U.esc(p.title) + '</h2>' + (pic === 'load' ? U.load(words.wait) : pic === 'fail' ? '<p class="err">' + words.fail + '</p>' : pic ? '<img class="full" alt="' + words.alt + '" src="' + pic + '">' : '') + U.typed(p.text); };
   U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
   // a picture to save or share: rows of text on white, with the logo and an optional QR code
   U.picture = function(o){

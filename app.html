@@ -28,6 +28,17 @@
 .mm .logo{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover}
 .mm .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .mm .icon-btn svg{width:20px;height:20px}
+.mm .icon-btn{position:relative}
+.mm .icon-btn i{position:absolute;right:9px;top:8px;width:10px;height:10px;border-radius:50%;background:#FFC24B;border:2px solid var(--hdr)}
+.mm .picin{position:absolute;opacity:0;width:1px;height:1px}
+.mm .btn:focus-within{outline:2px solid var(--outline);outline-offset:2px}
+.mm .thumb{display:block;max-width:100%;max-height:220px;margin:0 auto 10px;border:1px solid var(--line);border-radius:10px}
+.mm .typed{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+.mm .typed a{color:inherit;text-decoration:underline;font-weight:600}
+.mm .typed.cut,.mm .cut .typed{max-height:6em;overflow:hidden}
+.mm .ptitle{font-size:20px;line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere}
+.mm .full + .typed{margin-top:12px}
+.mm .full{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
 .mm .pill-lang{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:13px}
 .mm .hdr{background:var(--hdr);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:none}
 .mm .b-top{display:flex;align-items:center;gap:8px}
@@ -238,7 +249,7 @@ var MMUI = (function(){
   var P = {
     moon:'<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', back:'<path d="M15 6 9 12l6 6"/>', go:'<path d="M9 6l6 6-6 6"/>', tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path d="M6 6l12 12M18 6 6 18"/>',
     home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', loan:'<path d="M9 12.5 11 14.5 15.5 10"/><circle cx="12" cy="12" r="9"/>', pay:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
-    hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
+    bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>', hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
   };
   var M = { en:['January','February','March','April','May','June','July','August','September','October','November','December'], mr:['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'] };
   var U = { lang:'en' };
@@ -272,6 +283,14 @@ var MMUI = (function(){
     var old = function(){ var t = document.createElement('textarea'), ok = false; t.value = s; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, s.length); try{ ok = document.execCommand('copy'); }catch(e){} t.remove(); return ok; };
     return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(s).then(function(){ return true; }, old) : Promise.resolve(old());
   };
+  U.area = function(l, id, v, o){ return '<div class="fld"><label for="' + id + '">' + l + '</label><textarea class="in" id="' + id + '" rows="' + (o.rows || 3) + '" maxlength="' + o.max + '"' + (o.more ? ' ' + o.more : '') + '>' + U.esc(v) + '</textarea>' + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
+  // Text that somebody typed: shown as it is, never as HTML. Only http and https addresses can be tapped.
+  U.typed = function(s){
+    var out = '', at = 0; String(s || '').replace(/https?:\/\/[^\s<>"'`]+/gi, function(x, i){ var u = x.replace(/[.,;:!?)\]}]+$/, ''); out += U.esc(s.slice(at, i)); at = i + u.length; out += '<a href="' + U.esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + U.esc(u) + '</a>'; return x; });
+    return '<div class="typed">' + out + U.esc(String(s || '').slice(at)) + '</div>';
+  };
+  // A notice as the members see it. pic: '' none, 'load', 'fail', or the picture itself
+  U.notice = function(p, pic, words){ return '<h2 class="ptitle">' + U.esc(p.title) + '</h2>' + (pic === 'load' ? U.load(words.wait) : pic === 'fail' ? '<p class="err">' + words.fail + '</p>' : pic ? '<img class="full" alt="' + words.alt + '" src="' + pic + '">' : '') + U.typed(p.text); };
   U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
   // a picture to save or share: rows of text on white, with the logo and an optional QR code
   U.picture = function(o){
@@ -351,6 +370,55 @@ var MMQR = (function(){
 })();
 if(typeof module !== 'undefined') module.exports = MMQR;
 
+/* Messages to this phone, and making a picture smaller. Used by the member's app and by the admin page. */
+var MMPhone = (function(){
+  var U = MMUI, P = {}, LS = window.localStorage, flag = function(role, v){ try{ if(v === undefined) return LS.getItem('mmTell_' + role) || ''; if(v) LS.setItem('mmTell_' + role, v); else LS.removeItem('mmTell_' + role); }catch(e){} return ''; };
+  var bytes = function(s){ var r = atob((s + '==='.slice((s.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(r.length), i; for(i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; };
+  var b64 = function(b){ var s = ''; new Uint8Array(b).forEach(function(x){ s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var within = function(p, ms){ return Promise.race([p, new Promise(function(y, n){ setTimeout(function(){ n(new Error('slow')); }, ms); })]); };
+  var worker = function(){ return within(navigator.serviceWorker.ready, 8000); };
+  // 'ios': an iPhone shows messages only for an app on the Home Screen. 'old': this browser cannot. 'blocked': refused before.
+  P.state = function(){
+    if(U.phone() === 'iPhone' && navigator.standalone !== true && !window.matchMedia('(display-mode: standalone)').matches) return 'ios';
+    if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'old';
+    return Notification.permission === 'denied' ? 'blocked' : 'ready';
+  };
+  function subscribe(key){
+    return worker().then(function(reg){ return reg.pushManager.getSubscription().then(function(s){
+      var k = s && s.options && s.options.applicationServerKey; if(s && (!k || b64(k) === key)) return s;
+      return (s ? s.unsubscribe() : Promise.resolve()).then(function(){ return reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:bytes(key) }); });
+    }); });
+  }
+  // what the server knows about this phone; when it differs, it is sent again
+  function tell(role, key, call, who, quiet){
+    return subscribe(key).then(function(s){ var j = s.toJSON(), sig = [who.slice(-12), U.lang, j.endpoint.slice(-24)].join('|'); if(quiet && flag(role) === sig) return { ok:true };
+      return call({ sub:{ endpoint:j.endpoint, keys:j.keys }, lang:U.lang, quiet:!!quiet }).then(function(r){ if(r.ok) flag(role, sig); return r; }); });
+  }
+  // Only after a tap: the phone's own question comes first, before anything else is waited for.
+  P.on = function(role, key, call, who){
+    return Promise.resolve(Notification.requestPermission()).then(function(p){ if(p !== 'granted') return { ok:false, error:p === 'denied' ? 'blocked' : 'not-allowed' }; return tell(role, key, call, who, false); }).catch(function(){ return { ok:false, error:'phone' }; });
+  };
+  P.sync = function(role, key, call, who){ if(!flag(role) || !key || P.state() !== 'ready' || Notification.permission !== 'granted') return Promise.resolve(); return tell(role, key, call, who, true).catch(function(){}); };
+  // Signing out. The server has forgotten the phone already; without an answer from it, the phone itself stops taking messages.
+  P.leave = function(role, answered){
+    var other = flag(role === 'admin' ? 'member' : 'admin'), had = flag(role); flag(role, ''); if(!had || (other && answered) || !('serviceWorker' in navigator)) return Promise.resolve();
+    return within(navigator.serviceWorker.getRegistration().then(function(g){ return g && g.pushManager ? g.pushManager.getSubscription() : null; }).then(function(s){ return s ? s.unsubscribe() : null; }), 3000).catch(function(){});
+  };
+  P.isOn = function(role){ return !!flag(role) && P.state() === 'ready' && Notification.permission === 'granted'; };
+  // Starts the run that writes and sends messages. Nobody waits for it, and it does not matter if it never arrives.
+  P.tick = function(url, body){ try{ fetch(url, { method:'POST', body:JSON.stringify(body), keepalive:true, cache:'no-store' }).catch(function(){}); }catch(e){} };
+  // At most 1600 points high or wide and about 800 KB, always as JPEG, so nothing hidden in the file (place, phone) goes along.
+  P.shrink = function(file){ return new Promise(function(ok, bad){
+    var u = URL.createObjectURL(file), im = new Image(); im.onerror = function(){ URL.revokeObjectURL(u); bad(new Error('type')); };
+    im.onload = function(){
+      var side = 1600, q = 0.8, d = '', c = document.createElement('canvas'), x = c.getContext('2d'), i;
+      for(i = 0; i < 6; i++){ var k = Math.min(1, side / Math.max(im.naturalWidth, im.naturalHeight)); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if(d.length < 1100000) break; side = Math.round(side * 0.8); q = 0.7; }
+      URL.revokeObjectURL(u); if(d.indexOf('data:image/jpeg') !== 0 || d.length < 200 || d.length >= 1100000) bad(new Error('type')); else ok(d);
+    }; im.src = u;
+  }); };
+  return P;
+})();
+
 /* Every text of the member's app: [English, Marathi]. Names of apps, banks and people, and the UPI ID, stay as they are. */
 var MW = {
  back:['Back','मागे'], theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], close:['Close','बंद करा'], yes:['Yes','होय'], no:['No','नाही'], none:['None','नाही'], again:['Try again','पुन्हा प्रयत्न करा'], goback:['Go back','मागे जा'], copy:['Copy','कॉपी'], copied:['Copied','कॉपी झाले'], saved:['Picture saved. You will find it in Downloads or Photos.','फोटो जतन झाला. तो Downloads किंवा Photos मध्ये दिसेल.'],
@@ -404,6 +472,23 @@ var MW = {
  ruT:['Society rules','सोसायटीचे नियम'], ru1:['Contributions','वर्गणी'], ru1d:['{a} every month, by the last day of the month. The date the money reaches the bank decides.','दर महिन्याला {a}, महिन्याच्या शेवटच्या दिवसापर्यंत. पैसे बँकेत पोहोचल्याची तारीख धरली जाते.'], ru2:['Loans','कर्ज'], ru2d:['{a}: return {b} within {m} months, member for at least {y}, {g}.','{a}: {m} महिन्यांत {b} परत, किमान {y} सदस्यत्व, {g}.'], ru3:['Returning a loan','कर्ज परत करणे'], ru3d:['The return date is always the 15th. After it, a late extra can be added.','परत करण्याची तारीख नेहमी 15 असते. त्यानंतर उशिराचा जादा आकार लागू शकतो.'], ru4:['Guarantors','जामीनदार'], ru4d:['A member can be a guarantor for one loan at a time.','एका वेळी एकाच कर्जासाठी जामीनदार होता येते.'],
  // errors
  eNet:['No answer from the server. Please try again. Nothing is counted twice.','सर्व्हरकडून उत्तर आले नाही. पुन्हा प्रयत्न करा. काहीही दोनदा धरले जाणार नाही.'], eGen:['Something went wrong. Please try again, or ask an admin.','काहीतरी चुकले. पुन्हा प्रयत्न करा किंवा ॲडमिनला विचारा.'], eBusy:['The app is busy. Nothing was saved. Please try again.','ॲप व्यस्त आहे. काहीही जतन झाले नाही. पुन्हा प्रयत्न करा.'], eAmt:['Please type the amount.','कृपया रक्कम टाका.'], eMuch:['You can pay at most {a}.','तुम्ही जास्तीत जास्त {a} भरू शकता.'], eDate:['Choose the date on which you paid. It cannot be later than today, or more than 120 days ago.','पैसे भरल्याची तारीख निवडा. ती आजच्या नंतरची किंवा 120 दिवसांपेक्षा जुनी नसावी.'], eRef:['A UPI reference has exactly 12 digits. Please check it.','UPI संदर्भ क्रमांक बरोबर 12 अंकी असतो. कृपया तपासा.'], eRefB:['A bank reference has at least 6 letters or numbers. Please check it.','बँक संदर्भ क्रमांकात किमान 6 अक्षरे किंवा अंक असतात. कृपया तपासा.'], eRefN:['Type the number, or tap “I cannot find the number”.','क्रमांक टाका किंवा “मला क्रमांक सापडत नाही” दाबा.'], eUsed:['This reference number has already been reported or recorded. Please check it.','हा संदर्भ क्रमांक आधीच कळवलेला किंवा नोंदवलेला आहे. कृपया तपासा.'], eWait:['You already have 5 reports waiting. Wait until an admin has checked them.','तुमच्या 5 माहिती आधीच तपासणीत आहेत. ॲडमिनने तपासेपर्यंत थांबा.'], eDay:['You can send at most 10 reports a day. Please try again tomorrow.','दिवसाला जास्तीत जास्त 10 वेळा कळवता येते. उद्या पुन्हा प्रयत्न करा.'], eMonth:['You have already reported one of these months. See Home.','यातील एक महिना तुम्ही आधीच कळवला आहे. मुख्यपृष्ठ पहा.'], eOld:['Your records have changed in the meantime. Please choose again.','दरम्यान तुमच्या नोंदी बदलल्या आहेत. कृपया पुन्हा निवडा.'], eNoth:['Choose at least one month or penalty.','किमान एक महिना किंवा दंड निवडा.'], eDone:['An admin has already decided this. The newest state is shown.','ॲडमिनने यावर आधीच निर्णय घेतला आहे. नवीन स्थिती दाखवली आहे.'], eLoanC:['This loan is already closed.','हे कर्ज आधीच बंद आहे.'], eHas:['You already have an open request.','तुमची एक विनंती आधीच चालू आहे.'], eAsk:['You cannot ask for this loan now: {w}.','सध्या हे कर्ज मागता येणार नाही: {w}.'], eGn:['Please type the full name.','कृपया पूर्ण नाव टाका.'], eGm:['Please type a mobile number with 10 digits.','कृपया 10 अंकी मोबाईल क्रमांक टाका.'], eGs:['Both guarantors have the same number.','दोन्ही जामीनदारांचा क्रमांक सारखाच आहे.'], eG5:['You can name at most 5 different numbers a day. Please try again tomorrow.','दिवसाला जास्तीत जास्त 5 वेगळे क्रमांक देता येतात. उद्या पुन्हा प्रयत्न करा.'], eAgree:['Please tick the box to agree.','कृपया संमतीच्या चौकोनावर खूण करा.'], eChg:['The request has changed. Please read it again.','विनंती बदलली आहे. कृपया पुन्हा वाचा.'], eCg:['You cannot be a guarantor now. Please ask an admin.','सध्या तुम्ही जामीनदार होऊ शकत नाही. कृपया ॲडमिनला विचारा.'], eGone:['This is no longer open.','हे आता चालू नाही.'],
+ // picture of the payment
+ pcQ:['Screenshot of the payment (optional)','पेमेंटचा स्क्रीनशॉट (ऐच्छिक)'], pcD:['It helps the admin to find your payment. He still checks the bank statement.','यामुळे ॲडमिनला तुमचे पेमेंट शोधायला मदत होते. तरीही तो बँक स्टेटमेंट तपासतो.'], pcAdd:['Choose a picture','चित्र निवडा'], pcCh:['Choose another','दुसरे निवडा'], pcRm:['Remove','काढून टाका'], pcA:['Your screenshot','तुमचा स्क्रीनशॉट'],
+ pcGo:['Your report is sent. Sending the picture…','तुमचे पेमेंट कळवले आहे. चित्र पाठवत आहे…'], pcFT:['The picture was not sent','चित्र पाठवले गेले नाही'], pcFD:['Your payment report is safe. The picture is only a help.','तुम्ही कळवलेले पेमेंट सुरक्षित आहे. चित्र फक्त मदतीसाठी आहे.'], pcSkip:['Leave it out','चित्राशिवाय ठेवा'], pcOk:['Screenshot','स्क्रीनशॉट'], pcOkP:['Sent','पाठवला'], pcPriv:['Only the two admins can open it. It is deleted after the payment is confirmed.','फक्त दोन ॲडमिन तो उघडू शकतात. पेमेंट मंजूर झाल्यावर तो काढून टाकला जातो.'],
+ pcType:['This file cannot be used. Please choose a picture or a screenshot.','ही फाइल चालणार नाही. कृपया चित्र किंवा स्क्रीनशॉट निवडा.'], pcFail:['The picture could not be saved. Try again later.','चित्र जतन झाले नाही. नंतर पुन्हा प्रयत्न करा.'], pcMany:['Too many pictures today. Try again tomorrow.','आज खूप चित्रे पाठवली आहेत. उद्या पुन्हा प्रयत्न करा.'],
+ // messages
+ tlT:['Notifications','सूचना'], tlNew:['New','नवीन'], tlNone:['No notifications yet.','अजून सूचना नाहीत.'], tlQ:['Get messages on this phone?','या फोनवर सूचना हव्या आहेत का?'], tlQd:['When a payment is confirmed, when a contribution or a loan is due, or when somebody asks you to be a guarantor.','पेमेंट मंजूर झाल्यावर, वर्गणी किंवा कर्जाची तारीख जवळ आल्यावर, किंवा कोणी जामीनदार होण्याची विनंती केल्यावर.'], tlOn:['Turn on','सुरू करा'], tlLater:['Not now','आत्ता नको'], tlP:['Messages on this phone','या फोनवरील सूचना'], tlIs:['On','सुरू'], tlOff:['Turn off on this phone','या फोनवर बंद करा'],
+ tlHow:['They come even when the app is closed. They never show an amount, a loan or a name.','ॲप बंद असतानाही त्या येतात. त्यात रक्कम, कर्ज किंवा नाव कधीच दिसत नाही.'], tlWait:['Turning on…','सुरू करत आहे…'], tlOk:['Turned on. A test message is on its way.','सुरू झाले. चाचणीची सूचना येत आहे.'], tlOkNo:['This phone is saved, but the test message could not be sent. Please tell an admin.','हा फोन जतन झाला, पण चाचणीची सूचना पाठवता आली नाही. कृपया ॲडमिनला सांगा.'], tlOffOk:['Turned off on this phone','या फोनवर बंद केले'],
+ tlNot:['The society has not started these yet. This list works all the same.','संस्थेने हे अजून सुरू केलेले नाही. ही यादी मात्र चालू आहे.'], tlIos:['On an iPhone, messages come only when the app is on the Home Screen. Add it first, open it from its icon there, sign in, and turn messages on.','iPhone वर ॲप होम स्क्रीनवर असेल तरच सूचना येतात. आधी ॲप होम स्क्रीनवर ठेवा, तिथल्या आयकॉनवरून उघडा, साइन इन करा आणि सूचना सुरू करा.'], tlOld:['This browser cannot show messages. The list here works all the same.','हा ब्राउझर सूचना दाखवू शकत नाही. इथली यादी मात्र चालू आहे.'], tlBlk:['Messages are blocked on this phone. Open the phone’s Settings, then Apps, WITH US or Chrome, Notifications, and allow them. Then come back here.','या फोनवर सूचना बंद केलेल्या आहेत. फोनच्या सेटिंग्जमध्ये ॲप्स, WITH US किंवा Chrome, सूचना इथे जाऊन परवानगी द्या. मग इथे परत या.'], tlNo:['The phone did not get your permission. Nothing was changed.','फोनला तुमची परवानगी मिळाली नाही. काहीही बदललेले नाही.'], tlPh:['This phone could not be registered. Try again when the internet is better.','या फोनची नोंद झाली नाही. इंटरनेट चांगले असताना पुन्हा प्रयत्न करा.'],
+ 'n-payok':['Payment confirmed','पेमेंट मंजूर झाले'], 'n-payno':['Payment report not accepted','कळवलेले पेमेंट मंजूर झाले नाही'], 'n-contrib':['Contribution not paid yet','वर्गणी अजून भरलेली नाही'], 'n-loan':['Loan return date is near','कर्ज परतफेडीची तारीख जवळ आली'], 'n-loanpast':['Loan return date has passed','कर्ज परतफेडीची तारीख होऊन गेली'], 'n-reqans':['Answer to your loan request','तुमच्या कर्जाच्या विनंतीवर उत्तर'], 'n-guar':['You are asked to be a guarantor','तुम्हाला जामीनदार होण्याची विनंती'], 'n-bday':['Happy birthday!','वाढदिवसाच्या शुभेच्छा!'],
+ 'n-post':['Notice','सूचना पत्र'], 'n-leaveno':['Answer to your request to leave','संस्था सोडण्याच्या विनंतीवर उत्तर'],
+ poN:['Notice from the society','संस्थेची सूचना'], poPic:['Open with picture','चित्रासह उघडा'], poPicA:['Picture of the notice','सूचनेतील चित्र'], poNoPic:['The picture could not be loaded.','चित्र उघडता आले नाही.'], poAll:['All notices ({n})','सर्व सूचना ({n})'],
+ // leaving the society
+ openIt:['Open','उघडा'], wLeave:['Your request to leave is open','तुमची संस्था सोडण्याची विनंती चालू आहे'], optional:['optional','ऐच्छिक'],
+ lvT:['Request to leave','संस्था सोडण्याची विनंती'], lvB:['Send the request','विनंती पाठवा'], lvR:['Reason','कारण'], lvQ:['Ask to leave the society?','संस्था सोडण्याची विनंती पाठवायची?'], lvQd:['The admins will check your account and speak to you. You can take the request back until it is completed.','ॲडमिन तुमचे खाते तपासतील आणि तुमच्याशी बोलतील. विनंती पूर्ण होईपर्यंत तुम्ही ती मागे घेऊ शकता.'],
+ lv1:['A loan of your own must be returned first, and you may not be a guarantor for an open loan.','आधी तुमचे स्वतःचे कर्ज परत केलेले असावे, आणि चालू कर्जाला तुम्ही जामीनदार नसावे.'], lv2:['Unpaid months and penalties are taken from your deposit. The rest is returned to you.','न भरलेले महिने आणि दंड तुमच्या ठेवीतून वजा होतात. उरलेली रक्कम तुम्हाला परत मिळते.'], lv3:['While the request is open you can pay and use the app, but you cannot ask for a loan or be a guarantor.','विनंती चालू असताना तुम्ही पैसे भरू शकता आणि ॲप वापरू शकता, पण कर्ज मागू शकत नाही किंवा जामीनदार होऊ शकत नाही.'], lv4:['After you have left, you can no longer sign in here.','संस्था सोडल्यावर तुम्हाला इथे साइन इन करता येणार नाही.'],
+ lvSent:['Request sent','विनंती पाठवली आहे'], lvAt:['Sent','पाठवली'], lvWait:['The admins are checking your account. You will see their answer here.','ॲडमिन तुमचे खाते तपासत आहेत. त्यांचे उत्तर इथे दिसेल.'], lvOk:['Your request is sent','तुमची विनंती पाठवली'], lvX:['Take the request back','विनंती मागे घ्या'], lvXq:['Take the request back?','विनंती मागे घ्यायची?'], lvXd:['You stay a member as before.','तुम्ही पूर्वीप्रमाणे सदस्य राहाल.'], lvXok:['You took the request back','तुम्ही विनंती मागे घेतली'], lvXP:['Taken back','मागे घेतली'],
+ lvNo:['Your request to leave was not accepted','तुमची संस्था सोडण्याची विनंती मंजूर झाली नाही'], lvNoP:['Not accepted','मंजूर नाही'], lvLast:['Your last request','तुमची मागील विनंती'], lvHas:['Your request is already open.','तुमची विनंती आधीच चालू आहे.'], lvMany:['Too many requests today. Try again tomorrow.','आज खूप विनंत्या झाल्या. उद्या पुन्हा प्रयत्न करा.'],
  cMonths:['{m} contribution','{m} वर्गणी'], cBoth:['{m} and penalty','{m} आणि दंड'], cPenO:['Penalty','दंड']
 };
 
@@ -421,20 +506,22 @@ var MW = {
   var nm = U.name, d = U.date, first = function(s){ return nm(s).split(' ')[0]; };
 
   /* ---------- requests ---------- */
-  function call(kind, b){ var o = { kind:kind, token:ses.token }; Object.keys(b || {}).forEach(function(k){ o[k] = b[k]; }); return U.post(API, o).then(function(r){ if(r && (r.error === 'bad-session' || r.error === 'closed')) signedOut(r.error); return r; }); }
-  function clear(){ ['mmMe', 'mmPay', 'mmUnsent'].forEach(function(k){ put(k, null); }); try{ Object.keys(LS).forEach(function(k){ if(k.indexOf('mmSeen_') === 0) LS.removeItem(k); }); }catch(e){} }
-  function signedOut(why){ if(why) put('mmMe', null); else clear(); put('mmSession', { dk:ses.dk, gone:1 }); location.replace('./?as=member' + (why ? '&why=' + (why === 'closed' ? 'closed' : 'ended') : '')); }
+  var TELL = { mClaimAdd:1, mClaimWithdraw:1, mLoanAsk:1, mLoanEdit:1, mLoanCancel:1, mGuarAnswer:1, mLeaveAsk:1 }, tick = function(){ MMPhone.tick(API, { kind:'mTick', token:ses.token }); };
+  function call(kind, b){ var o = { kind:kind, token:ses.token }; Object.keys(b || {}).forEach(function(k){ o[k] = b[k]; }); return U.post(API, o).then(function(r){ if(r && r.ok && TELL[kind]) tick(); if(r && (r.error === 'bad-session' || r.error === 'closed')) signedOut(r.error); return r; }); }
+  function clear(){ ['mmMe', 'mmPay', 'mmUnsent', 'mmPic'].forEach(function(k){ put(k, null); }); try{ Object.keys(LS).forEach(function(k){ if(k.indexOf('mmSeen_') === 0) LS.removeItem(k); }); }catch(e){} }
+  function signedOut(why, answered){ MMPhone.leave('member', why || answered).then(function(){ leave(why); }); }
+  function leave(why){ if(why) put('mmMe', null); else clear(); put('mmSession', { dk:ses.dk, gone:1 }); location.replace('./?as=member' + (why ? '&why=' + (why === 'closed' ? 'closed' : 'ended') : '')); }
   function load(quiet){
     if(!quiet){ S.fail = false; draw(); }
     return call('mMe').then(function(r){
-      if(r.ok){ S.me = r; S.old = false; S.fail = false; loadedAt = Date.now(); put('mmMe', r); var s = get('mmSession'); if(s && s.name !== r.name){ s.name = r.name; put('mmSession', s); } }
+      if(r.ok){ S.me = r; S.old = false; S.fail = false; loadedAt = Date.now(); put('mmMe', r); var s = get('mmSession'); if(s && s.name !== r.name){ s.name = r.name; put('mmSession', s); } picCheck(); loadNotes(); }
       else if(r.error !== 'bad-session' && r.error !== 'closed'){ if(S.me) S.old = true; else S.fail = true; }
       if(!quiet || !typing()) draw(); return r;
     });
   }
   function typing(){ var a = document.activeElement; return a && /INPUT|TEXTAREA/.test(a.tagName); }
   function errText(r){
-    var e = r && r.error, m = { net:'eNet', busy:'eBusy', 'save-not-confirmed':'eNet', 'bad-amount':'eAmt', 'bad-date':'eDate', 'bad-ref':S.f.way === 'bank' ? 'eRefB' : 'eRef', 'ref-used':'eUsed', 'too-many-waiting':'eWait', 'too-many-today':'eDay', 'month-waiting':'eMonth', 'bad-months':'eOld', 'bad-penalty':'eOld', 'nothing-chosen':'eNoth', 'already-decided':'eDone', 'no-loan':'eLoanC', 'loan-closed':'eLoanC', 'has-request':'eHas', 'need-agree':'eAgree', 'bad-guarantor-name':'eGn', 'bad-guarantor-mobile':'eGm', 'same-guarantor':'eGs', 'too-many-numbers':'eG5', changed:'eChg', 'cannot-guarantee':'eCg', 'not-found':'eGone', 'no-details':'noDet' };
+    var e = r && r.error, m = { net:'eNet', busy:'eBusy', 'save-not-confirmed':'eNet', 'bad-amount':'eAmt', 'bad-date':'eDate', 'bad-ref':S.f.way === 'bank' ? 'eRefB' : 'eRef', 'ref-used':'eUsed', 'too-many-waiting':'eWait', 'too-many-today':'eDay', 'month-waiting':'eMonth', 'bad-months':'eOld', 'bad-penalty':'eOld', 'nothing-chosen':'eNoth', 'already-decided':'eDone', 'no-loan':'eLoanC', 'loan-closed':'eLoanC', 'has-request':'eHas', 'need-agree':'eAgree', 'bad-guarantor-name':'eGn', 'bad-guarantor-mobile':'eGm', 'same-guarantor':'eGs', 'too-many-numbers':'eG5', changed:'eChg', 'cannot-guarantee':'eCg', 'not-found':'eGone', 'no-details':'noDet', 'bad-photo-type':'pcType', 'bad-photo-size':'pcType', 'photo-not-saved':'pcFail', 'too-many-pictures':'pcMany', 'push-not-ready':'tlNot', blocked:'tlBlk', 'not-allowed':'tlNo', phone:'tlPh', 'bad-phone':'tlPh', 'has-leave':'lvHas', 'too-many-leave':'lvMany', 'no-photo':'poNoPic' };
     if(e === 'too-much') return t('eMuch', { a:rs(r.due) }); if(e === 'cannot-ask') return t('eAsk', { w:whyText(r.why, [], '') });
     return t(m[e] || 'eGen');
   }
@@ -450,14 +537,14 @@ var MW = {
   function loanFree(l){ return Math.max(0, l.left - waiting().reduce(function(s, c){ return s + (c.loanId === l.id ? c.amount : 0); }, 0)); }
   function whyText(code, reasons, from){
     if(code === 'has-request') return t('wReq'); if(code === 'open-loan') return t('wLoan'); if(code === 'member-too-new') return t('wNew', { d:d(from) }); if(code === 'repaid-this-month') return t('wMon', { d:d(from) }); if(code === 'monthly-cap') return t('aFull', { d:d(from) });
-    var o = (reasons || []).map(function(r){ return r.type === 'suspended' ? t('wSusp') : r.type === 'arrears' ? t('wArr') : r.type === 'penalty' ? t('wPen') : r.type === 'loan-suspension' ? t('wBan', { d:d(r.until) }) : t('wAdm'); }); return o.length ? o.join('. ') : t('wAdm');
+    var o = (reasons || []).map(function(r){ return r.type === 'suspended' ? t('wSusp') : r.type === 'leaving' ? t('wLeave') : r.type === 'arrears' ? t('wArr') : r.type === 'penalty' ? t('wPen') : r.type === 'loan-suspension' ? t('wBan', { d:d(r.until) }) : t('wAdm'); }); return o.length ? o.join('. ') : t('wAdm');
   }
   function whatOf(c){ if(c.purpose === 'loan') return t('loanN', { id:c.loanId }); var p = (c.penalty || 0) > 0; return c.months.length ? (p ? t('cBoth', { m:U.months(c.months) }) : U.months(c.months)) : t('cPenO'); }
   function noteOf(c){ var id = S.me.id, sh = function(k){ var l = U.lang; U.lang = 'en'; var s = U.month(k, true); U.lang = l; return s; }; if(c.purpose === 'loan') return id + ' loan ' + c.loanId; var n = c.months.length; return n ? id + (n > 1 ? ' ' + n + ' months to ' : ' ') + sh(c.months[n - 1]) : id + ' penalty'; }
   var appName = function(a){ return a === 'GPay' || a === 'PhonePe' ? a : a === 'Bank' ? t('yourBank') : t('yourApp'); };
 
   /* ---------- frame ---------- */
-  function hdr(title, sub, back){ return '<header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span><div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div></div>' + (back ? '<div class="backrow">' + U.ib('back', t('back'), 'back') + '<h1 class="b-title">' + title + '</h1></div>' : '<h1 class="b-title">' + title + '</h1>') + (sub ? '<p class="b-sub">' + sub + '</p>' : '') + '</header>'; }
+  function hdr(title, sub, back){ return '<header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span><div class="hacts">' + (S.me && !back && !S.busy ? '<button type="button" class="icon-btn" data-a="notes" aria-label="' + t('tlT') + (unread() ? ': ' + t('tlNew') : '') + '">' + U.svg('bell') + (unread() ? '<i></i>' : '') + '</button>' : '') + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div></div>' + (back ? '<div class="backrow">' + U.ib('back', t('back'), 'back') + '<h1 class="b-title">' + title + '</h1></div>' : '<h1 class="b-title">' + title + '</h1>') + (sub ? '<p class="b-sub">' + sub + '</p>' : '') + '</header>'; }
   function tabs(){ var ask = S.me && S.me.asks.some(function(a){ return !a.a; }); return '<nav class="tabbar">' + [['home', 'home', 'tHome'], ['pay', 'pay', 'tPay'], ['loans', 'loan', 'tLoan'], ['hist', 'hist', 'tHist'], ['me', 'me', 'tMe']].map(function(x){ return '<button type="button" class="tb' + (S.tab === x[0] ? ' on' : '') + '" data-a="tab" data-v="' + x[0] + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '><span class="tb-ic">' + U.svg(x[1]) + (x[0] === 'loans' && ask ? '<i></i>' : '') + '</span><span>' + t(x[2]) + '</span></button>'; }).join('') + '</nav>'; }
   function page(o){ return hdr(o.title, o.sub, o.back) + '<main class="main" id="main">' + (S.err ? '<p class="err" role="alert">' + S.err + '</p>' : '') + o.main + '</main>' + (o.foot ? '<div class="foot">' + o.foot + '</div>' : '') + (o.back ? '' : tabs()); }
   var last = '';
@@ -486,6 +573,7 @@ var MW = {
     var m = S.me, h = '';
     if(S.old) h += note(t('offT'), t('offD', { at:U.when(m.at) }) + '<br>' + btn(t('again'), 'reload', 'outline'), 'warn');
     if(m.status === 'Suspended') h += note(t('suspT'), t('suspD'), 'bad');
+    if(pic && pic.id === m.id && pic.claim && pic.state === 'failed' && S.view !== 'claim' && !S.old) h += note(t('pcFT'), t('pcFD') + '<br>' + btn(t('open'), 'claim', 'outline', pic.claim), 'warn');
     return h;
   }
   function bday(){
@@ -494,9 +582,17 @@ var MW = {
     if((n !== 0 && n !== 1) || seen('bday') === y) return '';
     return '<div class="card bday"><h3>' + t('bdT', { n:nm(m.name) }) + '</h3><p class="txt">' + t('bd1') + '</p><p class="mut" style="color:inherit;margin-bottom:10px">' + t('bd2') + '</p><div class="a2">' + btn(t('share'), 'bshare', 'outline') + btn(t('close'), 'bclose', 'ghost', y) + '</div></div>';
   }
+  // notices from the admins, until their end date
+  function posts(){
+    var L = S.me.posts || []; return L.slice(0, 3).map(function(p){ return '<div class="card cut"><p class="mut" style="margin-bottom:4px"><b>' + t('poN') + '</b> · ' + d(p.at) + '</p><h3 style="overflow-wrap:anywhere">' + esc(p.title) + '</h3>' + U.typed(p.text) + '<div class="gap"></div>' + btn(t(p.pic ? 'poPic' : 'openIt'), 'post', 'outline block', p.id) + '</div>'; }).join('') + (L.length > 3 ? btn(t('poAll', { n:L.length }), 'notes', 'ghost block') + '<div class="gap"></div>' : '');
+  }
+  function leaveNote(){
+    var l = S.me.leave; if(!l) return ''; if(l.state === 'Open') return '<div class="card"><div class="top"><h3>' + t('lvT') + '</h3>' + pill(t('waitP'), 'due') + '</div>' + btn(t('openIt'), 'leave', 'outline block') + '</div>';
+    return l.state === 'Declined' && !seen('lv' + l.id) ? '<div class="card warn"><h3>' + t('lvNo') + '</h3>' + U.typed(l.answer) + '<p class="mut">' + esc(l.by) + ' · ' + U.when(l.decidedAt) + '</p><div class="gap"></div>' + btn(t('ok'), 'hide', 'outline block', 'lv' + l.id) + '</div>' : '';
+  }
   function reasonText(c){ var p = String(c.reason || '').split('|'), k = { 'not-found':'rjNF', amount:'rjAM', recorded:'rjRE', twice:'rjTW', other:'rjOT' }[p[0]] || 'rjOT', x = p.slice(1).join('|'); return p[0] === 'other' && x ? esc(x) : t(k) + (x ? ' ' + esc(x) : ''); }
   V.home = function(){
-    var m = S.me, o = owed(), ls = openLoans(), l = ls[0], h = notices() + bday(), left = ls.reduce(function(s, x){ return s + x.left; }, 0), lastP = m.history[0], on = !S.old;
+    var m = S.me, o = owed(), ls = openLoans(), l = ls[0], h = notices() + bday() + posts() + leaveNote(), left = ls.reduce(function(s, x){ return s + x.left; }, 0), lastP = m.history[0], on = !S.old;
     if(unsent && unsent.id === m.id) h += '<div class="card warn"><h3>' + t('nsT') + '</h3><p class="txt">' + t('nsD', { a:rs(unsent.b.amount), w:whatOf(unsent.b) }) + '</p>' + (unsent.e ? '<p class="err">' + t('nsErr', { e:'' }) + esc(unsent.e) + '</p>' : '') + '<div class="a2">' + btn(t('nsB'), 'resend') + btn(t('nsX'), 'dropunsent', 'ghost') + '</div></div>';
     else if(pend && pend.id === m.id && on) h += '<div class="card warn"><h3>' + t('unT') + '</h3><p class="txt">' + t('unD', { a:rs(pend.amount), w:whatOf(pend), d:d(pend.on) }) + '</p>' + btn(t('unA'), 'askback', 'solid block') + '</div>';
     m.asks.filter(function(a){ return !a.a; }).forEach(function(a){ h += '<div class="card warn"><h3>' + t('qC', { n:nm(a.name) }) + '</h3><p class="mut" style="margin-bottom:10px">' + t('qCs') + '</p>' + btn(t('qB'), 'ask', 'solid block', a.id) + '</div>'; });
@@ -504,6 +600,7 @@ var MW = {
       var fix = !/^(recorded|twice)/.test(c.reason);
       h += '<div class="card bad"><div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('rjP'), 'bad') + '</div><p class="txt"><b>' + reasonText(c) + '</b></p>' + kv(t('rjOn'), d(c.paidOn)) + kv(t(c.app === 'Bank' ? 'bref' : 'ref'), esc(c.ref) || t('noRef')) + kv(t('rjBy'), esc(c.by) + ', ' + d(c.decidedAt)) + (fix ? '<p class="mut" style="margin:8px 0 10px">' + t('rjHelp') + '</p>' + (on ? btn(t('rjFix'), 'refix', 'solid block', c.id) + '<div class="gap"></div>' : '') + btn(t('rjNo'), 'hide', 'ghost block', 'rj' + c.id) : '<div class="gap"></div>' + btn(t('rjOk'), 'hide', 'ghost block', 'rj' + c.id)) + '</div>';
     });
+    if(on && notes && notes.key && !notes.on && !MMPhone.isOn('member') && MMPhone.state() !== 'old' && !seen('tell')) h += card('<h3>' + t('tlQ') + '</h3><p class="txt">' + t('tlQd') + '</p><div class="a2">' + btn(t('tlOn'), 'tellgo') + btn(t('tlLater'), 'hide', 'ghost', 'tell') + '</div>');
     if(l && l.g.length && !seen('gsee')) h += note(t('gnT'), t('gnD', { n:l.g.map(nm).join(', ') }) + '<br>' + btn(t('ok'), 'hide', 'outline', 'gsee'));
     h += '<div class="tiles"><div class="tile"><span>' + t('dep') + '</span><b>' + rs(m.deposit) + '</b><small>' + (m.paidN === 1 ? t('oneMonth') : t('nMonths', { n:m.paidN })) + '</small></div><div class="tile"><span>' + t('left') + '</span><b>' + (l ? rs(left) : t('none')) + '</b><small>' + (l ? t(day(m.today, l.due) < 0 ? 'wasD' : 'byD', { d:d(l.due) }) : t('noLoan')) + '</small></div></div>';
     waiting().forEach(function(c){ h += '<div class="card"><div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('waitP'), 'due') + '</div><p class="mut" style="margin-bottom:10px">' + t('wt2') + '. ' + t('wt2s') + '.</p>' + btn(t('open'), 'claim', 'outline block', c.id) + '</div>'; });
@@ -609,30 +706,89 @@ var MW = {
   V.report = function(){
     var f = S.f, bank = f.way === 'bank', app = appName(f.app);
     return { title:t(f.edit ? 'rpFix' : 'rpT'), back:1, main:card(kv(t('forW'), whatOf(f.c)) + (f.name ? kv(t(bank ? 'rpBt' : 'rpUt'), esc(f.name)) : kv(t('amount'), rs(f.amount)))) + '<div class="card">' + U.fld(t('rpA'), 'fA', f.amount, { mode:'decimal', max:10, more:'data-f="amount"' }) + U.fld(t('rpD'), 'fD', f.on, { type:'date', more:'data-f="on" max="' + S.me.today + '"' })
-      + (f.noref ? '<p class="mut" style="margin:0 0 8px">' + t('rpNoD') + '</p>' + btn(t('rpYes'), 'hasref', 'ghost block') : U.fld(t(bank ? 'rpBr' : 'rpR'), 'fR', f.ref, { mode:bank ? 'text' : 'numeric', max:bank ? 30 : 16, more:'data-f="ref" autocapitalize="characters"', small:bank ? t('rpBs') : t('rpRs', { app:app }) }) + btn(t('rpNo'), 'noref', 'ghost block')) + '</div>' + (f.noref ? '' : note('', t('rpHelp'))) + btn(t(bank ? 'toUpi' : 'toBank'), 'swway', 'ghost block'), foot:btn(t(f.edit ? 'rpSave' : 'rpSend'), 'send') };
+      + (f.noref ? '<p class="mut" style="margin:0 0 8px">' + t('rpNoD') + '</p>' + btn(t('rpYes'), 'hasref', 'ghost block') : U.fld(t(bank ? 'rpBr' : 'rpR'), 'fR', f.ref, { mode:bank ? 'text' : 'numeric', max:bank ? 30 : 16, more:'data-f="ref" autocapitalize="characters"', small:bank ? t('rpBs') : t('rpRs', { app:app }) }) + btn(t('rpNo'), 'noref', 'ghost block')) + '</div>' + (f.edit ? '' : picBox(f.pic, 'pcQ')) + (f.noref ? '' : note('', t('rpHelp'))) + btn(t(bank ? 'toUpi' : 'toBank'), 'swway', 'ghost block'), foot:btn(t(f.edit ? 'rpSave' : 'rpSend'), 'send') };
   };
   function send(){
     var f = S.f, a = Number(String(f.amount).replace(/[^\d.]/g, '')), ref = f.noref ? '' : String(f.ref).replace(/[^A-Za-z0-9]/g, '').toUpperCase(), bank = f.way === 'bank';
     S.err = !(a > 0) ? t('eAmt') : !/^\d{4}-\d\d-\d\d$/.test(f.on) || f.on > S.me.today ? t('eDate') : !f.noref && !ref ? t('eRefN') : ref && !bank && !/^\d{12}$/.test(ref) ? t('eRef') : ref && bank && ref.length < 6 ? t('eRefB') : ''; if(S.err){ draw(); document.getElementById('main').scrollTop = 0; return; }
     var app = bank ? 'Bank' : (f.app === 'Bank' ? 'UPI' : f.app);
     if(f.edit){ S.busy = t('sending'); draw(); call('mClaimEdit', { claimId:f.edit, amount:a, paidOn:f.on, ref:ref, app:app }).then(function(r){ if(!r.ok) return fail(r); load(true).then(function(){ S.busy = ''; swap('claim', f.edit); toast(t('fixOk')); }); }); return; }
-    sendClaim({ rid:f.rid, purpose:f.c.purpose, months:f.c.months, penalty:f.c.penalty, loanId:f.c.loanId, amount:a, paidOn:f.on, app:app, ref:ref, payToNo:f.no }, f.from);
+    sendClaim({ rid:f.rid, purpose:f.c.purpose, months:f.c.months, penalty:f.c.penalty, loanId:f.c.loanId, amount:a, paidOn:f.on, app:app, ref:ref, payToNo:f.no }, f.from, f.pic);
   }
   // Kept on the phone until the server has answered. The same number goes with every try, so it can never count twice.
-  function sendClaim(b, from){
+  function sendClaim(b, from, p){
+    if(p){ pic = { id:S.me.id, rid:b.rid, d:p }; put('mmPic', pic); }
     unsent = { id:S.me.id, b:b, from:from || '' }; put('mmUnsent', unsent); S.busy = t('sending'); draw();
     call('mClaimAdd', b).then(function(r){
-      if(r.ok){ unsent = null; put('mmUnsent', null); pend = null; put('mmPay', null); if(from) seen('rj' + from, 1); S.sel = null; return load(true).then(function(){ S.busy = ''; S.tab = 'pay'; swap('claim', r.claimId); }); }
+      if(r.ok){ unsent = null; put('mmUnsent', null); pend = null; put('mmPay', null); if(from) seen('rj' + from, 1); S.sel = null; if(pic && pic.rid === b.rid){ pic.claim = r.claimId; picSend(); } return load(true).then(function(){ S.busy = ''; S.tab = 'pay'; swap('claim', r.claimId); }); }
       if(r.error === 'bad-session' || r.error === 'closed') return;
       if(r.error === 'net' || r.error === 'busy' || r.error === 'save-not-confirmed'){ S.busy = ''; tab('home'); toast(t('nsT')); return; }
-      unsent = null; put('mmUnsent', null); if(S.view === 'report') return fail(r); S.busy = ''; S.tab = 'home'; swap(''); S.err = errText(r); draw();
+      unsent = null; put('mmUnsent', null); picDrop(); if(S.view === 'report') return fail(r); S.busy = ''; S.tab = 'home'; swap(''); S.err = errText(r); draw();
     });
   }
+  /* A picture of the payment: a help for the admin, never a proof. It goes after the report with its own request, so the report is safe whatever happens to it. */
+  var pic = get('mmPic'); if(pic && pic.state) pic.state = '';
+  function picDrop(){ pic = null; put('mmPic', null); }
+  function picSend(){
+    if(!pic || !pic.claim || pic.state === 'going') return; var p = pic; p.state = 'going'; put('mmPic', p); if(S.view === 'claim') draw();
+    call('mClaimPicture', { claimId:p.claim, photo:p.d }).then(function(r){
+      if(pic !== p) return; if(r.ok || r.error === 'already-decided' || r.error === 'not-found'){ picDrop(); var c = r.ok && S.me && S.me.claims.filter(function(x){ return x.id === p.claim; })[0]; if(c) c.pic = true; } else { p.state = 'failed'; p.e = r.error; put('mmPic', p); }
+      if(!S.busy && !typing() && (S.view === 'claim' || !S.view)) draw();
+    });
+  }
+  // after a restart: a picture that did not arrive is tried once more by itself
+  function picCheck(){ if(!pic) return; if(pic.id !== S.me.id || (pic.claim && !S.me.claims.some(function(c){ return c.id === pic.claim && c.status === 'Pending'; }))) picDrop(); else if(pic.claim && !pic.state) picSend(); else if(!pic.claim && !(unsent && unsent.b.rid === pic.rid)) picDrop(); }
+  function picBtn(k, cls){ return '<label class="btn ' + (cls || 'outline') + ' block">' + t(k) + '<input type="file" class="picin" id="fPic" accept="image/*"></label>'; }
+  function picBox(d, k){ return card('<h3 class="sm">' + t(k) + '</h3><p class="mut" style="margin-bottom:10px">' + t('pcD') + '</p>' + (d ? '<img class="thumb" alt="' + t('pcA') + '" src="' + d + '">' + '<div class="a2">' + picBtn('pcCh') + btn(t('pcRm'), 'picrm', 'ghost') + '</div>' : picBtn('pcAdd'))); }
+  function picOf(c){
+    if(S.old) return ''; if(pic && pic.claim === c.id && pic.state === 'going') return card('<p class="txt" role="status" style="margin:4px 0">' + t('pcGo') + '</p>');
+    if(pic && pic.claim === c.id && pic.state === 'failed') return note(t('pcFT'), t('pcFD'), 'warn') + '<div class="a2">' + btn(t('again'), 'picagain') + btn(t('pcSkip'), 'picskip', 'ghost') + '</div><div class="gap"></div>';
+    return c.pic ? card('<div class="top"><h3 class="sm">' + t('pcOk') + '</h3>' + pill(t('pcOkP'), 'ok') + '</div><p class="mut" style="margin-bottom:10px">' + t('pcPriv') + '</p>' + picBtn('pcCh', 'ghost')) : picBox('', 'pcQ');
+  }
+  function picTake(file){
+    MMPhone.shrink(file).then(function(d){ if(S.view === 'report'){ S.f.pic = d; S.err = ''; draw(); return; } if(S.view !== 'claim') return; pic = { id:S.me.id, rid:'', claim:S.arg, d:d }; S.err = ''; picSend(); draw(); }, function(){ S.err = t('pcType'); draw(); document.getElementById('main').scrollTop = 0; });
+  }
+
+  /* ---------- messages: the list in the app, and the switch for this phone ---------- */
+  var notes = null;
+  function unread(){ var s = seen('notes') || ''; return !!notes && notes.list.some(function(n){ return n.at > s; }); }
+  function pushCall(b){ return call('mPushOn', b); }
+  function loadNotes(){ return call('mNotices').then(function(r){ if(!r.ok) return r; var had = unread(), was = notes; notes = r; if(r.run) tick(); if(!r.on && was === null && MMPhone.isOn('member')) MMPhone.sync('member', r.key, pushCall, ses.token + '|new'); else MMPhone.sync('member', r.key, pushCall, ses.token); if(S.view === 'notes' || (!S.busy && !S.sheet && !S.view && !typing() && (had !== unread() || was === null))) draw(); return r; }); }
+  function postOf(id){ return (S.me.posts || []).concat(notes && notes.posts || []).filter(function(p){ return p.id === id; })[0] || null; }
+  function noteText(n){ if(n.kind === 'post'){ var p = postOf(n.ref); return p ? esc(p.title) : ''; } if(n.kind === 'leaveno') return ''; var c = S.me.claims.filter(function(x){ return x.id === n.ref; })[0]; return c && /^pay/.test(n.kind) ? rs(n.kind === 'payok' && c.confirmed ? c.confirmed : c.amount) + ' · ' + whatOf(c) : n.kind === 'contrib' ? U.month(n.ref) : /^loan/.test(n.kind) ? (function(l){ return l ? t('loanN', { id:l.id }) + ' · ' + t('retD', { d:d(l.due) }) : ''; })(S.me.loans.filter(function(x){ return x.id === n.ref; })[0]) : ''; }
+  function tellCard(){
+    var s = MMPhone.state(), on = MMPhone.isOn('member') && (!notes || notes.on); if(!notes) return '';
+    if(!notes.key) return note(t('tlP'), t('tlNot'));
+    if(on) return card('<div class="top"><h3>' + t('tlP') + '</h3>' + pill(t('tlIs'), 'ok') + '</div><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOff'), 'telloff', 'ghost block'));
+    if(s === 'ios') return card('<h3>' + t('tlP') + '</h3><p class="txt">' + t('tlIos') + '</p>' + btn(t('inst'), 'install', 'solid block'));
+    if(s === 'old' || s === 'blocked') return note(t('tlP'), t(s === 'old' ? 'tlOld' : 'tlBlk'), 'warn');
+    return card('<h3>' + t('tlP') + '</h3><p class="txt">' + t('tlQd') + '</p><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOn'), 'tellon', 'solid block'));
+  }
+  V.notes = function(){
+    var L = notes ? notes.list : null, s = S.arg === null ? seen('notes') || '' : S.arg; return { title:t('tlT'), back:1, main:tellCard() + (!L ? (S.old ? note('', t('eNet'), 'warn') : U.load(t('loading'))) : L.length ? L.map(function(n){ var x = noteText(n); return '<button type="button" class="hist" data-a="noteopen" data-v="' + esc(n.id) + '"><span><b>' + t('n-' + n.kind) + '</b><small>' + (x ? x + '<br>' : '') + U.when(n.at) + '</small></span>' + (n.at > s ? pill(t('tlNew'), 'due') : U.svg('go', 'go')) + '</button>'; }).join('') : note('', t('tlNone'))) };
+  };
+  var pics = {};                                                // pictures of notices, only while the app is open
+  function postPic(id){ if(pics[id] && pics[id] !== 'fail') return; pics[id] = 'load'; call('mPostPicture', { id:id }).then(function(r){ pics[id] = r.ok ? 'data:' + r.mime + ';base64,' + r.base64 : 'fail'; if(S.view === 'post' && S.arg === id && !S.busy) draw(); }); }
+  V.post = function(){
+    var p = postOf(S.arg); if(!p) return { title:t('poN'), back:1, main:note('', t('eGone')) };
+    return { title:t('poN'), back:1, main:card(U.notice(p, p.pic ? pics[p.id] || 'fail' : '', { wait:t('loading'), fail:t('poNoPic'), alt:t('poPicA') })) + (p.pic && pics[p.id] === 'fail' && !S.old ? btn(t('again'), 'postpic', 'outline block', p.id) : '') + '<p class="mut" style="margin:0 4px">' + U.when(p.at) + '</p>' };
+  };
+  function openPost(id, from){ var p = postOf(id); S.from = from || ''; if(p && p.pic) postPic(id); go('post', id); }
+
+  /* ---------- request to leave ---------- */
+  V.leave = function(){
+    var l = S.me.leave, open = l && l.state === 'Open', h = notices();
+    if(open) return { title:t('lvT'), back:1, main:h + card('<div class="top"><h3>' + t('lvSent') + '</h3>' + pill(t('waitP'), 'due') + '</div>' + kv(t('lvAt'), U.when(l.at)) + (l.reason ? kv(t('lvR'), esc(l.reason)) : '')) + note('', t('lvWait')) + (S.old ? '' : btn(t('lvX'), 'leavex', 'danger-ghost block')) };
+    if(l) h += card('<div class="top"><h3>' + t('lvLast') + '</h3>' + pill(t(l.state === 'Declined' ? 'lvNoP' : 'lvXP'), l.state === 'Declined' ? 'bad' : '') + '</div>' + kv(t('lvAt'), U.when(l.at)) + (l.answer ? '<p class="mut">' + esc(l.by) + '</p>' + U.typed(l.answer) : ''));
+    return { title:t('lvT'), back:1, main:h + card('<ul class="pl"><li>' + t('lv1') + '</li><li>' + t('lv2') + '</li><li>' + t('lv3') + '</li><li>' + t('lv4') + '</li></ul>') + card(U.area(t('lvR') + ' (' + t('optional') + ')', 'lvR', S.lv ? S.lv.reason : '', { max:200, more:'data-l="1"' })), foot:S.old ? '' : btn(t('lvB'), 'leaveask', 'danger-ghost block') };
+  };
+  function openNotes(){ if(S.busy || S.view === 'report' || S.view === 'ask2' || !S.me) return; var s = seen('notes') || ''; go('notes', s); if(notes && notes.list.length) seen('notes', notes.list[0].at); loadNotes().then(function(){ if(notes && notes.list.length) seen('notes', notes.list[0].at); }); }
+
   V.claim = function(){
     var c = S.me.claims.filter(function(x){ return x.id === S.arg; })[0]; if(!c) return { title:t('wtT'), back:1, main:note('', t('eGone')), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
     if(c.status !== 'Pending') return { title:whatOf(c), back:1, main:note('', t('eDone')) + card(kv(t('amount'), rs(c.confirmed || c.amount)) + kv(t('decided'), (c.status === 'Confirmed' ? t('conf') + ' ' : '') + esc(c.by))), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
     var l = c.purpose === 'loan' ? S.me.loans.filter(function(x){ return x.id === c.loanId; })[0] : null, add = Math.min(c.months.length * S.me.amount, c.amount);
-    return { title:t('wtT'), back:1, main:card('<div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('waitP'), 'due') + '</div><ul class="tl"><li class="d"><b>' + t('wt1') + '</b><small>' + U.when(c.at) + (c.ref ? ' · Ref ' + esc(c.ref) : '') + '</small></li><li class="n"><b>' + t('wt2') + '</b><small>' + t('wt2s') + '</small></li><li><b>' + t(l ? 'wt3l' : c.months.length ? 'wt3' : 'wt3p') + '</b><small>' + t('wt3s') + '</small></li></ul>') + (l ? card(kv(t('leftNow'), rs(l.left)) + kv(t('after'), rs(Math.max(0, l.left - c.amount)))) : add ? card(kv(t('depNow'), rs(S.me.deposit)) + kv(t('after'), rs(S.me.deposit + add))) : '') + note(t('wtN'), t('wtD'), 'warn') + (S.old ? '' : btn(t('wtE'), 'editc', 'ghost block', c.id)), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
+    return { title:t('wtT'), back:1, main:card('<div class="top"><h3>' + rs(c.amount) + ' · ' + whatOf(c) + '</h3>' + pill(t('waitP'), 'due') + '</div><ul class="tl"><li class="d"><b>' + t('wt1') + '</b><small>' + U.when(c.at) + (c.ref ? ' · Ref ' + esc(c.ref) : '') + '</small></li><li class="n"><b>' + t('wt2') + '</b><small>' + t('wt2s') + '</small></li><li><b>' + t(l ? 'wt3l' : c.months.length ? 'wt3' : 'wt3p') + '</b><small>' + t('wt3s') + '</small></li></ul>') + (l ? card(kv(t('leftNow'), rs(l.left)) + kv(t('after'), rs(Math.max(0, l.left - c.amount)))) : add ? card(kv(t('depNow'), rs(S.me.deposit)) + kv(t('after'), rs(S.me.deposit + add))) : '') + picOf(c) + note(t('wtN'), t('wtD'), 'warn') + (S.old ? '' : btn(t('wtE'), 'editc', 'ghost block', c.id)), foot:btn(t('toHome'), 'tab', 'outline', 'home') };
   };
 
   /* ---------- loans ---------- */
@@ -704,7 +860,7 @@ var MW = {
   V.me = function(){
     var m = S.me, ls = openLoans(), n = nm(m.name);
     return { title:t('tMe'), main:notices() + '<div class="ph"><div class="av" aria-hidden="true">' + esc(n.split(' ').map(function(x){ return x[0]; }).join('').slice(0, 2)) + '</div><div><b>' + esc(n) + '</b><small>' + subLine() + '</small></div></div>' + card(kv(t('mob'), U.mob(m.mobile)) + kv(t('dob'), d(m.dob) || '-') + kv(t('join'), d(m.join) || '-') + kv(t('dep'), rs(m.deposit)) + kv(t('left'), ls.length ? rs(ls.reduce(function(s, l){ return s + l.left; }, 0)) : t('none')) + kv(t('pinBy'), d(m.pinAt) + (m.pinBy ? ', ' + esc(m.pinBy) : ''))) + '<p class="mut" style="margin:0 4px 10px">' + t('wrongD') + '</p>'
-      + U.row(t('phones', { n:m.phones.length }), 'view', '', 'phones') + U.row(t('needPin'), 'view', '', 'pin') + U.row(t('rules'), 'view', '', 'rules') + (U.app() ? '' : U.row(t('inst'), 'install')) + U.row(t('sw'), 'switch', t('swS')) + btn(t('out'), 'signout', 'danger-ghost block') };
+      + U.row(t('tlT'), 'notes', MMPhone.isOn('member') ? t('tlIs') : '') + U.row(t('phones', { n:m.phones.length }), 'view', '', 'phones') + U.row(t('needPin'), 'view', '', 'pin') + U.row(t('rules'), 'view', '', 'rules') + (U.app() ? '' : U.row(t('inst'), 'install')) + U.row(t('sw'), 'switch', t('swS')) + U.row(t('lvT'), 'leave', m.leave && m.leave.state === 'Open' ? t('lvSent') : '') + btn(t('out'), 'signout', 'danger-ghost block') };
   };
   V.phones = function(){ var p = S.me.phones; return { title:t('phT'), back:1, main:p.map(function(x){ return card('<div class="top"><h3>' + t(x.d) + '</h3>' + (x.me ? pill(t('phMe'), 'ok') : '') + '</div><p class="mut">' + t('phL', { d:U.when(x.last) }) + '<br>' + t('phS', { d:d(x.since) }) + '</p>'); }).join('') + note('', t('phD')), foot:p.length > 1 && !S.old ? btn(t('phO'), 'others', 'danger-ghost') : '' }; };
   V.pin = function(){ return { title:t('pnT'), back:1, main:card('<h3 style="margin-bottom:8px">' + t('pnF') + '</h3><ol class="steps"><li>' + t('pn1') + '</li><li>' + t('pn2') + '</li><li>' + t('pn3') + '</li><li>' + t('pn4') + '</li></ol>') + note(t('pnN'), t('pnNd'), 'warn') + note(t('pnK'), t('pnKd')) }; };
@@ -724,8 +880,16 @@ var MW = {
     ipaid:function(){ var c = S.pay, bank = S.view === 'bank'; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:bank ? 'Bank' : pend && pend.app !== 'Bank' ? pend.app : 'UPI', no:S.det.payToNo, name:S.det.name }); },
     askback:askBack, didyes:function(){ var p = pend; S.sheet = ''; report({ purpose:p.purpose, months:p.months, penalty:p.penalty, loanId:p.loanId, amount:p.amount, app:p.app, on:p.on, no:p.no, name:S.det && S.det.payToNo === p.no ? S.det.name : '' }); },
     didno:function(){ var a = pend.app; pend = null; put('mmPay', null); go('failed', a); }, didnot:function(){ pend = null; put('mmPay', null); S.det = null; tab('pay'); }, didunsure:function(){ S.det = null; tab('home'); toast(t('nsHome')); }, paynew:function(){ pend = null; put('mmPay', null); openUpi(); }, tryagain:function(){ openUpi(); },
-    noref:function(){ S.f.noref = true; S.err = ''; draw(); }, hasref:function(){ S.f.noref = false; draw(); }, swway:function(){ var f = S.f; f.way = f.way === 'bank' ? 'upi' : 'bank'; f.app = f.way === 'bank' ? 'Bank' : 'UPI'; f.name = ''; f.ref = ''; f.no = ''; S.err = ''; draw(); }, send:send, resend:function(){ sendClaim(unsent.b, unsent.from); }, dropunsent:function(){ unsent = null; put('mmUnsent', null); draw(); },
-    claim:function(v){ go('claim', v); }, editc:function(v){ S.arg = v; S.sheet = '<h3>' + t('wtE') + '</h3><p class="txt">' + t('wdD') + '</p><div class="stack">' + btn(t('fixB'), 'fixc', 'solid', v) + btn(t('wdY'), 'wdc', 'danger-ghost', v) + btn(t('wdN'), 'noSheet', 'ghost') + '</div>'; draw(); },
+    noref:function(){ S.f.noref = true; S.err = ''; draw(); }, hasref:function(){ S.f.noref = false; draw(); }, swway:function(){ var f = S.f; f.way = f.way === 'bank' ? 'upi' : 'bank'; f.app = f.way === 'bank' ? 'Bank' : 'UPI'; f.name = ''; f.ref = ''; f.no = ''; S.err = ''; draw(); }, send:send, resend:function(){ sendClaim(unsent.b, unsent.from); }, dropunsent:function(){ unsent = null; picDrop(); put('mmUnsent', null); draw(); },
+    claim:function(v){ go('claim', v); }, picrm:function(){ S.f.pic = ''; draw(); }, picagain:function(){ picSend(); }, picskip:function(){ picDrop(); draw(); },
+    post:function(v){ openPost(v); }, postpic:function(v){ postPic(v); draw(); },
+    leave:function(){ S.lv = { rid:U.rid(), reason:'' }; go('leave'); }, leaveask:function(){ S.sheet = '<h3>' + t('lvQ') + '</h3><p class="txt">' + t('lvQd') + '</p><div class="stack">' + btn(t('lvB'), 'leavego', 'danger-ghost') + btn(t('goback'), 'noSheet', 'ghost') + '</div>'; draw(); },
+    leavego:function(){ S.sheet = ''; S.busy = t('sending'); draw(); call('mLeaveAsk', { rid:S.lv.rid, reason:S.lv.reason.trim() }).then(function(r){ if(!r.ok && r.error !== 'has-leave') return fail(r); load(true).then(function(){ S.busy = ''; draw(); toast(t('lvOk')); }); }); },
+    leavex:function(){ S.sheet = '<h3>' + t('lvXq') + '</h3><p class="txt">' + t('lvXd') + '</p><div class="stack">' + btn(t('lvX'), 'leavexgo', 'danger-ghost') + btn(t('goback'), 'noSheet', 'ghost') + '</div>'; draw(); },
+    leavexgo:function(){ S.sheet = ''; S.busy = t('sending'); draw(); call('mLeaveCancel', { id:S.me.leave.id }).then(function(r){ load(true).then(function(){ if(!r.ok) return fail(r); S.busy = ''; tab('me'); toast(t('lvXok')); }); }); },
+    notes:openNotes, tellgo:function(){ openNotes(); }, telloff:function(){ S.busy = t('sending'); draw(); call('mPushOff').then(function(r){ S.busy = ''; if(!r.ok) return fail(r); MMPhone.leave('member', true); notes.on = false; draw(); toast(t('tlOffOk')); }); },
+    tellon:function(){ var p = MMPhone.on('member', notes.key, pushCall, ses.token); S.busy = t('tlWait'); draw(); p.then(function(r){ S.busy = ''; if(!r.ok) return fail(r); notes.on = true; seen('tell', 1); draw(); toast(t(r.test === 'ok' ? 'tlOk' : 'tlOkNo')); }); },
+    noteopen:function(v){ var n = notes.list.filter(function(x){ return x.id === v; })[0]; if(!n) return; if(n.kind === 'post') return openPost(n.ref, 'notes'); if(n.kind === 'leaveno') return A.leave(); if(/^pay/.test(n.kind) && S.me.claims.some(function(c){ return c.id === n.ref; })) return go('claim', n.ref); if(n.kind === 'guar' && S.me.asks.some(function(a){ return a.id === n.ref; })) return go('guar', n.ref); if(n.kind === 'reqans' && S.me.request) return go('req'); if(n.kind === 'contrib') S.sel = null; tab({ contrib:'pay', loan:'loans', loanpast:'loans', guar:'loans', reqans:'loans', bday:'home' }[n.kind] || 'hist'); }, editc:function(v){ S.arg = v; S.sheet = '<h3>' + t('wtE') + '</h3><p class="txt">' + t('wdD') + '</p><div class="stack">' + btn(t('fixB'), 'fixc', 'solid', v) + btn(t('wdY'), 'wdc', 'danger-ghost', v) + btn(t('wdN'), 'noSheet', 'ghost') + '</div>'; draw(); },
     fixc:function(v){ var c = S.me.claims.filter(function(x){ return x.id === v; })[0]; S.sheet = ''; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:c.app, on:c.paidOn, ref:c.ref, edit:c.id }); S.f.noref = !c.ref; draw(); },
     wdc:function(v){ S.sheet = ''; S.busy = t('sending'); draw(); call('mClaimWithdraw', { claimId:v }).then(function(r){ load(true).then(function(){ if(!r.ok) return fail(r); S.busy = ''; S.sel = null; tab('home'); toast(t('wdOk')); }); }); },
     refix:function(v){ var c = S.me.claims.filter(function(x){ return x.id === v; })[0]; report({ purpose:c.purpose, months:c.months, penalty:c.penalty, loanId:c.loanId, amount:c.amount, app:c.app, on:c.paidOn, ref:c.ref, from:c.id }); },
@@ -739,17 +903,19 @@ var MW = {
     install:function(){ location.href = './?install=1'; }, switch:function(){ var has = false; try{ has = !!(LS.getItem('withusSession') || sessionStorage.getItem('withusSession')); }catch(e){} put('withusLast', 'admin'); location.href = has ? 'admin.html' : './?as=admin'; },
     others:function(){ S.busy = t('sending'); draw(); call('mSignOutOthers').then(function(r){ if(!r.ok) return fail(r); load(true).then(function(){ S.busy = ''; draw(); toast(t('phOk')); }); }); },
     signout:function(){ S.sheet = '<h3>' + t('outQ') + '</h3><p class="txt">' + t('outD') + (unsent ? ' <b>' + t('outU') + '</b>' : '') + '</p><div class="stack">' + btn(t('out'), 'signout2', 'danger-ghost') + btn(t('goback'), 'noSheet', 'ghost') + '</div>'; draw(); },
-    signout2:function(){ S.busy = t('sending'); S.sheet = ''; draw(); var done = function(){ signedOut(''); }; U.post(API, { kind:'mSignOut', token:ses.token }).then(done, done); }
+    signout2:function(){ S.busy = t('sending'); S.sheet = ''; draw(); var done = function(r){ signedOut('', !!(r && r.ok)); }; U.post(API, { kind:'mSignOut', token:ses.token }).then(done, done); }
   };
   function plain(s){ var e = document.createElement('textarea'); e.innerHTML = String(s).replace(/</g, '&lt;'); return e.value; }
   root.addEventListener('click', function(ev){ var e = ev.target.closest('[data-a]'); if(!e || !root.contains(e) || e.disabled) return; var f = A[e.getAttribute('data-a')]; if(f) f(e.getAttribute('data-v'), e, ev); });
   root.addEventListener('input', function(ev){
-    var e = ev.target, k = e.getAttribute('data-f'), g = e.getAttribute('data-g');
+    var e = ev.target; if(e.getAttribute('data-l')){ S.lv.reason = e.value; return; } var k = e.getAttribute('data-f'), g = e.getAttribute('data-g');
     if(g){ S.q.g[+g.slice(-1)][g.slice(0, -1)] = e.value; return; } if(!k) return;
     if(k === 'amt' || k === 'penA'){ S.sel[k] = e.value; var x = selPay(), c = document.getElementById('cont'), s = document.getElementById('sum'), f = document.getElementById('after'); if(c){ c.disabled = !!x.bad; c.innerHTML = t('cont', { a:rs(x.amount) }); } if(s) s.textContent = rs(x.amount); if(f) f.textContent = rs(Math.max(0, x.l.left - (x.bad ? 0 : x.amount))); e.classList.toggle('wrong', !!x.bad && e.value !== ''); return; }
     S.f[k] = e.value;
   });
-  window.addEventListener('popstate', function(){ if(skip){ skip = false; sync(); return; } hs = false; S.toast = ''; if(S.busy){ sync(); return; } if(S.sheet) S.sheet = ''; else if(S.view){ S.view = S.view === 'ask2' ? 'ask1' : ''; S.err = ''; S.arg = null; } else S.tab = 'home'; draw(); });
+  root.addEventListener('change', function(ev){ if(ev.target.id === 'fPic' && ev.target.files[0]) picTake(ev.target.files[0]); });
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.type === 'notes') openNotes(); });
+  window.addEventListener('popstate', function(){ if(skip){ skip = false; sync(); return; } hs = false; S.toast = ''; if(S.busy){ sync(); return; } if(S.sheet) S.sheet = ''; else if(S.view){ S.view = S.view === 'ask2' ? 'ask1' : S.view === 'post' && S.from === 'notes' ? 'notes' : ''; S.err = ''; S.arg = null; } else S.tab = 'home'; draw(); });
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ hiddenAt = Date.now(); return; }
     var away = Date.now() - hiddenAt; if(pend && S.me && pend.id === S.me.id && (S.view === 'ways' || S.view === 'bank') && away > 1500) askBack();
@@ -759,7 +925,8 @@ var MW = {
   if(pend && Date.now() - pend.at > 20 * 864e5){ pend = null; put('mmPay', null); }
   // A newer version of this page has arrived: load it once, when nothing is open or being typed.
   window.MM_FRESH = function(){ try{ if(sessionStorage.getItem('mmFresh') && Date.now() - sessionStorage.getItem('mmFresh') < 60000) return; if(S.view || S.sheet || S.busy || typing()) return; sessionStorage.setItem('mmFresh', Date.now()); location.reload(); }catch(e){} };
-  draw(); load(!!S.me);
+  var direct = location.hash === '#notes'; if(direct) try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  draw(); load(!!S.me).then(function(){ if(direct) openNotes(); });
 })();
 
 /* Used by all pages: starts the one service worker, and loads a newer page when nothing is open. */

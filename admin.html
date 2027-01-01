@@ -1055,6 +1055,17 @@ function loadXlsx(cb, fail){
 .mm .logo{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover}
 .mm .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .mm .icon-btn svg{width:20px;height:20px}
+.mm .icon-btn{position:relative}
+.mm .icon-btn i{position:absolute;right:9px;top:8px;width:10px;height:10px;border-radius:50%;background:#FFC24B;border:2px solid var(--hdr)}
+.mm .picin{position:absolute;opacity:0;width:1px;height:1px}
+.mm .btn:focus-within{outline:2px solid var(--outline);outline-offset:2px}
+.mm .thumb{display:block;max-width:100%;max-height:220px;margin:0 auto 10px;border:1px solid var(--line);border-radius:10px}
+.mm .typed{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+.mm .typed a{color:inherit;text-decoration:underline;font-weight:600}
+.mm .typed.cut,.mm .cut .typed{max-height:6em;overflow:hidden}
+.mm .ptitle{font-size:20px;line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere}
+.mm .full + .typed{margin-top:12px}
+.mm .full{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
 .mm .pill-lang{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:13px}
 .mm .hdr{background:var(--hdr);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:none}
 .mm .b-top{display:flex;align-items:center;gap:8px}
@@ -1662,7 +1673,7 @@ var MMUI = (function(){
   var P = {
     moon:'<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', back:'<path d="M15 6 9 12l6 6"/>', go:'<path d="M9 6l6 6-6 6"/>', tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross:'<path d="M6 6l12 12M18 6 6 18"/>',
     home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', loan:'<path d="M9 12.5 11 14.5 15.5 10"/><circle cx="12" cy="12" r="9"/>', pay:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
-    hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
+    bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>', hist:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>', share:'<path d="M12 15V3.5M8 7l4-3.7L16 7"/><path d="M7 11H5v10h14V11h-2"/>'
   };
   var M = { en:['January','February','March','April','May','June','July','August','September','October','November','December'], mr:['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'] };
   var U = { lang:'en' };
@@ -1696,6 +1707,14 @@ var MMUI = (function(){
     var old = function(){ var t = document.createElement('textarea'), ok = false; t.value = s; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, s.length); try{ ok = document.execCommand('copy'); }catch(e){} t.remove(); return ok; };
     return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(s).then(function(){ return true; }, old) : Promise.resolve(old());
   };
+  U.area = function(l, id, v, o){ return '<div class="fld"><label for="' + id + '">' + l + '</label><textarea class="in" id="' + id + '" rows="' + (o.rows || 3) + '" maxlength="' + o.max + '"' + (o.more ? ' ' + o.more : '') + '>' + U.esc(v) + '</textarea>' + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
+  // Text that somebody typed: shown as it is, never as HTML. Only http and https addresses can be tapped.
+  U.typed = function(s){
+    var out = '', at = 0; String(s || '').replace(/https?:\/\/[^\s<>"'`]+/gi, function(x, i){ var u = x.replace(/[.,;:!?)\]}]+$/, ''); out += U.esc(s.slice(at, i)); at = i + u.length; out += '<a href="' + U.esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + U.esc(u) + '</a>'; return x; });
+    return '<div class="typed">' + out + U.esc(String(s || '').slice(at)) + '</div>';
+  };
+  // A notice as the members see it. pic: '' none, 'load', 'fail', or the picture itself
+  U.notice = function(p, pic, words){ return '<h2 class="ptitle">' + U.esc(p.title) + '</h2>' + (pic === 'load' ? U.load(words.wait) : pic === 'fail' ? '<p class="err">' + words.fail + '</p>' : pic ? '<img class="full" alt="' + words.alt + '" src="' + pic + '">' : '') + U.typed(p.text); };
   U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
   // a picture to save or share: rows of text on white, with the logo and an optional QR code
   U.picture = function(o){
@@ -1895,6 +1914,55 @@ var MMMatch = (function(){
 })();
 if(typeof module !== 'undefined') module.exports = MMMatch;
 
+/* Messages to this phone, and making a picture smaller. Used by the member's app and by the admin page. */
+var MMPhone = (function(){
+  var U = MMUI, P = {}, LS = window.localStorage, flag = function(role, v){ try{ if(v === undefined) return LS.getItem('mmTell_' + role) || ''; if(v) LS.setItem('mmTell_' + role, v); else LS.removeItem('mmTell_' + role); }catch(e){} return ''; };
+  var bytes = function(s){ var r = atob((s + '==='.slice((s.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(r.length), i; for(i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; };
+  var b64 = function(b){ var s = ''; new Uint8Array(b).forEach(function(x){ s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var within = function(p, ms){ return Promise.race([p, new Promise(function(y, n){ setTimeout(function(){ n(new Error('slow')); }, ms); })]); };
+  var worker = function(){ return within(navigator.serviceWorker.ready, 8000); };
+  // 'ios': an iPhone shows messages only for an app on the Home Screen. 'old': this browser cannot. 'blocked': refused before.
+  P.state = function(){
+    if(U.phone() === 'iPhone' && navigator.standalone !== true && !window.matchMedia('(display-mode: standalone)').matches) return 'ios';
+    if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'old';
+    return Notification.permission === 'denied' ? 'blocked' : 'ready';
+  };
+  function subscribe(key){
+    return worker().then(function(reg){ return reg.pushManager.getSubscription().then(function(s){
+      var k = s && s.options && s.options.applicationServerKey; if(s && (!k || b64(k) === key)) return s;
+      return (s ? s.unsubscribe() : Promise.resolve()).then(function(){ return reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:bytes(key) }); });
+    }); });
+  }
+  // what the server knows about this phone; when it differs, it is sent again
+  function tell(role, key, call, who, quiet){
+    return subscribe(key).then(function(s){ var j = s.toJSON(), sig = [who.slice(-12), U.lang, j.endpoint.slice(-24)].join('|'); if(quiet && flag(role) === sig) return { ok:true };
+      return call({ sub:{ endpoint:j.endpoint, keys:j.keys }, lang:U.lang, quiet:!!quiet }).then(function(r){ if(r.ok) flag(role, sig); return r; }); });
+  }
+  // Only after a tap: the phone's own question comes first, before anything else is waited for.
+  P.on = function(role, key, call, who){
+    return Promise.resolve(Notification.requestPermission()).then(function(p){ if(p !== 'granted') return { ok:false, error:p === 'denied' ? 'blocked' : 'not-allowed' }; return tell(role, key, call, who, false); }).catch(function(){ return { ok:false, error:'phone' }; });
+  };
+  P.sync = function(role, key, call, who){ if(!flag(role) || !key || P.state() !== 'ready' || Notification.permission !== 'granted') return Promise.resolve(); return tell(role, key, call, who, true).catch(function(){}); };
+  // Signing out. The server has forgotten the phone already; without an answer from it, the phone itself stops taking messages.
+  P.leave = function(role, answered){
+    var other = flag(role === 'admin' ? 'member' : 'admin'), had = flag(role); flag(role, ''); if(!had || (other && answered) || !('serviceWorker' in navigator)) return Promise.resolve();
+    return within(navigator.serviceWorker.getRegistration().then(function(g){ return g && g.pushManager ? g.pushManager.getSubscription() : null; }).then(function(s){ return s ? s.unsubscribe() : null; }), 3000).catch(function(){});
+  };
+  P.isOn = function(role){ return !!flag(role) && P.state() === 'ready' && Notification.permission === 'granted'; };
+  // Starts the run that writes and sends messages. Nobody waits for it, and it does not matter if it never arrives.
+  P.tick = function(url, body){ try{ fetch(url, { method:'POST', body:JSON.stringify(body), keepalive:true, cache:'no-store' }).catch(function(){}); }catch(e){} };
+  // At most 1600 points high or wide and about 800 KB, always as JPEG, so nothing hidden in the file (place, phone) goes along.
+  P.shrink = function(file){ return new Promise(function(ok, bad){
+    var u = URL.createObjectURL(file), im = new Image(); im.onerror = function(){ URL.revokeObjectURL(u); bad(new Error('type')); };
+    im.onload = function(){
+      var side = 1600, q = 0.8, d = '', c = document.createElement('canvas'), x = c.getContext('2d'), i;
+      for(i = 0; i < 6; i++){ var k = Math.min(1, side / Math.max(im.naturalWidth, im.naturalHeight)); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', q); if(d.length < 1100000) break; side = Math.round(side * 0.8); q = 0.7; }
+      URL.revokeObjectURL(u); if(d.indexOf('data:image/jpeg') !== 0 || d.length < 200 || d.length >= 1100000) bad(new Error('type')); else ok(d);
+    }; im.src = u;
+  }); };
+  return P;
+})();
+
 /* Every text of the member module on the admin side: [English, Marathi]. */
 var MWA = {
  back:['Back','मागे'], theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], goback:['Go back','मागे जा'], again:['Try again','पुन्हा प्रयत्न करा'], yes:['Yes','होय'], no:['No','नाही'], none:['None','नाही'], loading:['Loading…','माहिती येत आहे…'], saving:['Saving…','जतन होत आहे…'], saved:['Saved','जतन झाले'], change:['Change','बदला'], open:['Open','उघडा'], by:['{n}, {d}','{n}, {d}'], amount:['Amount','रक्कम'], pass:['Your admin password','तुमचा ॲडमिन पासवर्ड'], reason:['Reason','कारण'], optional:['optional','ऐच्छिक'],
@@ -1941,7 +2009,23 @@ var MWA = {
  // sign-in switch
  sT:['Member sign-in','सदस्य साइन इन'], s0:['Off','बंद'], s0d:['Nobody can sign in as a member','कोणीही सदस्य म्हणून साइन इन करू शकत नाही'], s1:['Pilot','चाचणी'], s1d:['Only the members chosen below','फक्त खाली निवडलेले सदस्य'], s2:['Everyone','सर्व सदस्य'], s2d:['Every member who has a PIN','PIN असलेला प्रत्येक सदस्य'], sP:['Pilot members','चाचणीतील सदस्य'], sPn:['{n} chosen','{n} निवडले'], sF:['Find a name or number','नाव किंवा क्रमांक शोधा'], sSv:['Save','जतन करा'], sQ:['Close the member app?','सदस्य ॲप बंद करायचे?'], sQd:['Members are signed out and cannot see their figures. Their records do not change, and you can still confirm reports.','सदस्य साइन आउट होतात आणि त्यांना माहिती दिसत नाही. नोंदी बदलत नाहीत, आणि तुम्ही पेमेंट मंजूर करू शकता.'], sQy:['Switch it off','बंद करा'], sPi:['Members with a PIN: {n}','PIN असलेले सदस्य: {n}'], sNp:['Choose at least one pilot member.','किमान एक सदस्य निवडा.'], sMo:['Mobile numbers to correct','दुरुस्त करायचे मोबाईल क्रमांक'], sMoN:['Without a number: {n}. Used twice: {m}','क्रमांक नाही: {n}. दोनदा वापरलेले: {m}'], sMo0:['Every member has his own number','प्रत्येक सदस्याचा स्वतःचा क्रमांक आहे'], sMn:['Without a mobile number','मोबाईल क्रमांक नाही'], sMt:['Same number for more than one member','एकापेक्षा जास्त सदस्यांचा एकच क्रमांक'], sMd:['These members cannot sign in until the number is corrected in their profile.','प्रोफाइलमध्ये क्रमांक दुरुस्त होईपर्यंत हे सदस्य साइन इन करू शकत नाहीत.'],
  // late payers
- lT:['Paid after the due date','मुदतीनंतर पैसे भरले'], lS:['Decide before {m} can be closed','{m} बंद करण्यापूर्वी निर्णय घ्या'], lD:['These members paid for {m}, but the money reached the bank after {d}. Choose for each one.','या सदस्यांनी {m} चे पैसे भरले, पण ते {d} नंतर बँकेत आले. प्रत्येकासाठी निवडा.'], lB:['In the bank {d}','बँकेत {d}'], lC:['Charge {a}','{a} दंड'], lF:['No penalty','दंड नाही'], lSv:['Save decisions ({n})','निर्णय जतन करा ({n})'], lN:['Nobody needs a decision for {m}.','{m} साठी कोणाचाही निर्णय बाकी नाही.'], lP:['Members who have not paid at all: {n}. Charge them on the Penalties screen.','काहीच न भरलेले सदस्य: {n}. त्यांना “दंड” मध्ये दंड लावा.'], lW:['Payment reports still waiting for {m}: {n}. Decide them first.','{m} ची प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या.'], lOk:['Saved: {c} charged, {f} without a penalty.','जतन झाले: {c} जणांना दंड, {f} जणांना दंड नाही.']
+ lT:['Paid after the due date','मुदतीनंतर पैसे भरले'], lS:['Decide before {m} can be closed','{m} बंद करण्यापूर्वी निर्णय घ्या'], lD:['These members paid for {m}, but the money reached the bank after {d}. Choose for each one.','या सदस्यांनी {m} चे पैसे भरले, पण ते {d} नंतर बँकेत आले. प्रत्येकासाठी निवडा.'], lB:['In the bank {d}','बँकेत {d}'], lC:['Charge {a}','{a} दंड'], lF:['No penalty','दंड नाही'], lSv:['Save decisions ({n})','निर्णय जतन करा ({n})'], lN:['Nobody needs a decision for {m}.','{m} साठी कोणाचाही निर्णय बाकी नाही.'], lP:['Members who have not paid at all: {n}. Charge them on the Penalties screen.','काहीच न भरलेले सदस्य: {n}. त्यांना “दंड” मध्ये दंड लावा.'], lW:['Payment reports still waiting for {m}: {n}. Decide them first.','{m} ची प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या.'], lOk:['Saved: {c} charged, {f} without a penalty.','जतन झाले: {c} जणांना दंड, {f} जणांना दंड नाही.'],
+ // screenshot of a payment
+ pcO:['Open the screenshot','स्क्रीनशॉट उघडा'], pcT:['Screenshot from the member','सदस्याचा स्क्रीनशॉट'], pcN:['This is only a help. It can be old or changed. Confirm only from the bank statement.','हा फक्त मदतीसाठी आहे. तो जुना किंवा बदललेला असू शकतो. खात्री फक्त बँक स्टेटमेंटवरून करा.'], pcAdd:['Choose a picture','चित्र निवडा'], pcCh:['Choose another','दुसरे निवडा'], pcRm:['Remove','काढून टाका'], pcType:['This file cannot be used. Please choose a picture.','ही फाइल चालणार नाही. कृपया चित्र निवडा.'], pcFail:['The picture could not be saved, so nothing was sent. Try again, or remove the picture.','चित्र जतन झाले नाही, म्हणून काहीही पाठवले नाही. पुन्हा प्रयत्न करा किंवा चित्र काढून टाका.'],
+ // requests to leave
+ lvT:['Requests to leave','संस्था सोडण्याच्या विनंत्या'], lvNone:['No open requests.','चालू विनंत्या नाहीत.'], lvOld:['Decided','निर्णय झालेल्या'], lvIn:['Asked to leave on {d}','{d} रोजी संस्था सोडण्याची विनंती केली'], lvPo:['Open','चालू'], lvPc:['Taken back','मागे घेतली'], lvPd:['Declined','नाकारली'], lvPx:['Left','सोडली'],
+ lvL:['No open loan','चालू कर्ज नाही'], lvLn:['Open loan {l}: {a} left','चालू कर्ज {l}: {a} बाकी'], lvG:['Not a guarantor for an open loan','चालू कर्जाला जामीनदार नाही'], lvGn:['Guarantor for loan {l} of {n}','{n} यांच्या कर्ज {l} ला जामीनदार'], lvC:['No payment report waiting','कळवलेले पेमेंट प्रतीक्षेत नाही'], lvCn:['Payment reports waiting: {n} ({a})','प्रतीक्षेत असलेली पेमेंट: {n} ({a})'], lvQ:['No own loan request waiting','स्वतःची कर्ज विनंती प्रतीक्षेत नाही'], lvQn:['Own loan request for {a} is waiting','त्यांची {a} ची कर्ज विनंती प्रतीक्षेत आहे'], lvW:['Not named in a waiting loan request','प्रतीक्षेतील कर्ज विनंतीत नाव नाही'], lvWn:['Named as guarantor in the request of {n}','{n} यांच्या विनंतीत जामीनदार म्हणून नाव आहे'],
+ lvP:['No unpaid penalty','दंड बाकी नाही'], lvPn:['Unpaid penalties: {a}','बाकी दंड: {a}'], lvM:['All months are paid','सर्व महिने भरलेले आहेत'], lvMn:['Unpaid: {m} ({a})','न भरलेले: {m} ({a})'], lvD:['Deposit','ठेव'], lvDp:['Penalties','दंड'], lvDm:['Unpaid months','न भरलेले महिने'], lvDr:['To return','परत द्यायचे'], lvSh:['The deposit is less than what is owed. {a} stays unpaid.','ठेव देय रकमेपेक्षा कमी आहे. {a} बाकी राहतील.'],
+ lvBl:['The points with a cross must be settled first.','फुलीचे मुद्दे आधी पूर्ण करावे लागतील.'], lv1:['Only withusadmin1 can complete the exit.','फक्त withusadmin1 सदस्यत्व बंद करू शकतो.'], lvGo:['Go to exit','पुढे जा'], lvDn:['Decline','नाकारा'], lvNq:['Decline this request?','ही विनंती नाकारायची?'], lvNok:['Declined. The member will see your reason.','नाकारली. सदस्याला तुमचे कारण दिसेल.'], 'l-leaving':['Has asked to leave the society','संस्था सोडण्याची विनंती केली आहे'],
+ // notices to all members
+ poT:['Notices to members','सदस्यांना सूचना'], poN:['Notice','सूचना'], poNew:['New notice','नवीन सूचना'], poWho:['Members who can see notices in the app: {n}','ॲपमध्ये सूचना पाहू शकणारे सदस्य: {n}'], poOff:['Member sign-in is off, so no member can see a notice now.','सदस्य साइन इन बंद आहे, त्यामुळे सध्या कोणालाही सूचना दिसणार नाही.'], poNow:['Shown now','सध्या दिसत आहेत'], poOld:['Ended','संपलेल्या'], poNone:['No notice is shown now.','सध्या कोणतीही सूचना नाही.'], poU:['until {d}','{d} पर्यंत'],
+ poTi:['Title','शीर्षक'], poTx:['Message','मजकूर'], poE:['Show until','या तारखेपर्यंत दाखवा'], poEs:['After this day it leaves the members’ Home screen.','या दिवसानंतर ती सदस्यांच्या मुख्य स्क्रीनवरून जाते.'], poPi:['Picture','चित्र'], poPicA:['Picture of the notice','सूचनेतील चित्र'], poNoPic:['The picture could not be loaded.','चित्र उघडता आले नाही.'], poHas:['This notice has a picture.','या सूचनेला चित्र आहे.'], poSee:['Preview','आधी पाहा'], poSeeD:['Members will see it like this:','सदस्यांना असे दिसेल:'], poSay:['{n} members will see it. Their phones show the title only.','{n} सदस्यांना दिसेल. फोनवर फक्त शीर्षक दिसते.'], poNo2:['The change is shown at once. No second message goes to the phones.','बदल लगेच दिसेल. फोनवर दुसरी सूचना जाणार नाही.'], poGo:['Send to members','सदस्यांना पाठवा'], poSv:['Save the change','बदल जतन करा'],
+ poOk:['Sent to the members','सदस्यांना पाठवली'], poSvOk:['The change is saved','बदल जतन झाला'], poBy:['Posted','पाठवली'], poEd:['Changed','बदलली'], poPh:['Message on the phone','फोनवरील सूचना'], poPhN:['Members: {n}','सदस्य: {n}'], poPhW:['{n} still to come','{n} बाकी'], poPhF:['{n} did not arrive; they see it in the app','{n} पोहोचली नाही; त्यांना ॲपमध्ये दिसते'], poWa:['Share to WhatsApp','WhatsApp वर शेअर करा'], poCh:['Change','बदला'], poChT:['Change the notice','सूचना बदला'], poDel:['Delete','काढून टाका'], poDq:['Delete this notice?','ही सूचना काढून टाकायची?'], poDd:['It disappears for all members, with its picture. A message already on a phone stays there.','ती सर्व सदस्यांसाठी चित्रासह जाते. फोनवर आधीच आलेली सूचना तिथे राहते.'], poDok:['The notice is deleted','सूचना काढून टाकली'],
+ poET:['Please write a title.','कृपया शीर्षक लिहा.'], poEX:['Please write the message.','कृपया मजकूर लिहा.'], poEE:['Please choose an end date from today, within a year.','कृपया आजपासून एका वर्षातील शेवटची तारीख निवडा.'], poLong:['The text is too long.','मजकूर खूप मोठा आहे.'], poChg:['The other admin has changed this notice. Go back and open it again.','दुसऱ्या ॲडमिनने ही सूचना बदलली आहे. मागे जा आणि पुन्हा उघडा.'], poMax:['There are 8 notices already. Delete one first.','आधीच 8 सूचना आहेत. आधी एक काढून टाका.'],
+ // notifications of the admin
+ tlT:['Notifications','ॲडमिन सूचना'], tlNew:['New','नवीन'], tlNone:['No notifications yet.','अजून सूचना नाहीत.'], tlQ:['Get messages on this phone?','या फोनवर सूचना हव्या आहेत का?'], tlQd:['When a member reports a payment, asks for a loan or asks to leave.','सदस्याने पेमेंट कळवल्यावर, कर्ज मागितल्यावर किंवा संस्था सोडण्याची विनंती केल्यावर.'], tlOn:['Turn on','सुरू करा'], tlLater:['Not now','आत्ता नको'], tlP:['Messages on this phone','या फोनवरील सूचना'], tlIs:['On','सुरू'], tlOff:['Turn off on this phone','या फोनवर बंद करा'], tlHow:['They come even when the app is closed. They never show an amount or a name.','ॲप बंद असतानाही त्या येतात. त्यात रक्कम किंवा नाव कधीच दिसत नाही.'], tlWait:['Turning on…','सुरू करत आहे…'], tlOk:['Turned on. A test message is on its way.','सुरू झाले. चाचणीची सूचना येत आहे.'], tlOkNo:['This phone is saved, but the test message could not be sent. Check the approval in Apps Script.','हा फोन जतन झाला, पण चाचणीची सूचना पाठवता आली नाही. Apps Script मधील परवानगी तपासा.'], tlOffOk:['Turned off on this phone','या फोनवर बंद केले'],
+ tlNot:['Not set up yet: run setUpNotifications once in Apps Script. This list works all the same.','अजून तयार नाही: Apps Script मध्ये setUpNotifications एकदा चालवा. ही यादी मात्र चालू आहे.'], tlIos:['On an iPhone, messages come only when the app is on the Home Screen. Add it first with Share, Add to Home Screen. Then open it from its icon and turn messages on.','iPhone वर ॲप होम स्क्रीनवर असेल तरच सूचना येतात. आधी Share, Add to Home Screen वापरून ते तिथे ठेवा. मग आयकॉनवरून उघडून सूचना सुरू करा.'], tlOld:['This browser cannot show messages. The list here works all the same.','हा ब्राउझर सूचना दाखवू शकत नाही. इथली यादी मात्र चालू आहे.'], tlBlk:['Messages are blocked on this phone. Allow notifications for WITH US or Chrome in the phone’s Settings, then come back here.','या फोनवर सूचना बंद केलेल्या आहेत. फोनच्या सेटिंग्जमध्ये WITH US किंवा Chrome साठी सूचनांना परवानगी द्या, मग इथे परत या.'], tlNo:['The phone did not get your permission. Nothing was changed.','फोनला तुमची परवानगी मिळाली नाही. काहीही बदललेले नाही.'], tlPh:['This phone could not be registered. Try again when the internet is better.','या फोनची नोंद झाली नाही. इंटरनेट चांगले असताना पुन्हा प्रयत्न करा.'],
+ 'n-newpay':['A member reported a payment','सदस्याने पेमेंट कळवले'], 'n-newreq':['New loan request','कर्जाची नवीन विनंती'], 'n-newleave':['A member asks to leave','सदस्याची संस्था सोडण्याची विनंती']
 };
 
 /* Member module, admin side. It opens over the admin page in #mmAdmin and has its own small stack of screens.
@@ -1958,10 +2042,10 @@ var MMAdmin = (function(){
   function errText(r){
     var e = r && r.error; if(e === 'bad-password') return t('ePass', { n:r.left }); if(e === 'locked') return t('eLock', { n:r.minutes }); if(e === 'too-many-views') return r.today ? t('eManyD') : t('eMany', { n:r.minutes });
     if(has(MWA, 'x-' + e)) return t('x-' + e);
-    return t({ net:'eNet', busy:'eBusy', 'save-not-confirmed':'eNet', 'save-incomplete':'ePart', forbidden:'eOnly1', 'not-waiting':'eDone', 'not-found':'eGone', 'reason-needed':'eReason', 'no-pin':'eNoPin', 'pin-not-readable':'eNoRead', 'no-mobile':'p-no-mobile', 'duplicate-mobile':'p-duplicate-mobile', 'signin-off':'p-off', 'not-pilot':'p-pilot', 'not-active':'p-exited', 'test-first':'tF', 'check-first':'pSn', 'no-pilots':'sNp', 'answered-himself':'aSelf', changed:'aChg', 'how-needed':'aNeed', 'half-saved':'e-half-saved', 'no-draft':'eGone', 'bad-date':'eDate', 'bad-amount':'eAmt' }[e] || 'eGen', { c:e || '?' });
+    return t({ net:'eNet', busy:'eBusy', 'save-not-confirmed':'eNet', 'save-incomplete':'ePart', forbidden:'eOnly1', 'not-waiting':'eDone', 'not-found':'eGone', 'reason-needed':'eReason', 'no-pin':'eNoPin', 'pin-not-readable':'eNoRead', 'no-mobile':'p-no-mobile', 'duplicate-mobile':'p-duplicate-mobile', 'signin-off':'p-off', 'not-pilot':'p-pilot', 'not-active':'p-exited', 'test-first':'tF', 'check-first':'pSn', 'no-pilots':'sNp', 'answered-himself':'aSelf', changed:'aChg', 'how-needed':'aNeed', 'half-saved':'e-half-saved', 'post-changed':'poChg', 'too-many-posts':'poMax', 'title-needed':'poET', 'text-needed':'poEX', 'text-too-long':'poLong', 'bad-end-date':'poEE', 'bad-photo-type':'pcType', 'bad-photo-size':'pcType', 'photo-not-saved':'pcFail', 'no-photo':'poNoPic', 'push-not-ready':'tlNot', blocked:'tlBlk', 'not-allowed':'tlNo', phone:'tlPh', 'bad-phone':'tlPh', 'no-draft':'eGone', 'bad-date':'eDate', 'bad-amount':'eAmt' }[e] || 'eGen', { c:e || '?' });
   }
   // sends one change; while it runs the buttons are gone, so a second tap cannot send it again
-  function send(kind, b, then, keep){ if(S.busy) return; S.busy = t('saving'); S.err = ''; draw(); var n = seq; return call(kind, b).then(function(r){ if(n !== seq) return; S.busy = ''; if(r.ok){ if(X.changed) X.changed(kind); then(r); } else if(keep && keep(r)) return; else fail(r); }); }
+  function send(kind, b, then, keep){ if(S.busy) return; S.busy = t('saving'); S.err = ''; draw(); var n = seq; return call(kind, b).then(function(r){ if(n !== seq) return; S.busy = ''; if(r.ok){ if(X.changed) X.changed(kind); if(X.tick) X.tick(); then(r); } else if(keep && keep(r)) return; else fail(r); }); }
   function fail(r){ S.busy = ''; S.err = errText(r); draw(); var m = root.querySelector('.sheet') || root.querySelector('.main'); if(m) m.scrollTop = 0; }
   function read(kind, b, key, then){ var n = seq; S.d[key] = null; draw(); return call(kind, b).then(function(r){ if(n !== seq) return; S.d[key] = r; if(r.ok && then) then(r); draw(); return r; }); }
   // gives the screen's data, or the waiting or error page
@@ -1981,7 +2065,7 @@ var MMAdmin = (function(){
   function sync(){ var want = S.stack.length > 0; if(skip) return; if(want && !hs){ hs = true; history.pushState({ mmAdmin:1 }, ''); } else if(!want && hs){ hs = false; skip = true; history.back(); } }
   // The page's own Back handler was registered first and asks here before it does anything itself.
   function pop(e){ if(e.mmDone || (!skip && !hs)) return !!e.mmDone; e.mmDone = true; if(skip){ skip = false; sync(); } else { hs = false; back(); } return true; }
-  function back(){ hidePin(); S.err = ''; if(S.busy){ draw(); return; } if(S.sheet){ S.sheet = ''; draw(); return; } S.toast = ''; S.stack.pop(); if(!S.stack.length) return shut(); draw(); }
+  function back(){ hidePin(); S.err = ''; if(S.busy){ draw(); return; } if(S.sheet){ S.sheet = ''; draw(); return; } S.toast = ''; if(top() && top().v === 'postEdit') kept(); S.stack.pop(); if(!S.stack.length) return shut(); draw(); }
   function shut(){ seq++; var f = S.filter; S = fresh(); S.filter = f; draw(); refresh(); }
   function go(v, a){ S.stack.push({ v:v, a:a }); S.sheet = ''; S.err = ''; S.toast = ''; draw(); }
   function swap(v, a){ S.stack.pop(); go(v, a); }
@@ -1998,7 +2082,8 @@ var MMAdmin = (function(){
     var h = ''; if(r.notice) h += noticeHtml(r.notice); if(r.paused && !(r.notice && r.notice.kind !== 'resumed')) h += card('<h3 class="sm">' + t('paused') + '</h3><p class="txt">' + t('pH', { n:r.paused.by, d:U.when(r.paused.at) }) + '</p>' + btn(t('open'), 'openPay', 'outline block'), 'bad');
     if(r.claims) h += attn('cT', 'openClaims', r.claims);
     if(r.nearLimit) h += note('', t('near', { n:r.last24 }), 'warn');
-    if(r.ready) h += attn('hRq', 'openReq', r.ready);
+    if(r.ready) h += attn('hRq', 'openReq', r.ready); if(r.leave) h += attn('lvT', 'openLeave', r.leave);
+    if(notes && notes.key && !notes.on && notes.mode !== 'off' && MMPhone.state() !== 'old' && !tellSeen()) h += card('<h3 class="sm">' + t('tlQ') + '</h3><p class="txt">' + t('tlQd') + '</p><div class="a2">' + btn(t('tlOn'), 'openNotes') + btn(t('tlLater'), 'tellLater', 'ghost') + '</div>');
     return h;
   }
   function noticeHtml(n){
@@ -2008,7 +2093,7 @@ var MMAdmin = (function(){
   function home(el){ homeEl = el; if(!el) return Promise.resolve(); bind(el); return call('mmCounts').then(function(r){ if(homeEl !== el || !r.ok) return r; if(X.counts) X.counts(r); el.innerHTML = homeHtml(r); return r; }); }
   function memHtml(r, inline){
     var p = r.problem ? note('', t('p-' + r.problem), 'warn') : r.mode === 'off' ? note('', t('p-off')) : !r.allowed ? note('', t('p-pilot')) : '', can = !r.problem && r.mode !== 'off' && r.allowed;
-    return card('<h3 class="sm">' + t('mT') + '</h3>' + kv(t('mPin'), r.hasPin ? esc(at(r.pinBy, r.pinAt)) : t('mPinN')) + (r.seenAt ? kv(t('mSeen'), esc(at(r.seenBy, r.seenAt))) : '') + kv(t('mLast'), r.last ? U.when(r.last) : t('mNev')) + kv(t('mPh'), r.phones)) + p + (r.paused ? note('', t('mUnD') + '<br>' + btn(t('mUn'), 'unlock', 'outline', r.id), 'warn') : '')
+    return card('<h3 class="sm">' + t('mT') + '</h3>' + kv(t('mPin'), r.hasPin ? esc(at(r.pinBy, r.pinAt)) : t('mPinN')) + (r.seenAt ? kv(t('mSeen'), esc(at(r.seenBy, r.seenAt))) : '') + kv(t('mLast'), r.last ? U.when(r.last) : t('mNev')) + kv(t('mPh'), r.phones)) + p + (r.leave ? note('', t('lvIn', { d:U.when(r.leave) }) + '<br>' + btn(t('open'), 'openLeave', 'outline'), 'warn') : '') + (r.paused ? note('', t('mUnD') + '<br>' + btn(t('mUn'), 'unlock', 'outline', r.id), 'warn') : '')
       + (can ? btn(r.hasPin ? t('mNew') : t('mSet'), r.hasPin ? 'askSet' : 'pinSet', r.hasPin ? 'outline block' : 'solid block', r.id) : '') + (r.hasPin && r.problem !== 'exited' ? '<div class="gap"></div>' + btn(t('mShow'), 'askShow', 'outline block', r.id) : '') + (r.phones ? '<div class="gap"></div>' + btn(t('mOut'), 'askOut', 'ghost block', r.id) : '') + (inline || !r.claims.length ? '' : '<div class="gap"></div><div class="sec">' + t('mRep') + '</div>' + card(r.claims.map(function(c){ return kv(d(c.at) + ' · ' + esc(c.what) + '<small>' + (has(MWA, 'st' + c.status) ? t('st' + c.status) : esc(c.status)) + (c.receipts.length ? ' · ' + esc(c.receipts.join(', ')) : '') + '</small>', rs(c.amount)); }).join('')));
   }
   function member(el, id){ memEl = el ? { el:el, id:id } : null; if(!el) return Promise.resolve(); bind(el); return call('mmMember', { id:id }).then(function(r){ if(!memEl || memEl.el !== el || memEl.id !== id) return; el.innerHTML = r.ok ? memHtml(r, true) : note('', errText(r), 'warn'); }); }
@@ -2030,7 +2115,11 @@ var MMAdmin = (function(){
     var s = st[a.key], ti = many ? (a.kinds.length > 1 ? t('sN') : t(a.kinds[0] === 'bank' ? 'sB' : 'sU')) : s ? t('sL') : t('sN');
     return card('<div class="top"><div><h3 class="sm">' + ti + '</h3><p class="mut">' + (many && a.name ? esc(a.name) + '<br>' : '') + (s ? t('sLd', { d:d(s.to), n:s.lines.length }) : t('sNo')) + '</p></div>' + btn(s ? t('change') : t('sLoad'), 'stmt', s ? 'outline' : 'solid', a.key, 'aria-label="' + (s ? t('change') : t('sLoad')) + ': ' + ti + '"') + '</div>') + (s && s.wrong ? note('', s.wrong === 'swapped' ? t('sSwap') : t('sOther', { n:s.last4 }), 'bad') : '');
   }
-  function readyRow(x){ var c = x.claim, on = !S.un[x.id]; return '<button type="button" class="pc' + (on ? ' on' : '') + '" data-a="tick" data-v="' + esc(x.id) + '" role="checkbox" aria-checked="' + on + '"><span class="box">' + U.svg('tick') + '</span><span class="mid"><b>' + esc(nm(c.name)) + '</b><small>' + what(c) + '</small><small>' + t('bank') + ' ' + d(x.line.date) + ' · ' + esc(bankRef(c, x.line)) + '</small></span><span class="r">' + rs(c.amount) + '</span></button>'; }
+  function readyRow(x){ var c = x.claim, on = !S.un[x.id]; return '<button type="button" class="pc' + (on ? ' on' : '') + '" data-a="tick" data-v="' + esc(x.id) + '" role="checkbox" aria-checked="' + on + '"><span class="box">' + U.svg('tick') + '</span><span class="mid"><b>' + esc(nm(c.name)) + '</b><small>' + what(c) + '</small><small>' + t('bank') + ' ' + d(x.line.date) + ' · ' + esc(bankRef(c, x.line)) + '</small></span><span class="r">' + rs(c.amount) + '</span></button>' + picBtn(c); }
+  // a screenshot from the member: a help to find the payment, nothing is confirmed from it
+  function picBtn(c){ return c.pic ? btn(t('pcO'), 'pic', 'outline block', c.id) + '<div class="gap"></div>' : ''; }
+  V.pic = function(id){ var w = need('pic', 'rePic'), c = (S.d.claims && S.d.claims.ok ? S.d.claims.claims.concat(S.d.claims.done) : []).filter(function(x){ return x.id === id; })[0]; if(w){ w.title = t('pcT'); return w; } return { title:t('pcT'), main:note('', t('pcN'), 'warn') + (c ? card(kv(esc(nm(c.name)), rs(c.amount)) + (c.ref ? kv(t('refK'), esc(c.ref)) : '')) : '') + '<img class="full" alt="' + t('pcT') + '" src="data:' + esc(S.d.pic.mime) + ';base64,' + S.d.pic.base64 + '">' }; };
+  A.pic = function(id){ go('pic', id); read('claimPicture', { claimId:id }, 'pic'); }; A.rePic = function(){ read('claimPicture', { claimId:top().a }, 'pic'); };
   function lineOpt(x, o, i){ return opt(esc(o.l.desc.slice(0, 90)) || t('bank'), d(o.l.date) + ' · ' + esc(bankRef(x.claim, o.l) || t('w-no-ref')), S.sel[x.id] === i, 'pick', x.id + '|' + i, { round:true, r:rs(o.l.amount) }); }
   function checkCard(x){
     var c = x.claim, l = x.line, man = S.man[x.id], w = x.why.filter(function(k){ return k !== 'no-ref' && k !== 'several'; }), h, p = x.state === 'missing' ? pill(t('pMiss'), 'due') : x.why.indexOf('no-ref') >= 0 ? pill(t('w-no-ref'), 'bad') : x.why.length ? pill(t('pChk'), 'due') : c.purpose === 'loan' ? pill(t('loanP'), 'due') : pill(t('pChk'), 'due');
@@ -2038,7 +2127,7 @@ var MMAdmin = (function(){
     if(l) h += kv(t('bank') + ' ' + d(l.date), esc(bankRef(c, l))) + kv(t('match'), x.why.length ? t('pChk') : x.note.v === 'agrees' ? t('mAll') : t('mRef'), x.why.length ? '' : 'ok'); else h += kv(t('rep'), t('repV', { a:c.app === 'GPay' || c.app === 'PhonePe' ? c.app : c.app === 'Bank' ? t('rB') : 'UPI', d:d(c.paidOn) })) + (c.ref ? kv(t('refK'), esc(c.ref)) : '');
     var a = l && !man ? l.amount : man && Number(val('mA_' + x.id)) > 0 ? Number(val('mA_' + x.id)) : S.sel[x.id] !== undefined ? x.options[S.sel[x.id]].l.amount : c.amount;
     if(c.purpose === 'loan' && c.left !== undefined && c.left >= a) h += kv(t('after'), c.left - a < 0.01 ? t('aCl') : t('aLeft', { a:rs(c.left - a) }));
-    h += '<div class="gap"></div>' + w.map(function(k){ return note('', whyText(x, k), k === 'sent-back' || k === 'note-other' || k === 'ref-recorded' || k === 'already-paid' ? 'bad' : 'warn'); }).join('') + (S.note[x.id] ? '<p class="err" role="alert">' + S.note[x.id] + '</p>' : '');
+    h += '<div class="gap"></div>' + picBtn(c) + w.map(function(k){ return note('', whyText(x, k), k === 'sent-back' || k === 'note-other' || k === 'ref-recorded' || k === 'already-paid' ? 'bad' : 'warn'); }).join('') + (S.note[x.id] ? '<p class="err" role="alert">' + S.note[x.id] + '</p>' : '');
     if(x.options.length && !man) h += '<p class="mut" style="margin-bottom:8px">' + (x.why.indexOf('several') >= 0 ? t('w-several') : t('opt')) + '</p>' + x.options.map(function(o, i){ return lineOpt(x, o, i); }).join('');
     if(x.state === 'missing' && !man) h += btn(t('pMissB'), 'stmt', 'solid block', x.account) + '<div class="gap"></div>';
     if(!l || x.why.length) h += man ? '<div class="sec">' + t('seenD') + '</div>' + fld(t('bkD'), 'mD_' + x.id, { type:'date', more:'max="' + S.d.claims.today + '"' }) + fld(t('bkA'), 'mA_' + x.id, { mode:'decimal' }) + fld(t('bkR') + ' (' + t('optional') + ')', 'mR_' + x.id) : btn(t('seen'), 'manual', 'ghost block', x.id) + '<div class="gap"></div>';
@@ -2060,7 +2149,7 @@ var MMAdmin = (function(){
   V.extra = function(){ return { title:t('xT'), main:note('', t('xD')) + S.m.extra.map(function(x){ var n = x.note.member && S.d.claims.names[x.note.member]; return card('<div class="top"><h3 class="sm">' + d(x.l.date) + '</h3><b>' + rs(x.l.amount) + '</b></div><p class="mut" style="overflow-wrap:anywhere">' + esc(x.l.desc) + '</p>' + (x.own ? '<p class="mut"><b>' + t('xOwn') + '</b></p>' : n ? '<p class="mut"><b>' + t('xM', { n:x.note.member + ' ' + nm(n) }) + '</b></p>' : '')); }).join('') }; };
   V.decided = function(){
     var w = need('claims', 'reClaims'); if(w){ w.title = t('dT'); return w; }
-    return { title:t('dT'), main:S.d.claims.done.map(function(c){ var ok = c.status === 'Confirmed', q = String(c.reason || '').split('|'); return card('<div class="top"><h3 class="sm">' + esc(nm(c.name)) + '</h3>' + pill(t(ok ? 'dC' : 'dR'), ok ? 'ok' : 'bad') + '</div>' + kv(t('amount'), rs(c.amount)) + kv(ok ? t('nR') : t('reason'), ok ? esc(c.receipts.join(', ')) : rjText(q[0], q.slice(1).join('|'))) + kv(t('dDec'), esc(at(c.by, c.at))) + (ok ? btn(t('undo'), 'askUndo', 'ghost block', c.id) : '')); }).join('') };
+    return { title:t('dT'), main:S.d.claims.done.map(function(c){ var ok = c.status === 'Confirmed', q = String(c.reason || '').split('|'); return card('<div class="top"><h3 class="sm">' + esc(nm(c.name)) + '</h3>' + pill(t(ok ? 'dC' : 'dR'), ok ? 'ok' : 'bad') + '</div>' + kv(t('amount'), rs(c.amount)) + kv(ok ? t('nR') : t('reason'), ok ? esc(c.receipts.join(', ')) : rjText(q[0], q.slice(1).join('|'))) + kv(t('dDec'), esc(at(c.by, c.at))) + (ok ? btn(t('undo'), 'askUndo', 'ghost block', c.id) : picBtn(c))); }).join('') };
   };
   function rjText(code, x){ return code === 'other' && x ? esc(x) : t({ 'not-found':'rjNF', amount:'rjAM', recorded:'rjRE', twice:'rjTW' }[code] || 'rjOT') + (x ? ' ' + esc(x) : ''); }
   function item(x){
@@ -2294,9 +2383,83 @@ var MMAdmin = (function(){
   A.reLate = function(){ S.d.late = null; draw(); loadLate(top().a); }; A.lateSet = function(v){ var p = v.split('|'); S.late[p[0]] = p[1]; draw(); }; A.toClaims = function(){ go('claims'); loadClaims(); };
   A.lateGo = function(m){ var c = [], f = []; Object.keys(S.late).forEach(function(k){ (S.late[k] === 'c' ? c : f).push(k); }); send('penaltyPost', { month:m, ids:c, noPenalty:f }, function(){ loadLate(m).then(function(){ toast(t('lOk', { c:c.length, f:f.length })); }); }, function(r){ if(r.error !== 'claims-waiting') return false; S.err = t('lW', { n:r.count, m:U.month(m) }); draw(); return true; }); };
 
+  /* ---------- requests to leave ---------- */
+  function loadLeave(){ return read('leaveList', {}, 'leave'); }
+  A.openLeave = function(){ open('leave'); }; A.reLeave = loadLeave;
+  function leaveCard(r){
+    var p = r.plan, h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + pill(t({ Open:'lvPo', Cancelled:'lvPc', Declined:'lvPd', Done:'lvPx' }[r.state]), { Open:'due', Declined:'bad', Done:'ok' }[r.state] || '') + '</div><p class="mut">' + esc(r.memberId) + ' · ' + U.when(r.at) + '</p>' + (r.reason ? kv(t('reason'), esc(r.reason)) : ''); if(r.state !== 'Open' || !p) return card(h + (r.decidedAt ? kv(t('dDec'), esc(at(r.by, r.decidedAt))) : '') + (r.answer ? U.typed(r.answer) : ''));
+    var b = function(k, own){ return p.blocks.filter(function(x){ return x.type === k && (own === undefined || x.own === own); }); }, li = function(l, ok, f){ return l.length ? l.map(f).join('') : ck(true, t(ok)); }, cl = b('claims-waiting');
+    h += '<div class="gap"></div>' + li(b('open-loan'), 'lvL', function(x){ return ck(false, t('lvLn', { l:esc(x.loanId), a:rs(x.amount) })); }) + li(b('guarantor'), 'lvG', function(x){ return ck(false, t('lvGn', { l:esc(x.loanId), n:esc(nm(x.borrower)) })); })
+      + li(cl, 'lvC', function(x){ return ck(false, t('lvCn', { n:x.count, a:rs(x.amount) })); }) + li(b('request-waiting', true), 'lvQ', function(x){ return ck(false, t('lvQn', { a:rs(x.amount) })); }) + li(b('request-waiting', false), 'lvW', function(x){ return ck(false, t('lvWn', { n:esc(nm(x.borrower)) })); })
+      + ck(p.penaltyDue ? null : true, p.penaltyDue ? t('lvPn', { a:rs(p.penaltyDue) }) : t('lvP')) + ck(p.arrearsMonths.length ? null : true, p.arrearsMonths.length ? t('lvMn', { m:U.months(p.arrearsMonths), a:rs(p.arrearsAmount) }) : t('lvM'));
+    h += '<div class="gap"></div>' + kv(t('lvD'), rs(p.gross)) + (p.penTake ? kv(t('lvDp'), '− ' + rs(p.penTake)) : '') + (p.arrTake ? kv(t('lvDm'), '− ' + rs(p.arrTake)) : '') + kv('<b>' + t('lvDr') + '</b>', rs(p.refund)) + (p.shortfall > 0 ? note('', t('lvSh', { a:rs(p.shortfall) }), 'warn') : '') + '<div class="gap"></div>';
+    if(cl.length) h += btn(t('hClaimsB'), 'toClaims', 'outline block') + '<div class="gap"></div>'; if(b('request-waiting').length) h += b('request-waiting').map(function(x){ return btn(t('qO'), 'leaveReq', 'outline block', x.id); }).join('') + '<div class="gap"></div>';
+    return card(h + (p.blocks.length ? note('', t('lvBl'), 'warn') : S.d.leave.canExit ? '' : note('', t('lv1'))) + '<div class="a2">' + (S.d.leave.canExit ? btn(t('lvGo'), 'leaveExit', 'solid', r.memberId, p.blocks.length ? 'disabled' : '') : '') + btn(t('lvDn'), 'leaveNo', 'danger-ghost', r.id) + '</div>');
+  }
+  V.leave = function(){ var w = need('leave', 'reLeave'); if(w){ w.title = t('lvT'); return w; } var L = S.d.leave.requests, f = function(o){ return L.filter(function(r){ return (r.state === 'Open') === o; }); }, old = f(false); return { title:t('lvT'), main:(f(true).map(leaveCard).join('') || note('', t('lvNone'))) + (old.length ? '<div class="sec">' + t('lvOld') + '</div>' + old.map(leaveCard).join('') : '') }; };
+  A.leaveReq = function(id){ go('request', id); loadReq(); };
+  A.leaveExit = function(id){ var f = X.exit; if(!f) return; shut(); f(id); };          // the exit settlement of the admin page, with its own confirmation
+  A.leaveNo = function(id){ delete S.f.lvX; var r = S.d.leave.requests.filter(function(x){ return x.id === id; })[0]; sheet(function(){ return '<h3>' + t('lvNq') + '</h3><p class="mut" style="margin-bottom:10px">' + esc(nm(r.name)) + '</p>' + U.area(t('jX'), 'lvX', val('lvX'), { max:200 }) + stack(btn(t('lvDn'), 'leaveNoGo', 'danger-ghost block', id) + no()); }); };
+  A.leaveNoGo = function(id){ if(val('lvX').length < 5){ S.err = t('eReason'); draw(); return; } send('leaveDecline', { id:id, text:val('lvX') }, function(){ S.sheet = ''; loadLeave().then(function(){ toast(t('lvNok')); }); }, function(r){ if(r.error !== 'not-waiting') return false; S.sheet = ''; loadLeave().then(function(){ toast(t('eDone')); }); return true; }); };
+
+  /* ---------- notices to all members ---------- */
+  var P = null, pics = {};                                            // the notice being written stays while the app is open, with its number, so it cannot be sent twice
+  function loadPosts(){ return read('postList', {}, 'posts'); }
+  var postOf = function(id){ return S.d.posts && S.d.posts.ok ? S.d.posts.posts.filter(function(p){ return p.id === id; })[0] : null; }, picW = function(){ return { wait:t('loading'), fail:t('poNoPic'), alt:t('poPicA') }; };
+  function postPic(id){ if(pics[id] && pics[id] !== 'fail') return; pics[id] = 'load'; call('postPicture', { id:id }).then(function(r){ pics[id] = r.ok ? 'data:' + r.mime + ';base64,' + r.base64 : 'fail'; if(top() && !S.busy && (top().v === 'post' || top().v === 'postEdit')) draw(); }); }
+  A.rePosts = loadPosts; A.openPosts = function(){ open('posts'); };
+  V.posts = function(){
+    var w = need('posts', 'rePosts'), r = S.d.posts; if(w){ w.title = t('poT'); return w; } var row = function(p){ return U.row(esc(p.title), 'post', d(p.at) + ' · ' + t('poU', { d:d(p.end) }), p.id); }, on = r.posts.filter(function(p){ return p.end >= r.today; }), old = r.posts.filter(function(p){ return p.end < r.today; });
+    return { title:t('poT'), main:(r.mode === 'off' ? note('', t('poOff'), 'warn') : note('', t('poWho', { n:r.who }))) + (on.length ? '<div class="sec">' + t('poNow') + '</div>' + on.map(row).join('') : note('', t('poNone'))) + (old.length ? '<div class="sec">' + t('poOld') + '</div>' + old.map(row).join('') : ''), foot:btn(t('poNew'), 'postNew', 'solid block') };
+  };
+  A.post = function(id){ var p = postOf(id); if(p && p.pic) postPic(id); go('post', id); }; A.postPic = function(id){ postPic(id); draw(); };
+  V.post = function(id){
+    var p = postOf(id); if(!p) return { title:t('poN'), main:note('', t('eGone')) }; var pc = p.pic ? pics[id] || 'fail' : '', f = p.phones;
+    return { title:t('poN'), main:card(U.notice(p, pc, picW())) + (pc === 'fail' ? btn(t('again'), 'postPic', 'outline block', id) + '<div class="gap"></div>' : '') + card(kv(t('poBy'), esc(at(p.by, p.at))) + (p.editedAt ? kv(t('poEd'), esc(at(p.editedBy, p.editedAt))) : '') + kv(t('poE'), d(p.end)) + (f ? kv(t('poPh'), t('poPhN', { n:f.sent }) + (f.wait ? '<small>' + t('poPhW', { n:f.wait }) + '</small>' : '') + (f.not ? '<small>' + t('poPhF', { n:f.not }) + '</small>' : '')) : '')) + btn(t('poWa'), 'postShare', 'solid block', id, pc === 'load' ? 'disabled' : '') + '<div class="gap"></div><div class="a2">' + btn(t('poCh'), 'postEdit', 'outline', id) + btn(t('poDel'), 'postDel', 'danger-ghost', id) + '</div>' };
+  };
+  // the picture goes along where the phone's own share window takes files; everywhere else title and text go to WhatsApp
+  A.postShare = function(id){
+    var p = postOf(id), s = '*' + p.title.replace(/[*_~`]/g, '').trim() + '*\n\n' + p.text, pc = p.pic && /^data:/.test(pics[id] || '') ? pics[id] : '', f = null, wa = function(){ window.open(U.wa(s), '_blank', 'noopener'); };
+    if(pc) try{ var b = atob(pc.split(',')[1]), a = new Uint8Array(b.length), i, m = /^data:([^;]+)/.exec(pc)[1]; for(i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); f = new File([a], 'WITH-US-notice.' + (m === 'image/png' ? 'png' : m === 'image/webp' ? 'webp' : 'jpg'), { type:m }); }catch(e){ f = null; }
+    if(f && navigator.canShare && navigator.canShare({ files:[f], text:s })) navigator.share({ files:[f], text:s }).catch(function(e){ if(!e || e.name !== 'AbortError') wa(); }); else wa();
+  };
+  function form(p){ S.f.poT = p.title; S.f.poX = p.text; S.f.poE = p.end; }
+  function kept(){ if(P){ P.title = val('poT'); P.text = val('poX'); P.end = val('poE'); } }
+  A.postNew = function(){ if(!P || P.id) P = { rid:U.rid(), id:'', title:'', text:'', end:'', photo:'', seen:'' }; form(P); go('postEdit'); };
+  A.postEdit = function(id){ var p = postOf(id); P = { rid:'', id:id, title:p.title, text:p.text, end:p.end, photo:'', had:p.pic, noPhoto:false, seen:p.editedAt }; form(P); go('postEdit'); };
+  var shown = function(){ return P.photo || (P.had && !P.noPhoto ? pics[P.id] || 'fail' : ''); };
+  V.postEdit = function(){
+    var pc = shown(), pick = function(k, c){ return '<label class="btn ' + c + ' block">' + t(k) + '<input type="file" class="picin" id="poPic" accept="image/*"></label>'; };
+    return { title:t(P.id ? 'poChT' : 'poNew'), main:fld(t('poTi'), 'poT', { max:80 }) + U.area(t('poTx'), 'poX', S.f.poX, { max:1500, rows:6 }) + fld(t('poE'), 'poE', { type:'date', more:'min="' + S.d.posts.today + '"', small:t('poEs') }) + card('<h3 class="sm">' + t('poPi') + ' (' + t('optional') + ')</h3>' + (pc === 'load' ? U.load(t('loading')) : pc === 'fail' ? '<p class="mut">' + t('poHas') + '</p>' : pc ? '<img class="thumb" alt="' + t('poPicA') + '" src="' + pc + '">' : '') + (pc ? '<div class="a2">' + pick('pcCh', 'outline') + btn(t('pcRm'), 'postNoPic', 'ghost') + '</div>' : pick('pcAdd', 'outline'))), foot:btn(t('poSee'), 'postSee', 'solid block') };
+  };
+  A.postNoPic = function(){ P.photo = ''; P.noPhoto = true; draw(); };
+  A.postSee = function(){ kept(); var e = P.title.length < 3 ? 'poET' : !P.text ? 'poEX' : !/^\d{4}-\d\d-\d\d$/.test(P.end) || (P.end < S.d.posts.today && !P.id) ? 'poEE' : ''; if(e){ S.err = t(e); draw(); root.querySelector('.main').scrollTop = 0; return; } go('postSee'); };
+  V.postSee = function(){ var pc = shown(); return { title:t('poSee'), main:'<p class="mut" style="margin:0 4px 8px">' + t('poSeeD') + '</p>' + card(U.notice(P, pc, picW())) + kv(t('poE'), d(P.end)) + note('', P.id ? t('poNo2') : t('poSay', { n:S.d.posts.who })), foot:'<div class="a2">' + btn(t(P.id ? 'poSv' : 'poGo'), 'postGo', 'solid') + btn(t('change'), 'back', 'outline') + '</div>' }; };
+  A.postGo = function(){
+    var b = { title:P.title, text:P.text, end:P.end }, was = P.id; if(P.id){ b.id = P.id; b.seen = P.seen; if(P.noPhoto) b.noPhoto = true; } else b.rid = P.rid; if(P.photo) b.photo = P.photo;
+    send('postSave', b, function(r){ if(was) delete pics[was]; P = null; S.stack = S.stack.filter(function(x){ return x.v === 'posts'; }); if(!S.stack.length) S.stack.push({ v:'posts' }); loadPosts().then(function(){ if(r.id && postOf(r.id)){ A.post(r.id); } toast(t(was ? 'poSvOk' : 'poOk')); }); });
+  };
+  A.postDel = function(id){ sheet(function(){ return '<h3>' + t('poDq') + '</h3><p class="txt">' + t('poDd') + '</p>' + stack(btn(t('poDel'), 'postDelGo', 'danger-ghost block', id) + no()); }); };
+  A.postDelGo = function(id){ send('postDelete', { id:id }, function(){ S.sheet = ''; S.stack.pop(); loadPosts().then(function(){ toast(t('poDok')); }); }); };
+
+  /* ---------- notifications of the admin, and the switch for this phone ---------- */
+  var notes = null, pushCall = function(b){ return call('mmPushOn', b); }, KEY = function(){ return String(X.token || ''); }, tellSeen = function(){ try{ return localStorage.getItem('mmTellLater') === '1'; }catch(e){ return false; } }, newest = function(v){ try{ if(v) localStorage.setItem('mmNotesSeen', v); return localStorage.getItem('mmNotesSeen') || ''; }catch(e){ return ''; } };
+  function loadNotes(){ return call('mmNotices').then(function(r){ if(!r.ok) return r; notes = r; if(r.run && X.tick) X.tick(); MMPhone.sync('admin', r.key, pushCall, KEY() + (r.on ? '' : '|new')); if(top() && top().v === 'notes') draw(); return r; }); }
+  function openedNotes(){ S.seen = newest(); draw(); loadNotes().then(function(){ if(notes && notes.list.length) newest(notes.list[0].at); }); }
+  A.openNotes = function(){ open('notes'); }; A.reNotes = openedNotes; A.tellLater = function(){ try{ localStorage.setItem('mmTellLater', '1'); }catch(e){} refresh(); };
+  A.toClaims2 = function(){ go('claims'); loadClaims(); };
+  V.notes = function(){
+    if(!notes) return { title:t('tlT'), main:U.load(t('loading')) }; var s = MMPhone.state(), on = MMPhone.isOn('admin') && notes.on, h;
+    if(!notes.key) h = note(t('tlP'), t('tlNot'), 'warn'); else if(on) h = card('<div class="top"><h3 class="sm">' + t('tlP') + '</h3>' + pill(t('tlIs'), 'ok') + '</div><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOff'), 'tellOff', 'ghost block')); else if(s === 'ios') h = note(t('tlP'), t('tlIos'), 'warn'); else if(s !== 'ready') h = note(t('tlP'), t(s === 'old' ? 'tlOld' : 'tlBlk'), 'warn'); else h = card('<h3 class="sm">' + t('tlP') + '</h3><p class="txt">' + t('tlQd') + '</p><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOn'), 'tellOn', 'solid block'));
+    return { title:t('tlT'), main:h + (notes.list.length ? notes.list.map(function(n){ return '<button type="button" class="hist" data-a="' + ({ newpay:'toClaims2', newreq:'noteReq', newleave:'noteLeave' }[n.kind] || 'toClaims2') + '"><span><b>' + t('n-' + n.kind) + '</b><small>' + U.when(n.at) + '</small></span>' + (n.at > (S.seen || '') ? pill(t('tlNew'), 'due') : U.svg('go', 'go')) + '</button>'; }).join('') : note('', t('tlNone'))) };
+  };
+  A.noteReq = function(){ go('requests'); loadReq(); }; A.noteLeave = function(){ go('leave'); loadLeave(); };
+  A.tellOn = function(){ var p = MMPhone.on('admin', notes.key, pushCall, KEY()); S.busy = t('tlWait'); draw(); p.then(function(r){ S.busy = ''; if(!top()) return; if(!r.ok) return fail(r); notes.on = true; draw(); toast(t(r.test === 'ok' ? 'tlOk' : 'tlOkNo')); }); };
+  A.tellOff = function(){ S.busy = t('saving'); draw(); call('mmPushOff').then(function(r){ S.busy = ''; if(!r.ok) return fail(r); MMPhone.leave('admin', true); notes.on = false; draw(); toast(t('tlOffOk')); }); };
+
   /* ---------- opening, taps and typing ---------- */
   function start(){ if(S.stack.length) return; var f = S.filter; seq++; S = fresh(); S.filter = f; U.setLook(); }
-  function open(v, a){ start(); S.stack = []; go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); }
+  function open(v, a){ if(top() && top().v === 'postEdit') kept(); start(); S.stack = []; go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); else if(v === 'leave') loadLeave(); else if(v === 'posts') loadPosts(); else if(v === 'notes') openedNotes(); }
   A.openClaims = function(){ open('claims'); }; A.openReq = function(){ open('requests'); };
   A.back = back; A.noSheet = function(){ clearPw(); S.sheet = ''; S.err = ''; draw(); }; A.scrim = function(){ A.noSheet(); };
   A.theme = function(){ if(X.flip) X.flip('theme'); else { U.flip('theme'); draw(); } }; A.lang = function(){ if(X.flip) X.flip('lang'); else { U.flip('lang'); draw(); } };
@@ -2305,7 +2468,8 @@ var MMAdmin = (function(){
   function bind(el){ if(el.mmBound) return; el.mmBound = true; el.classList.add('mm'); if(el !== root) el.classList.add('mm-in'); el.addEventListener('click', tap); }
   function init(o){
     X = o; root = document.getElementById('mmAdmin'); U.setLook(); if(root.mmBound) return; bind(root); root.addEventListener('input', typed);
-    root.addEventListener('change', function(e){ if(e.target.id === 'mmFile' && e.target.files[0]) readFile(e.target.files[0]); });
+    root.addEventListener('change', function(e){ if(e.target.id === 'mmFile' && e.target.files[0]) readFile(e.target.files[0]); if(e.target.id === 'poPic' && e.target.files[0]) MMPhone.shrink(e.target.files[0]).then(function(x){ P.photo = x; P.noPhoto = false; S.err = ''; draw(); }, function(){ S.err = t('pcType'); draw(); }); });
+    setTimeout(function(){ loadNotes().then(refresh); }, 2500);
     root.addEventListener('paste', function(e){ if(e.target.id === 'fUpi2' || e.target.id === 'fAcc2') e.preventDefault(); });
     root.addEventListener('drop', function(e){ if(e.target.id === 'fUpi2' || e.target.id === 'fAcc2') e.preventDefault(); });
     window.addEventListener('popstate', pop, true); document.addEventListener('visibilitychange', function(){ if(document.hidden) endPin(); });
@@ -2349,6 +2513,7 @@ var MMAdmin = (function(){
   document.getElementById('headerMenuPanel').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-menu]') : null; if(!b || b.disabled) return;
     var act = b.getAttribute('data-menu');
+    if(/^mm/.test(act)){ menuClose(); MMAdmin.open(act.slice(2)); return; }
     if(act === 'choose'){ document.getElementById('fileInput').click(); return; }   // the menu stays open: Process file comes next
     if(act === 'process'){ processFile(); return; }
     menuClose();
@@ -3450,6 +3615,26 @@ var MMAdmin = (function(){
     au_payment_rejected:["Reported payment rejected", "कळवलेले पेमेंट नाकारले"],
     au_payment_report_cancelled:["Payment report cancelled", "कळवलेले पेमेंट रद्द"],
     au_payment_report_corrected:["Payment report corrected", "कळवलेले पेमेंट दुरुस्त"],
+    au_payment_picture_added:["Screenshot of a payment added", "पेमेंटचा स्क्रीनशॉट जोडला"],
+    au_payment_picture_opened:["Screenshot of a payment opened", "पेमेंटचा स्क्रीनशॉट उघडला"],
+    au_payment_picture_deleted:["Screenshot of a payment deleted", "पेमेंटचा स्क्रीनशॉट काढून टाकला"],
+    au_leave_requested:["Asked to leave the society", "संस्था सोडण्याची विनंती"],
+    au_leave_cancelled:["Request to leave taken back", "संस्था सोडण्याची विनंती मागे घेतली"],
+    au_leave_declined:["Request to leave declined", "संस्था सोडण्याची विनंती नाकारली"],
+    au_leave_completed:["Request to leave completed", "संस्था सोडण्याची विनंती पूर्ण"],
+    au_notice_posted:["Notice sent to members", "सदस्यांना सूचना पाठवली"],
+    au_notice_edited:["Notice changed", "सूचना बदलली"],
+    au_notice_deleted:["Notice deleted", "सूचना काढून टाकली"],
+    moGMembers:["Members", "सदस्य"],
+    moPosts:["Notices to members", "सदस्यांना सूचना"],
+    moLeave:["Requests to leave", "संस्था सोडण्याच्या विनंत्या"],
+    moNotes:["Notifications", "ॲडमिन सूचना"],
+    elBlkLeave:["Member has asked to leave", "सदस्याने संस्था सोडण्याची विनंती केली आहे"],
+    s6BlkClaims:["Reported payments still waiting: {n}. Decide them first.", "प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या."],
+    s6BlkReqOwn:["Has a loan request that is still waiting. Reject or cancel it first.", "कर्जाची विनंती अजून प्रतीक्षेत आहे. आधी ती नाकारा किंवा रद्द करा."],
+    s6BlkReqG:["Is named as guarantor in the waiting loan request of {b}. Ask for another guarantor first.", "{b} यांच्या प्रतीक्षेतील कर्ज विनंतीत जामीनदार आहे. आधी दुसरा जामीनदार मागा."],
+    s6LeaveGone:["The request to leave was taken back or declined. Nothing was saved.", "संस्था सोडण्याची विनंती मागे घेतली किंवा नाकारली गेली. काहीही जतन केले नाही."],
+    s6LeaveBy:["Asked to leave on {d}", "{d} रोजी संस्था सोडण्याची विनंती केली"],
     au_payment_reported:["Payment reported", "पेमेंट कळवले"],
     au_payments_paused:["Payments paused", "पेमेंट थांबवली"],
     au_payments_started_again:["Payments started again", "पेमेंट पुन्हा सुरू"],
@@ -6140,11 +6325,11 @@ var MMAdmin = (function(){
   }
   /* Sign-in is on the opening page of the website. "ended" tells it to say why the admin is there again. */
   function goSignIn(why){ location.replace('./?as=admin' + (why ? '&why=' + why : '')); }
-  function authFail(){ clearToken(); wipeLocalData(); goSignIn('ended'); }
+  function authFail(){ clearToken(); wipeLocalData(); MMPhone.leave('admin', true).then(function(){ goSignIn('ended'); }); }
   function doLogout(){
     var tok = getToken();
     clearToken(); wipeLocalData();
-    var done = function(){ goSignIn(''); };
+    var done = function(r){ MMPhone.leave('admin', !!(r && r.ok)).then(function(){ goSignIn(''); }); };
     if(!tok || !syncEnabled()){ done(); return; }
     fetch(SYNC_URL, { method:'POST', body:JSON.stringify({ kind:'logout', token:tok }) }).then(done, done);
   }
@@ -6987,7 +7172,7 @@ var MMAdmin = (function(){
     memSheetShow(h + '<div class="ap-btnrow">' + btns.join('') + '</div>');
   }
   function lnErr(res){ return res && res.error === 'bad-amount' && ln.form && ln.form.mode === 'new' ? t('lnEAmount') : errText(res); }
-  function lnBlockText(b){ return b.type === 'arrears' ? t('elBlkArrears', { m:b.months.map(memMshort).join(', '), a:memMoney(b.amount) }) : b.type === 'penalty' ? t('elBlkPen', { a:memMoney(b.amount) }) : b.type === 'suspended' ? t('elBlkSusp') : b.type === 'exited' ? t('elBlkExit') : b.type === 'open' ? t('elBlkOpen', { l:b.loan }) : t('elBlkLoan', { d:memD(b.until) }); }
+  function lnBlockText(b){ return b.type === 'arrears' ? t('elBlkArrears', { m:b.months.map(memMshort).join(', '), a:memMoney(b.amount) }) : b.type === 'penalty' ? t('elBlkPen', { a:memMoney(b.amount) }) : b.type === 'suspended' ? t('elBlkSusp') : b.type === 'leaving' ? t('elBlkLeave') : b.type === 'exited' ? t('elBlkExit') : b.type === 'open' ? t('elBlkOpen', { l:b.loan }) : t('elBlkLoan', { d:memD(b.until) }); }
 
   /* payment */
   function lnPayOpen(id){
@@ -7473,9 +7658,10 @@ var MMAdmin = (function(){
   }
   function s6ExitRender(msg){
     var d = s6.exit.data, h = '<h3>' + esc(t('s6ExitTitle')) + '</h3><p class="adm-sub">' + esc(d.member.name + ' · ' + d.member.id) + '</p><div class="ap-note" id="memMsg" style="' + (msg ? '' : 'display:none;') + '">' + esc(msg || '') + '</div>';
+    if(d.leave) h += '<p class="adm-sub"><b>' + esc(t('s6LeaveBy', { d:memD(String(d.leave.at).slice(0, 10)) })) + '</b>' + (d.leave.reason ? '<br>' + esc(d.leave.reason) : '') + '</p>';
     if(d.blocks.length){
       h += '<div class="ap-warn">' + esc(t('s6ExitBlocked')) + '</div><div class="adm-card">' + d.blocks.map(function(b){
-        return '<div class="adm-sub">' + esc(b.type === 'open-loan' ? t('s6BlkLoan', { l:b.loanId, a:memMoney(b.amount) }) : b.type === 'guarantor' ? t('s6BlkG', { l:b.loanId, b:b.borrower }) : t('s6BlkExited')) + '</div>';
+        return '<div class="adm-sub">' + esc(b.type === 'open-loan' ? t('s6BlkLoan', { l:b.loanId, a:memMoney(b.amount) }) : b.type === 'guarantor' ? t('s6BlkG', { l:b.loanId, b:b.borrower }) : b.type === 'claims-waiting' ? t('s6BlkClaims', { n:b.count }) : b.type === 'request-waiting' ? t(b.own ? 's6BlkReqOwn' : 's6BlkReqG', { b:b.borrower || '' }) : t('s6BlkExited')) + '</div>';
       }).join('') + '</div><div class="ap-btnrow"><button type="button" class="ap-btn ghost" data-mem="s6exitback">' + esc(t('s6Back')) + '</button></div>';
       memSheetShow(h); return;
     }
@@ -7496,11 +7682,12 @@ var MMAdmin = (function(){
     mem.armed = ''; tg.disabled = true; var d = s6.exit.data;
     var cr = s6.exit.custom === undefined ? d.refund : Number(s6.exit.custom);
     if(!isFinite(cr) || cr < 0){ tg.disabled = false; mem.armed = ''; s6Say(t('s6EAmounts')); return; }
-    admCall({ kind:'exitConfirm', id:s6.exit.id, confirmRefund:d.refund, customRefund:cr, note:s6.exit.note || '' }).then(function(res){
+    admCall({ kind:'exitConfirm', id:s6.exit.id, confirmRefund:d.refund, customRefund:cr, note:s6.exit.note || '', leaveId:d.leave ? d.leave.id : '' }).then(function(res){
       if(res && res.ok){
         s6.dashAt = 0; memLoad(true); fp.at = 0; fpLoad(true);
         memSheetShow('<h3>' + esc(t('s6ExitDone')) + '</h3><p class="adm-sub">' + esc(t('s6ExitDoneSub', { n:res.name, a:memMoney(res.refund) })) + '</p><div class="ap-btnrow"><button type="button" class="ap-btn" data-mem="close">' + esc(t('memDone')) + '</button></div>');
-      } else { tg.disabled = false; s6Say(s6Err(res)); }
+      } else if(res && res.error === 'blocked' && res.blocks){ d.blocks = res.blocks; s6ExitRender(''); }
+      else { tg.disabled = false; s6Say(s6Err(res)); }
     }).catch(function(){ tg.disabled = false; s6Say(t('errNet')); });
   }
 
@@ -7714,6 +7901,7 @@ var MMAdmin = (function(){
     document.getElementById('headerMenuPanel').innerHTML = '<div class="menu-who">' + esc(t('menuSigned')) + '<b>' + esc(w ? w.u : '-') + '</b></div>' +
       grp(t('moGMoney'), [li('s6wa', t('waMenu')), li('s6reports', t('s6BtnReports')), li('s6close', t('s6BtnClose'))]) +
       grp(t('moGCheck'), [li('s6xc', t('xcMenu')), li('s6audit', t('moAudit'))]) +
+      grp(t('moGMembers'), [li('mmposts', t('moPosts')), li('mmleave', t('moLeave')), li('mmnotes', t('moNotes'))]) +
       grp(t('moGAdmin'), [li('s6settings', t('moSettings'))].concat(owner ? [li('admins', t('moAdmins'))] : [], [li('s6version', t('moVersion'))])) +
       grp(t('moGRecords'), [li('xl', t('xlOld'))]) +
       grp(t('moGFile'), [li('clear', t('clearData')), li('choose', t('chooseFile')), li('process', t('processFile'), '', !ready)]) + '<p class="menu-status" id="fileStatus" role="status"' + (fs ? '' : ' hidden') + '>' + esc(fs) + '</p>' +
@@ -7889,7 +8077,7 @@ var MMAdmin = (function(){
     memSheetShow(h + '<div class="s6-btns" style="margin-top:12px;"><button type="button" class="ap-btn" data-mem="s6xc">' + esc(t('xcAgain')) + '</button><button type="button" class="ap-btn ghost" data-mem="s6more">' + esc(t('s6Back')) + '</button></div>');
   }
   var st6 = { data:null, key:'' };
-  var BUILD_INFO = { app:'V40', date:'28/12/2026' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
+  var BUILD_INFO = { app:'V40.1', date:'29/12/2026' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
   function s6VerOpen(){
     mem.kind = 's6form'; var w = getWho() || {}, v = { cache:'', sc:'', gl:null };
     function row(l, x){ return '<div class="adm-act"><span>' + esc(t(l)) + '</span><b>' + esc(x) + '</b></div>'; }
@@ -8282,6 +8470,7 @@ var MMAdmin = (function(){
       case 'penalties-pending': return t('s6EPen', { n:r.count });
       case 'already-closed': return t('s6EAlready');
       case 'changed': return t('s6ExitChanged');
+      case 'leave-changed': return t('s6LeaveGone');
       case 'blocked': return t('errBlocked');
       case 'need-reason': return t('errRefundReason');
       case 'bad-refund': return t('errRefundMax', { a:memMoney(r.max || 0) });
@@ -8462,6 +8651,8 @@ var MMAdmin = (function(){
       call:function(kind, b){ return admCall(Object.assign({ kind:kind }, b), false, null, true); },
       flip:function(what){ document.getElementById(what === 'lang' ? 'langToggle' : 'themeToggle').click(); },
       counts:function(r){ mm.counts = r; mmButtons(); },
+      get token(){ return getToken(); }, tick:function(){ if(getToken()) MMPhone.tick(SYNC_URL, { kind:'mmTick', token:getToken() }); },
+      exit:function(id){ s6ExitOpen(id); },
       changed:mmChanged
     });
   }
@@ -8485,7 +8676,7 @@ var MMAdmin = (function(){
   /* Something was saved in the member module: every figure on this page may be different now. */
   function mmChanged(kind){
     admMemo = {}; admGen++; mm.homeAt = 0; s6.dashAt = 0;
-    if(/^mm/.test(kind)) return;
+    if(/^(mm|post)/.test(kind)) return;
     mem.mvCache = {}; mem.msum = null; s6.close = null; memLoad(true); lnBookLoad(); fpLoad(true); pullApps();
     if(dbMon()){ monDbLoad(currentMonthObj().key, true); monDbSummary(); rpDbRefresh(); }
     if(mem.kind === 'profile' && mem.prof) memOpenProfile(mem.prof.member.id);
@@ -8501,6 +8692,7 @@ var MMAdmin = (function(){
     var restored = loadDatasetFromStorage();
     if(restored && restored.rows.length) loadData(restored.rows, restored.sourceLabel, restored.memberData, true);
     pullShared();
+    if(location.hash === '#notes'){ history.replaceState(null, '', location.pathname); setTimeout(function(){ MMAdmin.open('notes'); }, 300); }   // from a message on the phone
     if(syncEnabled()){
       setInterval(function(){ pullShared(); pullApps(); }, 120000);
       document.addEventListener('visibilitychange', function(){ if(!document.hidden){ pullShared(); pullApps(); if(getToken() && mem.ready && Date.now() - (mem.at || 0) > 60000) memLoad(true); } });
@@ -8513,6 +8705,7 @@ var MMAdmin = (function(){
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   navigator.serviceWorker.addEventListener('message', function(e){
+    if(e.data && e.data.type === 'notes'){ if(document.getElementById('mmAdmin').mmBound) MMAdmin.open('notes'); return; }
     if(!e.data || e.data.type !== 'updated' || document.getElementById('updBar')) return;
     var b = document.createElement('div'); b.id = 'updBar'; b.className = 'upd-bar';
     b.innerHTML = '<span>' + (document.documentElement.lang === 'mr' ? 'नवीन आवृत्ती तयार आहे' : 'A new version is ready') + '</span><button type="button">' + (document.documentElement.lang === 'mr' ? 'रीलोड' : 'Reload') + '</button>';

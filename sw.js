@@ -1,5 +1,5 @@
 /* One service worker for the whole site: index.html (sign-in), admin.html and app.html (member). */
-var PRE = 'withus-test-', CACHE = PRE + 'V40-c4ebf61851', PAGES = ['index.html', 'admin.html', 'app.html'];
+var PRE = 'withus-test-', CACHE = PRE + 'V40.1-dc2cc09ffa', PAGES = ['index.html', 'admin.html', 'app.html'];
 var SHELL = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'logo-128.png'], EXTRA = ['vendor/xlsx.full.min.js'];
 // The address of the site before the repository was renamed. Its saved pages are in the same browser storage.
 var OLD = '/WithUsLoanEligiblity_Checker/';
@@ -57,4 +57,17 @@ self.addEventListener('fetch', function(e){
     if(hit){ e.waitUntil(net.catch(function(){})); return hit; }
     return net;
   }); }));
+});
+
+/* A message: general words only. The details are in the app, after sign-in. */
+self.addEventListener('push', function(e){
+  var m = {}; try{ m = e.data.json(); }catch(x){}
+  e.waitUntil(self.registration.showNotification(String(m.t || 'WITH US'), { body:String(m.b || ''), icon:'icon-192.png', tag:String(m.g || 'withus'), renotify:true, data:{ page:m.r === 'admin' ? 'admin.html' : 'app.html' } }));
+});
+self.addEventListener('notificationclick', function(e){
+  var page = e.notification.data && e.notification.data.page === 'admin.html' ? 'admin.html' : 'app.html'; e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type:'window', includeUncontrolled:true }).then(function(l){
+    var open = l.filter(function(c){ return new URL(c.url).pathname === HERE + page; })[0];
+    if(open){ open.postMessage({ type:'notes' }); return open.focus(); } return self.clients.openWindow(HERE + page + '#notes');
+  }));
 });
