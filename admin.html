@@ -1177,6 +1177,9 @@ function loadXlsx(cb, fail){
 .mm .fld:last-child{margin-bottom:4px}
 .mm .fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
 .mm .in{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:17px;font-weight:600;background:var(--card);color:var(--ink);min-width:0;-webkit-appearance:none;appearance:none}
+.mm .dob3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1.15fr);gap:8px}
+.mm .dob3 .fld{margin:0 0 6px}
+.mm .sel{padding:0 6px 0 10px;-webkit-appearance:auto;appearance:auto}
 .mm textarea.in{padding:10px 12px;font-size:15px;line-height:1.4;font-weight:500;resize:vertical;display:block}
 .mm .in::placeholder{color:var(--mute);opacity:1;font-weight:500}
 .mm .in.wrong{border-color:var(--od)}
@@ -1400,7 +1403,6 @@ html.mm-open{overflow:hidden}
 <div class="mc-fold" id="fold_apList" hidden>
         <div id="apList"></div>
         </div>
-        <div id="apUndo"></div>
       </div>
     </div>
 
@@ -1743,7 +1745,7 @@ var MMUI = (function(){
     x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Foundation', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
     x.textAlign = 'center'; x.fillStyle = '#14323A'; if(o.title){ fit(o.title, 38, 700, 820); x.fillText(o.title, W / 2, y); y += 40; } if(o.big){ x.font = f(76, 700); x.fillText(o.big, W / 2, y + 45); y += 105; }
     (o.sub || []).forEach(function(t){ x.fillStyle = '#4A6670'; fit(t, 30, 500, 840); x.fillText(t, W / 2, y + 12); y += 46; }); if(o.qr){ MMQR.draw(x, o.qr, W / 2 - 330, y + 5, 660); y += 690; }
-    (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
+    (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32, 770 - w0); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
     if(o.foot){ x.textAlign = 'center'; x.fillStyle = '#7A4E10'; fit(o.foot, 32, 700, 840); x.fillText(o.foot, W / 2, y + 42); }
     return new Promise(function(ok){ c.toBlob(ok, 'image/png'); });
   };
@@ -2004,9 +2006,9 @@ var MMPhone = (function(){
 var MWA = {
  back:['Back','मागे'], theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], goback:['Go back','मागे जा'], again:['Try again','पुन्हा प्रयत्न करा'], yes:['Yes','होय'], no:['No','नाही'], none:['None','नाही'], loading:['Loading…','माहिती येत आहे…'], saving:['Saving…','जतन होत आहे…'], saved:['Saved','जतन झाले'], change:['Change','बदला'], open:['Open','उघडा'], by:['{n}, {d}','{n}, {d}'], amount:['Amount','रक्कम'], pass:['Your admin password','तुमचा ॲडमिन पासवर्ड'], reason:['Reason','कारण'], optional:['optional','ऐच्छिक'],
  // errors
- eNet:['No answer from the server. Try again. Nothing is saved twice.','सर्व्हरकडून उत्तर आले नाही. पुन्हा प्रयत्न करा. काहीही दोनदा जतन होत नाही.'], eBusy:['Somebody else is saving. Try again in a moment.','दुसरे कोणीतरी जतन करत आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.'], eGen:['This did not work ({c}). Reload and try again.','हे झाले नाही ({c}). पुन्हा उघडून प्रयत्न करा.'], eOnly1:['Only admin1 can do this.','हे फक्त admin1 करू शकतो.'], ePass:['The password is not right. Tries left: {n}.','पासवर्ड बरोबर नाही. {n} प्रयत्न उरले.'], eLock:['Too many wrong tries. Wait {n} minutes.','खूप चुकीचे प्रयत्न झाले. {n} मिनिटे थांबा.'], ePassN:['Type your admin password.','तुमचा ॲडमिन पासवर्ड टाका.'], eDone:['This was already decided. The list is now up to date.','यावर आधीच निर्णय झाला आहे. यादी आता अद्ययावत आहे.'], eGone:['This is no longer in the list.','हे आता यादीत नाही.'], ePart:['The save stopped halfway. Tap the button again: the app completes it and nothing is counted twice.','जतन करणे अर्धवट थांबले. बटण पुन्हा दाबा: ॲप ते पूर्ण करेल आणि काहीही दोनदा मोजले जाणार नाही.'], eReason:['Write a short reason.','थोडक्यात कारण लिहा.'],
+ eNet:['No answer from the server. Try again. Nothing is saved twice.','सर्व्हरकडून उत्तर आले नाही. पुन्हा प्रयत्न करा. काहीही दोनदा जतन होत नाही.'], eBusy:['Somebody else is saving. Try again in a moment.','दुसरे कोणीतरी जतन करत आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.'], eGen:['This did not work ({c}). Reload and try again.','हे झाले नाही ({c}). पुन्हा उघडून प्रयत्न करा.'], eOnly1:['Only admin1 can do this.','हे फक्त admin1 करू शकतो.'], ePass:['The password is not right. Tries left: {n}.','पासवर्ड बरोबर नाही. {n} प्रयत्न उरले.'], eLock:['Too many wrong tries. Wait {n} minutes.','खूप चुकीचे प्रयत्न झाले. {n} मिनिटे थांबा.'], ePassN:['Type your admin password.','तुमचा ॲडमिन पासवर्ड टाका.'], eDone:['This was already decided. The list is now up to date.','यावर आधीच निर्णय झाला आहे. यादी आता अद्ययावत आहे.'], eGone:['This is no longer in the list.','हे आता यादीत नाही.'], ePart:['The save stopped halfway. Tap the button again: the app completes it and nothing is counted twice.','जतन करणे अर्धवट थांबले. बटण पुन्हा दाबा: ॲप ते पूर्ण करेल आणि काहीही दोनदा मोजले जाणार नाही.'], eReason:['Write a short reason, at least 5 letters.','थोडक्यात कारण लिहा, किमान 5 अक्षरे.'],
  // home cards
- hRq:['Loan requests to decide','निर्णयासाठी कर्ज विनंत्या'], hClaimsB:['Check payments','पेमेंट तपासा'], hReqB:['Open requests','विनंत्या उघडा'],
+ hRq:['Loans to pay','द्यायची कर्जे'], hClaimsB:['Check payments','पेमेंट तपासा'], hReqB:['Open requests','विनंत्या उघडा'],
  near:['{n} payments reported in the last 24 hours. The daily limit of the account may be near. Ask the group to wait a day.','गेल्या 24 तासांत {n} पेमेंट कळवली. खात्याची दिवसाची मर्यादा जवळ आली असेल. ग्रुपला एक दिवस थांबायला सांगा.'],
  ntU:['The UPI ID for payments was changed','पैसे भरण्याचा UPI आयडी बदलला'], ntB:['The bank account for payments was changed','पैसे भरण्याचे बँक खाते बदलले'], ntR:['Payments were started again','पेमेंट पुन्हा सुरू केली'], ntO:['Old','जुने'], ntN:['New','नवीन'], ntNm:['Name members see','सदस्यांना दिसणारे नाव'], ntBy:['Changed by','कोणी बदलले'], ntH:['Call admin1 if you did not expect this. You cannot change the details, but you can pause payments. Only admin1 can start them again.','हे अपेक्षित नसेल, तर admin1 ला फोन करा. तुम्ही तपशील बदलू शकत नाही, पण पेमेंट थांबवू शकता. ती पुन्हा फक्त admin1 सुरू करू शकतो.'], ntOk:['I knew about it','मला माहीत होते'], ntRd:['Pause again if something is still wrong.','अजून काही चुकीचे असेल, तर पुन्हा थांबवा.'], pause:['Pause payments','पेमेंट थांबवा'], paused:['Payments are paused','पेमेंट थांबवली आहेत'],
  // payments to confirm
@@ -2021,15 +2023,15 @@ var MWA = {
  'e-already-paid':['The month is already recorded.','महिना आधीच नोंदवला आहे.'], 'e-left-over':['Money is left over.','रक्कम शिल्लक राहते.'], 'e-ref-used':['This reference is already used by {n}.','हा संदर्भ क्रमांक {n} मध्ये आधीच आहे.'], 'e-month-closed':['{m} is closed. Reopen the month first, or use Undo there.','{m} बंद आहे. आधी तो महिना उघडा.'], 'e-nothing-to-record':['Nothing is due for this amount.','या रकमेसाठी काहीही बाकी नाही.'], 'e-save-incomplete':['The save stopped here. Confirm it once more.','जतन इथे थांबले. पुन्हा एकदा मंजूर करा.'], 'e-member-exited':['This member has left the society.','या सदस्याने सोसायटी सोडली आहे.'], 'e-over':['This is more than what is left of the loan ({a}).','ही रक्कम बाकी कर्जापेक्षा ({a}) जास्त आहे.'], 'e-bad-date':['The date is not right.','तारीख बरोबर नाही.'], 'e-half-saved':['Part of this is already recorded. Confirm it again to complete it, then undo it.','याचा काही भाग आधीच नोंदवला आहे. तो पूर्ण करण्यासाठी पुन्हा मंजूर करा, मग मागे घ्या.'],
  paT:['This month is already recorded','हा महिना आधीच नोंदवला आहे'], paD:['Receipt {r}. Did an admin record this payment by hand?','पावती {r}. हे पेमेंट ॲडमिनने स्वतः नोंदवले आहे का?'], paL:['Yes, link the report to {r}','होय, हे {r} शी जोडा'], paS:['No, record only what is not paid','नाही, जे बाकी आहे तेच नोंदवा'], loT:['{a} is left over','{a} शिल्लक राहते'], loD:['The bank shows {b}. Only {c} is due. The rest is not recorded, and you settle it with the member.','बँकेत {b} दिसते. फक्त {c} बाकी आहे. उरलेली रक्कम नोंदवली जात नाही; ती सदस्याशी बोलून मिटवा.'], loY:['Record {c}','{c} नोंदवा'],
  jT:['Reject this report?','हे पेमेंट नाकारायचे?'], j1:['Money not found in the bank','पैसे बँकेत सापडले नाहीत'], j2:['Amount is different','रक्कम वेगळी आहे'], j2s:['You can confirm the bank’s amount instead','त्याऐवजी बँकेची रक्कम मंजूर करू शकता'], j3:['Already recorded','आधीच नोंदवले आहे'], j3s:['Write the receipt number, if you know it','माहीत असल्यास पावती क्रमांक लिहा'], j4:['Sent twice','दोनदा कळवले'], j5:['Another reason','दुसरे कारण'], jX:['What the member will read','सदस्याला काय दिसेल'], jB:['Reject and tell the member','नाकारा आणि सदस्याला कळवा'], jOk:['Rejected. The member sees the reason.','नाकारले. सदस्याला कारण दिसेल.'], jNf:['First load a statement downloaded after {d}. Until then this cannot be called “not found”.','आधी {d} नंतर घेतलेले स्टेटमेंट घ्या. तोपर्यंत “सापडले नाहीत” असे म्हणता येत नाही.'],
- own:['If this is your own payment, let the other admin confirm it.','हे तुमचे स्वतःचे पेमेंट असेल, तर ते दुसऱ्या ॲडमिनला मंजूर करू द्या.'], ownQ:['If this is your own request, let the other admin decide.','ही तुमची स्वतःची विनंती असेल, तर दुसऱ्या ॲडमिनला निर्णय घेऊ द्या.'],
+ own:['If this is your own payment, let the other admin confirm it.','हे तुमचे स्वतःचे पेमेंट असेल, तर ते दुसऱ्या ॲडमिनला मंजूर करू द्या.'], 
  rjNF:['The admin did not find this money in the bank.','ॲडमिनला हे पैसे बँकेत दिसले नाहीत.'], rjAM:['The amount in the bank is different.','बँकेतील रक्कम वेगळी आहे.'], rjRE:['This payment had already been recorded.','हे पेमेंट आधीच नोंदवले होते.'], rjTW:['This report was sent twice.','ही माहिती दोनदा पाठवली होती.'], rjOT:['The admin could not confirm this payment.','ॲडमिनला या पेमेंटची खात्री करता आली नाही.'], colN:['Column {n}','रकाना {n}'], more:['Add a word for the member','सदस्यासाठी एक ओळ लिहा'], 'e-before-loan':['The date is before the loan was given.','ही तारीख कर्ज देण्याच्या आधीची आहे.'],
  // loan requests
- qT:['Loan requests','कर्ज विनंत्या'], q1:['Loan request','कर्ज विनंती'], qR:['Ready for your decision','तुमच्या निर्णयासाठी तयार'], qW:['Waiting for a guarantor','जामीनदाराच्या प्रतीक्षेत'], qA:['Accepted, money not given yet','मंजूर, पैसे अजून दिले नाहीत'], qD:['Decided in the last 60 days','गेल्या 60 दिवसांतील निर्णय'], qNo:['No loan request is waiting.','कोणतीही कर्ज विनंती प्रतीक्षेत नाही.'], pR:['Ready','तयार'], pW:['Waiting','प्रतीक्षेत'], pA:['Accepted','मंजूर'], pG:['Given','दिले'], pJ:['Not accepted','नामंजूर'], pX:['Cancelled','रद्द'], qL:['Loan','कर्ज'], qG:['Guarantor','जामीनदार'], qS:['Sent','पाठवले'], qO:['Open request','विनंती उघडा'], gY:['agreed','सहमत'], gN:['said no','नकार'], gW:['no answer','उत्तर नाही'], gO:['another one is needed','दुसरा हवा'], gQ:['no member has this number','हा क्रमांक कोणत्याही सदस्याचा नाही'],
+ qT:['Loan requests','कर्ज विनंत्या'], q1:['Loan request','कर्ज विनंती'], qR:['To pay','द्यायची कर्जे'], qW:['Waiting for a guarantor','जामीनदाराच्या प्रतीक्षेत'], qD:['Finished in the last 60 days','गेल्या 60 दिवसांत पूर्ण झालेल्या'], qNo:['No accepted loan is waiting to be paid.','मंजूर झालेले कोणतेही कर्ज द्यायचे बाकी नाही.'], pR:['To pay','द्यायचे'], pW:['Waiting','प्रतीक्षेत'], pG:['Given','दिले'], pJ:['Not accepted','नामंजूर'], pX:['Cancelled','रद्द'], qL:['Loan','कर्ज'], qG:['Guarantor','जामीनदार'], qS:['Sent','पाठवले'], qO:['Open request','विनंती उघडा'], gY:['agreed','सहमत'], gN:['said no','नकार'], gW:['no answer','उत्तर नाही'], gO:['another one is needed','दुसरा हवा'], gQ:['no member has this number','हा क्रमांक कोणत्याही सदस्याचा नाही'],
  qSum:['{id} · Return {t} by {d} if given in {m}','{id} · {m} मध्ये दिल्यास {d} पर्यंत {t} परत'], yM:['{y} years {m} months','{y} वर्षे {m} महिने'], yO:['{y} years','{y} वर्षे'], mO:['{m} months','{m} महिने'], kMem:['Active member for {t}','{t} सक्रिय सदस्य'], kNeed2:['Needs {t}','{t} आवश्यक'], kDue:['No unpaid months or penalties','बाकी महिने किंवा दंड नाही'], kLoan:['No open loan, and no loan ban','चालू कर्ज किंवा कर्जबंदी नाही'], kMon:['No loan returned this month','या महिन्यात कर्ज परत केलेले नाही'], kG:['Guarantor: {n}','जामीनदार: {n}'], kAg:['Agreed in the app','ॲपमध्ये सहमती दिली'], kRe:['Recorded by {n}, {h}','{n} यांनी नोंदवले, {h}'], kPh:['by phone','फोनवर'], kPe:['in person','प्रत्यक्ष भेटून'], kNoA:['No answer yet','अजून उत्तर नाही'], kSaidN:['Said no','नकार दिला'], kFree:['Not a guarantor for another loan','दुसऱ्या कर्जाचा जामीनदार नाही'], kPin:['The PIN of {n} was set by {b} shortly before this yes. Ask {n} yourself.','या होकारापूर्वी थोड्याच वेळात {n} यांचा PIN {b} यांनी सेट केला. {n} यांना स्वतः विचारा.'],
  'l-suspended':['Membership is suspended','सदस्यत्व निलंबित आहे'], 'l-exited':['Has left the society','सोसायटी सोडली आहे'], 'l-arrears':['Months are unpaid','महिने बाकी आहेत'], 'l-penalty':['Penalties are unpaid','दंड बाकी आहे'], 'l-loan-suspension':['No new loan before {d}','{d} पूर्वी नवीन कर्ज नाही'], 'l-open-loan':['Loan {l} is still open','कर्ज {l} अजून चालू आहे'], 'l-repaid-this-month':['Returned loan {l} this month','या महिन्यात कर्ज {l} परत केले'], 'l-member-too-new':['Member for only {t}','फक्त {t} सदस्य'], 'l-no-join-date':['The joining date is missing','सदस्य झाल्याची तारीख नाही'], 'l-other':['This check does not pass','ही तपासणी पूर्ण होत नाही'], 'l-guarantor-busy':['Already a guarantor for another loan','आधीच दुसऱ्या कर्जाचा जामीनदार आहे'], 'l-guarantor-too-new':['Member for only {t}','फक्त {t} सदस्य'], 'l-guarantor-blocked':['Cannot be a guarantor now','सध्या जामीनदार होऊ शकत नाही'], 'l-no-member-number':['No active member has this mobile number','हा मोबाईल क्रमांक कोणत्याही सक्रिय सदस्याचा नाही'], 'l-bad-guarantors':['Cannot be his own guarantor','स्वतःचा जामीनदार होऊ शकत नाही'],
- fG:['{a} loans given this month','या महिन्यात दिलेली {a} ची कर्जे'], fOf:['{n} of {c}','{c} पैकी {n}'], fW:['Accepted, not given yet','मंजूर, अजून दिली नाहीत'], fM:['Available to lend','देण्यासाठी उपलब्ध'], acc:['Accept','मंजूर करा'], other:['Ask for another guarantor','दुसरा जामीनदार मागा'], canc:['Cancel at the member’s request','सदस्याच्या सांगण्यावरून रद्द करा'], rec:['Record his or her answer','उत्तर नोंदवा'], recH:['For a guarantor who does not use the app.','ॲप न वापरणाऱ्या जामीनदारासाठी.'], accNo:['He can be accepted when every guarantor has agreed and all checks pass.','सर्व जामीनदार सहमत असतील आणि सर्व तपासण्या ठीक असतील, तेव्हाच मंजूर करता येते.'], accOk:['Accepted. It is now in the Applications list.','मंजूर. आता ते अर्जांच्या यादीत आहे.'], accN:['Tap Mark disbursed in Applications only after the money has been sent. The loan is then created with the same guarantor.','पैसे पाठवल्यावरच अर्जांच्या यादीत “वितरित केले” दाबा. मग त्याच जामीनदारासह कर्ज तयार होते.'], cnT:['Accept anyway?','तरीही मंजूर करायचे?'], 'c-monthly-cap':['This month already has {c} loans of {a}. The request can wait on the list.','या महिन्यात {a} ची {c} कर्जे आधीच आहेत. विनंती यादीत थांबू शकते.'], 'c-no-funds':['Only {a} is available to lend now.','सध्या कर्जासाठी फक्त {a} उपलब्ध आहेत.'], cnY:['Accept, and let it wait','मंजूर करा, आणि थांबू द्या'],
- oT:['Ask for another guarantor?','दुसरा जामीनदार मागायचा?'], oD:['The member sees only that {n} is not the guarantor, without a reason.','सदस्याला फक्त इतकेच दिसते की {n} जामीनदार नाहीत, कारण नाही.'], oOk:['The member has been asked for another guarantor.','सदस्याला दुसरा जामीनदार विचारला आहे.'],
- rjT:['Reject this request?','ही विनंती नाकारायची?'], rjS:['{n} · {a} · the member will see the reason','{n} · {a} · सदस्याला कारण दिसेल'], r1:['Not enough money this month','या महिन्यात पुरेसे पैसे नाहीत'], r1x:['Not enough money is available this month. Please ask again next month.','या महिन्यात पुरेसे पैसे उपलब्ध नाहीत. कृपया पुढच्या महिन्यात पुन्हा विचारा.'], r2:['Monthly limit reached','महिन्याची मर्यादा संपली'], r2x:['The number of loans of this size for this month is reached. Please ask again next month.','या रकमेच्या कर्जांची या महिन्याची मर्यादा संपली आहे. कृपया पुढच्या महिन्यात पुन्हा विचारा.'], r3:['Another reason','दुसरे कारण'], r3s:['Do not write anything about the guarantor','जामीनदाराबद्दल काहीही लिहू नका'], rjB:['Reject and tell the member','नाकारा आणि सदस्याला कळवा'], rjOk:['Rejected. The member sees the reason.','नाकारले. सदस्याला कारण दिसेल.'], cxT:['Cancel this request?','ही विनंती रद्द करायची?'], cxD:['Only if the member has asked for it. The guarantor is then free again.','फक्त सदस्याने सांगितले असेल तरच. मग जामीनदार पुन्हा मोकळा होतो.'], cxOk:['The request is cancelled.','विनंती रद्द झाली.'],
+ fOf:['{n} of {c}','{c} पैकी {n}'], fM:['Available to lend now','आता देण्यासाठी उपलब्ध'], canc:['Cancel this request','ही विनंती रद्द करा'], rec:['Record his or her answer','उत्तर नोंदवा'], recH:['For a guarantor who does not use the app. Ask him or her yourself first.','ॲप न वापरणाऱ्या जामीनदारासाठी. आधी स्वतः विचारा.'], accNo:['The app accepts it by itself when every guarantor has agreed in {m}, all checks pass and a place is free. Nothing has to be decided here.','{m} मध्ये सर्व जामीनदार सहमत झाले, सर्व तपासण्या ठीक असल्या आणि जागा मोकळी असली की ॲप स्वतः मंजूर करते. इथे काहीही ठरवायचे नाही.'], 
+ 
+ cxT:['Cancel this request?','ही विनंती रद्द करायची?'], cxD:['The guarantor is then free again. The member sees your reason.','मग जामीनदार पुन्हा मोकळा होतो. सदस्याला तुमचे कारण दिसते.'], cxOk:['Cancelled. The member sees the reason.','रद्द झाले. सदस्याला कारण दिसेल.'],
  aT:['Guarantor’s answer','जामीनदाराचे उत्तर'], aS:['Mobile {m}','मोबाईल {m}'], aTell:['Tell the guarantor before the answer','उत्तरापूर्वी जामीनदाराला सांगा'], aTd:['{n} asks for {a} and returns {t} by {d}, if the money is given in {m}. If it is not returned, what is missing can be taken from the guarantor’s deposit.','{n} यांना {a} हवे आहेत. {m} मध्ये पैसे दिल्यास ते {d} पर्यंत {t} परत करतील. ते परत न केल्यास, उरलेली रक्कम जामीनदाराच्या ठेवीतून घेतली जाऊ शकते.'], aQ:['The answer','उत्तर'], aY:['Yes, agrees','होय, सहमत'], aNs:['The borrower is not told why','कर्जदाराला कारण सांगितले जात नाही'], aHow:['How did the guarantor answer?','जामीनदाराने कसे उत्तर दिले?'], aPh:['By phone','फोनवर'], aPe:['In person','प्रत्यक्ष भेटून'], aSv:['Save the answer','उत्तर जतन करा'], aNt:['Saved with your name, the date and the time. The guarantor can also see this answer in the app.','तुमचे नाव, तारीख आणि वेळेसह जतन होते. जामीनदारालाही हे उत्तर ॲपमध्ये दिसते.'], aNeed:['Choose the answer, and how it was given.','उत्तर निवडा, आणि ते कसे दिले ते निवडा.'], aSelf:['The guarantor has already answered in the app.','जामीनदाराने आधीच ॲपमध्ये उत्तर दिले आहे.'], aChg:['The request has changed. Read it again.','विनंती बदलली आहे. ती पुन्हा वाचा.'],
  // member: PIN
  mT:['Member app','सदस्य ॲप'], mPin:['PIN set','PIN सेट केला'], mPinN:['No PIN yet','अजून PIN नाही'], mLast:['Last sign-in','शेवटचे साइन इन'], mNev:['Never','कधीही नाही'], mSeen:['PIN last looked up','PIN शेवटचा पाहिला'], mPh:['Signed-in phones','साइन इन केलेले फोन'], mSet:['Set a PIN','PIN सेट करा'], mNew:['Set a new PIN','नवीन PIN सेट करा'], mShow:['Show PIN','PIN दाखवा'], mUn:['Unlock sign-in','साइन इन उघडा'], mUnD:['Sign-in is paused after wrong tries.','चुकीच्या प्रयत्नांनंतर साइन इन थांबवले आहे.'], mUnOk:['Unlocked. The member can sign in now.','उघडले. सदस्य आता साइन इन करू शकतो.'], mOut:['Sign out his or her phones','सदस्याचे फोन साइन आउट करा'], mOutQ:['Sign out all phones of this member?','या सदस्याचे सर्व फोन साइन आउट करायचे?'], mOutOk:['Phones signed out: {n}','साइन आउट झालेले फोन: {n}'], mRep:['Reports','कळवलेली पेमेंट'], 'p-no-mobile':['This member has no mobile number. Add it first.','या सदस्याचा मोबाईल क्रमांक नाही. आधी तो जोडा.'], 'p-duplicate-mobile':['Another member has the same mobile number. Each member needs his own.','दुसऱ्या सदस्याचा मोबाईल क्रमांक तोच आहे. प्रत्येकाचा स्वतःचा हवा.'], 'p-exited':['This member has left the society.','या सदस्याने सोसायटी सोडली आहे.'], 'p-off':['Member sign-in is off. Admin1 can switch it on under Settings.','सदस्य साइन इन बंद आहे. admin1 ते सेटिंग्जमध्ये सुरू करू शकतो.'], 'p-pilot':['Only pilot members can sign in now. This member is not one of them.','सध्या फक्त चाचणीतील सदस्य साइन इन करू शकतात. हा सदस्य त्यात नाही.'], stPending:['Waiting','प्रतीक्षेत'], stConfirmed:['Confirmed','मंजूर'], stRejected:['Rejected','नाकारले'], stWithdrawn:['Withdrawn','मागे घेतले'],
@@ -2041,7 +2043,7 @@ var MWA = {
  fU:['New UPI ID','नवीन UPI आयडी'], fUt:['UPI ID for payments','पैसे भरण्याचा UPI आयडी'], fNow:['Members pay to','सदस्य इथे पैसे भरतात'], fNn:['Name they see','त्यांना दिसणारे नाव'], fAg:['Type it again','पुन्हा टाका'], fAs:['Both must be the same. Pasting is off in this box.','दोन्ही सारखे हवेत. या रकान्यात पेस्ट करता येत नाही.'], fWh:['Which bank account receives it?','पैसे कोणत्या बँक खात्यात जातात?'], fSb:['The account for bank transfers','बँक ट्रान्सफरचे खाते'], fSu:['The account of the UPI ID','UPI आयडीचे खाते'], fSs:['One statement and one name for both','दोन्हीसाठी एक स्टेटमेंट आणि एक नाव'], fDi:['Another bank account','दुसरे बँक खाते'], fDs:['It needs its own statement and its own name','त्यासाठी वेगळे स्टेटमेंट आणि वेगळे नाव हवे'], fGo:['Continue to the ₹1 test','₹1 च्या चाचणीकडे जा'], fBt:['New bank account','नवीन बँक खाते'], fHo:['Account holder, as the bank shows it','खातेदाराचे नाव, बँकेत दिसते तसे'], fA2:['Account number again','खाते क्रमांक पुन्हा'], fNx:['Next: send ₹1 as a test','पुढे: चाचणीसाठी ₹1 पाठवा'], fNd:['Members do not see the new details until you confirm that it arrived.','पैसे आल्याचे तुम्ही सांगेपर्यंत सदस्यांना नवीन तपशील दिसत नाहीत.'], 'x-not-same':['The two entries are not the same.','दोन्ही वेळा सारखे टाकलेले नाही.'], 'x-bad-upi':['This does not look like a UPI ID. It has the form name@bank.','हा UPI आयडी वाटत नाही. तो name@bank असा असतो.'], 'x-bad-account':['The account number must have 6 to 18 digits.','खाते क्रमांकात 6 ते 18 अंक हवेत.'], 'x-bad-ifsc':['The IFSC has 11 characters, and the fifth is a zero.','IFSC मध्ये 11 अक्षरे असतात आणि पाचवे शून्य असते.'], 'x-bad-bank':['Type the name of the bank.','बँकेचे नाव टाका.'], 'x-bad-name':['Type the name exactly as it was shown.','नाव दिसले तसेच टाका.'],
  tT:['Test the new details','नवीन तपशील तपासा'], tQ:['{u} · ₹1','{u} · ₹1'], tD:['Pay from another person’s bank account. Members cannot see this yet.','दुसऱ्या व्यक्तीच्या बँक खात्यातून पैसे भरा. सदस्यांना हे अजून दिसत नाही.'], tDb:['Send ₹1 by bank transfer from another person’s account. Members cannot see this yet.','दुसऱ्या व्यक्तीच्या खात्यातून बँक ट्रान्सफरने ₹1 पाठवा. सदस्यांना हे अजून दिसत नाही.'], tN:['Name shown in the UPI app','UPI ॲपमध्ये दिसलेले नाव'], tNb:['Name shown by the bank','बँकेने दाखवलेले नाव'], tNs:['Copy it exactly. Members will compare this name.','ते जसेच्या तसे टाका. सदस्य हे नाव ताडून पाहतील.'], tA:['₹1 has reached the right account','₹1 योग्य खात्यात आले'], tAs:['I checked it in the bank, not only in the UPI app','मी फक्त UPI ॲपमध्ये नाही, तर बँकेत पाहिले'], tR:['Reference of the ₹1','₹1 चा संदर्भ क्रमांक'], tG:['Use this for all members','हे सर्व सदस्यांसाठी वापरा'], tX:['Cancel, keep the old details','रद्द करा, जुने तपशील ठेवा'], tF:['First check in the bank that ₹1 arrived, and tick it.','आधी बँकेत ₹1 आल्याचे पहा आणि खूण करा.'], tDn:['The name is {n} for the other way of paying. One account has one name. Check which account the ₹1 reached.','पैसे भरण्याच्या दुसऱ्या मार्गाचे नाव {n} आहे. एका खात्याचे एकच नाव असते. ₹1 कोणत्या खात्यात गेला ते पहा.'], tOk:['Members see the new details from now on. Give the ₹1 back.','आतापासून सदस्यांना नवीन तपशील दिसतात. ₹1 परत द्या.'], tBtn:['On an Android phone, also try the two buttons:','Android फोनवर ही दोन बटणेही वापरून पहा:'], tKeep:['Give the ₹1 back afterwards, so that the bank check still agrees.','नंतर ₹1 परत द्या, म्हणजे बँक तपासणी जुळेल.'],
  oH:['Old details','जुने तपशील'], oK:['Keep it open','चालू ठेवा'], oW:['Reports still to check','तपासायची पेमेंट'], oL:['Last payment found','शेवटचे पेमेंट'], oN:['Some members may still pay to the old details from a saved picture or contact. Keep that account open for at least 60 days.','काही सदस्य जतन केलेल्या फोटोवरून किंवा संपर्कावरून अजून जुन्या तपशिलांवर पैसे भरू शकतात. ते खाते किमान 60 दिवस चालू ठेवा.'], oF:['Finish the changeover','बदल पूर्ण करा'], oFq:['Finish the changeover?','बदल पूर्ण करायचा?'], oFd:['Do this after 60 days without a payment to the old details. Money that arrives there later is recorded by hand.','जुन्या तपशिलांवर 60 दिवस पेमेंट आले नसेल, तेव्हाच हे करा. नंतर तिथे आलेले पैसे स्वतः नोंदवावे लागतात.'], oFw:['Reports for the old details still waiting: {n}. Decide them first.','जुन्या तपशिलांची प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या.'],
- pQ:['Pause payments?','पेमेंट थांबवायची?'], pD:['Members can no longer see the UPI ID or the bank account. Only admin1 can start payments again.','सदस्यांना UPI आयडी किंवा बँक खाते दिसणार नाही. पेमेंट पुन्हा फक्त admin1 सुरू करू शकतो.'], pWh:['Why? (for the other admin)','का? (दुसऱ्या ॲडमिनसाठी)'], pH:['By {n}, {d}. Members cannot see the UPI ID or the bank account now.','{n}, {d}. सदस्यांना सध्या UPI आयडी किंवा बँक खाते दिसत नाही.'], pN:['What to do now','आता काय करायचे'], pN1:['Call admin1. Do not only send a message.','admin1 ला फोन करा. फक्त मेसेज पाठवू नका.'], pN2:['If he did not make the change, he first changes his password and then puts back the right details.','त्याने बदल केला नसेल, तर तो आधी पासवर्ड बदलतो आणि मग योग्य तपशील परत टाकतो.'], pN3:['Tell the WhatsApp group not to pay for now.','सध्या पैसे भरू नका, असे WhatsApp ग्रुपला सांगा.'], pS:['Start payments again','पेमेंट पुन्हा सुरू करा'], pSm:['Members will pay to','सदस्य इथे पैसे भरतील'], pSc:['I have checked each detail','मी प्रत्येक तपशील तपासला आहे'], pScs:['The UPI ID and the bank account are right','UPI आयडी आणि बँक खाते बरोबर आहेत'], pSn:['Tick that you have checked each detail.','प्रत्येक तपशील तपासल्याची खूण करा.'], pK:['Keep payments paused','पेमेंट थांबवलेलीच ठेवा'], pOk:['Payments are paused.','पेमेंट थांबवली.'], pSk:['Payments have started again.','पेमेंट पुन्हा सुरू झाली.'],
+ pQ:['Pause payments?','पेमेंट थांबवायची?'], pD:['Members can no longer see the UPI ID or the bank account. Only admin1 can start payments again.','सदस्यांना UPI आयडी किंवा बँक खाते दिसणार नाही. पेमेंट पुन्हा फक्त admin1 सुरू करू शकतो.'], pWh:['Why? (for the other admin)','का? (दुसऱ्या ॲडमिनसाठी)'], pH:['By {n}, {d}. Members cannot see the UPI ID or the bank account now.','{n}, {d}. सदस्यांना सध्या UPI आयडी किंवा बँक खाते दिसत नाही.'], pN:['What to do now','आता काय करायचे'], pN1:['Call admin1. Do not only send a message.','admin1 ला फोन करा. फक्त मेसेज पाठवू नका.'], pN2:['If he did not make the change, he first changes his password and then puts back the right details.','त्याने बदल केला नसेल, तर तो आधी पासवर्ड बदलतो आणि मग योग्य तपशील परत टाकतो.'], pN3:['Tell the WhatsApp group not to pay for now.','सध्या पैसे भरू नका, असे WhatsApp ग्रुपला सांगा.'], pS:['On hold','थांबले'], pSm:['Members will pay to','सदस्य इथे पैसे भरतील'], pSc:['I have checked each detail','मी प्रत्येक तपशील तपासला आहे'], pScs:['The UPI ID and the bank account are right','UPI आयडी आणि बँक खाते बरोबर आहेत'], pSn:['Tick that you have checked each detail.','प्रत्येक तपशील तपासल्याची खूण करा.'], pK:['Keep payments paused','पेमेंट थांबवलेलीच ठेवा'], pOk:['Payments are paused.','पेमेंट थांबवली.'], pSk:['Payments have started again.','पेमेंट पुन्हा सुरू झाली.'],
  bW:['These buttons can stop working at any time','ही बटणे कधीही बंद पडू शकतात'], bWd:['UPI rules tell UPI apps to block them for an ordinary UPI ID. If members say that they do not work, switch them off here.','साध्या UPI आयडीसाठी ती अडवावीत, असे UPI चे नियम सांगतात. ती चालत नाहीत असे सदस्यांनी सांगितले, तर इथे बंद करा.'], bA:['Buttons for GPay, PhonePe and other UPI apps','GPay, PhonePe आणि इतर UPI ॲपची बटणे'], bI:['Leave this off until it is tested on an iPhone','iPhone वर चाचणी होईपर्यंत बंद ठेवा'], bH:['What members see','सदस्यांना काय दिसते'], bH1:['Buttons first, then the backups','आधी बटणे, मग पर्यायी मार्ग'], bH2:['Only the backups','फक्त पर्यायी मार्ग'], bK:['The backups cannot be switched off','पर्यायी मार्ग बंद करता येत नाहीत'], bKd:['QR picture up to ₹2,000, copying the UPI ID, and bank transfer.','₹2,000 पर्यंत QR फोटो, UPI आयडी कॉपी करणे आणि बँक ट्रान्सफर.'], bC:['Changed by {n}, {d}. A change works the next time a member opens Pay.','{n} यांनी {d} रोजी बदलले. सदस्याने “पैसे भरा” पुन्हा उघडल्यावर बदल दिसतो.'], bC0:['A change works the next time a member opens Pay.','सदस्याने “पैसे भरा” पुन्हा उघडल्यावर बदल दिसतो.'],
  // sign-in switch
  aswT:['“Switch account” in Profile','प्रोफाइलमधील “खाते बदला”'], aswNo:['Nobody','कोणीही नाही'], aswNoD:['No member sees the button','कोणत्याही सदस्याला बटण दिसत नाही'], aswD:['Pick the one member who is also an admin. Only he then sees “Switch account” in his member Profile. It opens the admin sign-in and gives no admin rights.','जो सदस्य ॲडमिनही आहे त्यालाच निवडा. मग फक्त त्याच्या सदस्य प्रोफाइलमध्ये “खाते बदला” दिसते. ते ॲडमिन साइन इन उघडते, ॲडमिनचे अधिकार देत नाही.'], sT:['Member sign-in','सदस्य साइन इन'], s0:['Off','बंद'], s0d:['Nobody can sign in as a member','कोणीही सदस्य म्हणून साइन इन करू शकत नाही'], s1:['Pilot','चाचणी'], s1d:['Only the members chosen below','फक्त खाली निवडलेले सदस्य'], s2:['Everyone','सर्व सदस्य'], s2d:['Every member who has a PIN','PIN असलेला प्रत्येक सदस्य'], sP:['Pilot members','चाचणीतील सदस्य'], sPn:['{n} chosen','{n} निवडले'], sF:['Find a name or number','नाव किंवा क्रमांक शोधा'], sSv:['Save','जतन करा'], sQ:['Close the member app?','सदस्य ॲप बंद करायचे?'], sQd:['Members are signed out and cannot see their figures. Their records do not change, and you can still confirm reports.','सदस्य साइन आउट होतात आणि त्यांना माहिती दिसत नाही. नोंदी बदलत नाहीत, आणि तुम्ही पेमेंट मंजूर करू शकता.'], sQy:['Switch it off','बंद करा'], sPi:['Members with a PIN: {n}','PIN असलेले सदस्य: {n}'], sNp:['Choose at least one pilot member.','किमान एक सदस्य निवडा.'], sMo:['Mobile numbers to correct','दुरुस्त करायचे मोबाईल क्रमांक'], sMoN:['Without a number: {n}. Used twice: {m}','क्रमांक नाही: {n}. दोनदा वापरलेले: {m}'], sMo0:['Every member has his own number','प्रत्येक सदस्याचा स्वतःचा क्रमांक आहे'], sMn:['Without a mobile number','मोबाईल क्रमांक नाही'], sMt:['Same number for more than one member','एकापेक्षा जास्त सदस्यांचा एकच क्रमांक'], sMd:['These members cannot sign in until the number is corrected in their profile.','प्रोफाइलमध्ये क्रमांक दुरुस्त होईपर्यंत हे सदस्य साइन इन करू शकत नाहीत.'],
@@ -2053,7 +2055,7 @@ var MWA = {
  lvT:['Requests to leave','संस्था सोडण्याच्या विनंत्या'], lvNone:['No open requests.','चालू विनंत्या नाहीत.'], lvOld:['Decided','निर्णय झालेल्या'], lvIn:['Asked to leave on {d}','{d} रोजी संस्था सोडण्याची विनंती केली'], lvPo:['Open','चालू'], lvPc:['Taken back','मागे घेतली'], lvPd:['Declined','नाकारली'], lvPx:['Left','सोडली'],
  lvL:['No open loan','चालू कर्ज नाही'], lvLn:['Open loan {l}: {a} left','चालू कर्ज {l}: {a} बाकी'], lvG:['Not a guarantor for an open loan','चालू कर्जाला जामीनदार नाही'], lvGn:['Guarantor for loan {l} of {n}','{n} यांच्या कर्ज {l} ला जामीनदार'], lvC:['No payment report waiting','कळवलेले पेमेंट प्रतीक्षेत नाही'], lvCn:['Payment reports waiting: {n} ({a})','प्रतीक्षेत असलेली पेमेंट: {n} ({a})'], lvQ:['No own loan request waiting','स्वतःची कर्ज विनंती प्रतीक्षेत नाही'], lvQn:['Own loan request for {a} is waiting','त्यांची {a} ची कर्ज विनंती प्रतीक्षेत आहे'], lvW:['Not named in a waiting loan request','प्रतीक्षेतील कर्ज विनंतीत नाव नाही'], lvWn:['Named as guarantor in the request of {n}','{n} यांच्या विनंतीत जामीनदार म्हणून नाव आहे'],
  lvP:['No unpaid penalty','दंड बाकी नाही'], lvPn:['Unpaid penalties: {a}','बाकी दंड: {a}'], lvM:['All months are paid','सर्व महिने भरलेले आहेत'], lvMn:['Unpaid: {m} ({a})','न भरलेले: {m} ({a})'], lvD:['Deposit','ठेव'], lvDp:['Penalties','दंड'], lvDm:['Unpaid months','न भरलेले महिने'], lvDr:['To return','परत द्यायचे'], lvSh:['The deposit is less than what he owes. After the exit he still owes {a}.','ठेव देय रकमेपेक्षा कमी आहे. सदस्यत्व बंद झाल्यावरही {a} देणे बाकी राहील.'],
- lvBl:['The points with a cross must be settled first.','फुलीचे मुद्दे आधी पूर्ण करावे लागतील.'], lv1:['Only withusadmin1 can complete the exit.','फक्त withusadmin1 सदस्यत्व बंद करू शकतो.'], lvGo:['Go to exit','पुढे जा'], lvDn:['Decline','नाकारा'], lvNq:['Decline this request?','ही विनंती नाकारायची?'], lvNok:['Declined. The member will see your reason.','नाकारली. सदस्याला तुमचे कारण दिसेल.'], 'l-leaving':['Has asked to leave the society','संस्था सोडण्याची विनंती केली आहे'],
+ lvBl:['The points with a cross must be settled first.','फुलीचे मुद्दे आधी पूर्ण करावे लागतील.'], lv1:['Only withusadmin1 can complete the exit.','फक्त withusadmin1 सदस्यत्व बंद करू शकतो.'], lvGo:['Go to exit','पुढे जा'], lvDn:['Decline','नाकारा'], lvNq:['Decline this request?','ही विनंती नाकारायची?'], lvNok:['Declined. The member will see your reason.','नाकारली. सदस्याला तुमचे कारण दिसेल.'], 'l-leaving':['This member has asked to leave the society','या सदस्याने संस्था सोडण्याची विनंती केली आहे'],
  // notices to all members
  poT:['Notices to members','सदस्यांना सूचना'], poN:['Notice','सूचना'], poNew:['New notice','नवीन सूचना'], poWho:['Members who can see notices in the app: {n}','ॲपमध्ये सूचना पाहू शकणारे सदस्य: {n}'], poOff:['Member sign-in is off, so no member can see a notice now.','सदस्य साइन इन बंद आहे, त्यामुळे सध्या कोणालाही सूचना दिसणार नाही.'], poNow:['Shown now','सध्या दिसत आहेत'], poOld:['Ended','संपलेल्या'], poNone:['No notice is shown now.','सध्या कोणतीही सूचना नाही.'], poU:['until {d}','{d} पर्यंत'],
  poTi:['Title','शीर्षक'], poTx:['Message','मजकूर'], poE:['Show until','या तारखेपर्यंत दाखवा'], poEs:['After this day it leaves the members’ Home screen.','या दिवसानंतर ती सदस्यांच्या मुख्य स्क्रीनवरून जाते.'], poPi:['Picture','चित्र'], poPicA:['Picture of the notice','सूचनेतील चित्र'], poNoPic:['The picture could not be loaded.','चित्र उघडता आले नाही.'], poHas:['This notice has a picture.','या सूचनेला चित्र आहे.'], poSee:['Preview','आधी पाहा'], poSeeD:['Members will see it like this:','सदस्यांना असे दिसेल:'], poSay:['{n} members will see it. Their phones show the title only.','{n} सदस्यांना दिसेल. फोनवर फक्त शीर्षक दिसते.'], poNo2:['The change is shown at once. No second message goes to the phones.','बदल लगेच दिसेल. फोनवर दुसरी सूचना जाणार नाही.'], poGo:['Send to members','सदस्यांना पाठवा'], poSv:['Save the change','बदल जतन करा'],
@@ -2064,8 +2066,8 @@ var MWA = {
  lvLx:['The loan must be repaid in full. Record the repayment in the loan, or confirm the payment that the member reports.','कर्ज पूर्ण परत करावे लागेल. परतफेड कर्जात नोंदवा, किंवा सदस्याने कळवलेले पेमेंट मंजूर करा.'], lvLb:['Open the loan','कर्ज उघडा'],
  lvGx:['Change the guarantor of this loan, or wait until the loan is repaid.','या कर्जाचा जामीनदार बदला, किंवा कर्ज परत होईपर्यंत थांबा.'], lvGa:['{n} has been asked to take over and has not answered yet.','{n} यांना जामीनदार होण्यास विचारले आहे, अजून उत्तर नाही.'], lvGo2:['See the guarantor','जामीनदार पाहा'],
  lvCx:['Check the bank, then confirm or reject the report.','बँक तपासा, मग पेमेंट मंजूर करा किंवा नाकारा.'], lvCb:['Open the report','पेमेंट उघडा'],
- lvQx:['The member cancels it in the app, or an admin rejects it.','सदस्य ॲपमध्ये ती रद्द करेल, किंवा ॲडमिन ती नाकारेल.'], lvQy:['It is accepted but the money is not given yet. The member cancels it in the app, or an admin cancels it.','ती मंजूर आहे, पण पैसे अजून दिले नाहीत. सदस्य ॲपमध्ये ती रद्द करेल, किंवा ॲडमिन रद्द करेल.'],
- lvWx:['He says no or takes back his yes in the app, or an admin asks for another guarantor.','ते ॲपमध्ये नकार देतील किंवा होकार मागे घेतील, किंवा ॲडमिन दुसरा जामीनदार मागेल.'],
+ lvQx:['The member cancels it in the app. An admin can also cancel it.','सदस्य ॲपमध्ये ती रद्द करेल. ॲडमिनही रद्द करू शकतो.'], lvQy:['It is accepted, but the money is not given yet. An admin cancels it with a reason, or the loan is paid.','ती मंजूर आहे, पण पैसे अजून दिले नाहीत. ॲडमिन कारण लिहून ती रद्द करेल, किंवा कर्ज दिले जाईल.'],
+ lvWx:['He says no or takes back his yes in the app, or an admin records his no.','ते ॲपमध्ये नकार देतील किंवा होकार मागे घेतील, किंवा ॲडमिन त्यांचा नकार नोंदवेल.'],
  lvPx:['Unpaid months and penalties do not stop the exit. The member pays them first, or they are taken from the deposit.','बाकी महिने आणि दंड यामुळे सदस्यत्व बंद करणे थांबत नाही. सदस्य ते आधी भरतो, किंवा ते ठेवीतून घेतले जातात.'],
  // another guarantor for an open loan
  cgT:['Change guarantor','जामीनदार बदला'], cgB:['Change this guarantor','हा जामीनदार बदला'], cgL:['Still to pay','अजून बाकी'], cgD:['Return by','परत करण्याची तारीख'], cgN:['Guarantor','जामीनदार'], cg0:['This loan has no guarantor.','या कर्जाला जामीनदार नाही.'], cg1:['Only admin1 can start a change of guarantor.','जामीनदार बदलणे फक्त admin1 सुरू करू शकतो.'],
@@ -2094,9 +2096,10 @@ var MWA = {
  'x-archive-not-ready':['Something is still missing. Look at the list below.','अजून काहीतरी बाकी आहे. खालील यादी पाहा.'], 'x-archive-empty':['There are no old entries of this year to move.','या वर्षाच्या हलवण्यासारख्या जुन्या नोंदी नाहीत.'], 'x-archive-differs':['These balances would not be the same, so nothing was moved: {n}','या रकमा सारख्या राहिल्या नसत्या, म्हणून काहीही हलवले नाही: {n}'], 'x-archive-stopped':['It stopped before anything was moved. Nothing has changed. Try again.','काहीही हलवण्याआधीच ते थांबले. काहीही बदलले नाही. पुन्हा प्रयत्न करा.'], 'x-archive-not-private':['The archive Sheet was not private, so nothing was moved.','संग्रहाची शीट खाजगी नव्हती, म्हणून काहीही हलवले नाही.'], 'x-archive-backup-differs':['The backup was not the same as the register, so nothing was moved. Try again.','बॅकअप रजिस्टरशी जुळला नाही, म्हणून काहीही हलवले नाही. पुन्हा प्रयत्न करा.'], 'x-archive-copy-differs':['The copy was not the same as the register, so nothing was moved. Try again.','कॉपी रजिस्टरशी जुळली नाही, म्हणून काहीही हलवले नाही. पुन्हा प्रयत्न करा.'], 'x-archive-undone':['A balance was not the same, so everything was put back. Nothing has changed. {n}','एक रक्कम जुळली नाही, म्हणून सर्व पूर्वीसारखे केले. काहीही बदलले नाही. {n}'], 'x-archive-look':['Something is not right and the app could not put it back by itself. Record nothing, keep the backup, and ask for help.','काहीतरी चुकले आहे आणि ॲप ते स्वतः दुरुस्त करू शकले नाही. काहीही नोंदवू नका, बॅकअप जपून ठेवा आणि मदत मागा.'], 'x-bad-year':['This year cannot be archived.','या वर्षाचा संग्रह करता येत नाही.'],
  'arT-Members':['Members','सदस्य'], 'arT-Contributions':['Contributions','वर्गणी'], 'arT-Ledger':['Ledger (every movement of money)','Ledger (पैशांची प्रत्येक नोंद)'], 'arT-Loans':['Loans','कर्जे'], 'arT-Guarantors':['Guarantors','जामीनदार'], 'arT-LoanPayments':['Loan repayments','कर्ज परतफेड'], 'arT-Penalties':['Penalties','दंड'], 'arT-PenaltyPayments':['Penalty payments','दंड भरणा'], 'arT-Expenses':['Expenses','खर्च'], 'arT-Audit':['Audit log','नोंद इतिहास'], 'arT-PaymentClaims':['Reported payments','कळवलेली पेमेंट'], 'arT-Notices':['Notifications','सूचना'], 'arT-MonthClose':['Closed months','बंद महिने'], 'arT-Reconciliations':['Bank checks','बँक तपासणी'],
  // notifications of the admin
- tlT:['Notifications','ॲडमिन सूचना'], tlNew:['New','नवीन'], tlNone:['No notifications yet.','अजून सूचना नाहीत.'], tlQ:['Get messages on this phone?','या फोनवर सूचना हव्या आहेत का?'], tlQd:['When a member reports a payment, asks for a loan or asks to leave.','सदस्याने पेमेंट कळवल्यावर, कर्ज मागितल्यावर किंवा संस्था सोडण्याची विनंती केल्यावर.'], tlOn:['Turn on','सुरू करा'], tlLater:['Not now','आत्ता नको'], tlP:['Messages on this phone','या फोनवरील सूचना'], tlIs:['On','सुरू'], tlOff:['Turn off on this phone','या फोनवर बंद करा'], tlHow:['They come even when the app is closed. They never show an amount or a name.','ॲप बंद असतानाही त्या येतात. त्यात रक्कम किंवा नाव कधीच दिसत नाही.'], tlWait:['Turning on…','सुरू करत आहे…'], tlOk:['Turned on. A test message is on its way.','सुरू झाले. चाचणीची सूचना येत आहे.'], tlOkNo:['This phone is saved, but the test message could not be sent. Check the approval in Apps Script.','हा फोन जतन झाला, पण चाचणीची सूचना पाठवता आली नाही. Apps Script मधील परवानगी तपासा.'], tlOffOk:['Turned off on this phone','या फोनवर बंद केले'],
+ tlT:['Notifications','ॲडमिन सूचना'], tlNew:['New','नवीन'], tlNone:['No notifications yet.','अजून सूचना नाहीत.'], tlQ:['Get messages on this phone?','या फोनवर सूचना हव्या आहेत का?'], tlQd:['When a member reports a payment or asks to leave, and when a loan is ready to be paid.','सदस्याने पेमेंट कळवल्यावर किंवा संस्था सोडण्याची विनंती केल्यावर, आणि कर्ज देण्यासाठी तयार झाल्यावर.'], tlOn:['Turn on','सुरू करा'], tlLater:['Not now','आत्ता नको'], tlP:['Messages on this phone','या फोनवरील सूचना'], tlIs:['On','सुरू'], tlOff:['Turn off on this phone','या फोनवर बंद करा'], tlHow:['They come even when the app is closed. They never show an amount or a name.','ॲप बंद असतानाही त्या येतात. त्यात रक्कम किंवा नाव कधीच दिसत नाही.'], tlWait:['Turning on…','सुरू करत आहे…'], tlOk:['Turned on. A test message is on its way.','सुरू झाले. चाचणीची सूचना येत आहे.'], tlOkNo:['This phone is saved, but the test message could not be sent. Check the approval in Apps Script.','हा फोन जतन झाला, पण चाचणीची सूचना पाठवता आली नाही. Apps Script मधील परवानगी तपासा.'], tlOffOk:['Turned off on this phone','या फोनवर बंद केले'],
  tlNot:['Not set up yet: run setUpNotifications once in Apps Script. This list works all the same.','अजून तयार नाही: Apps Script मध्ये setUpNotifications एकदा चालवा. ही यादी मात्र चालू आहे.'], tlIos:['On an iPhone, messages come only when the app is on the Home Screen. Add it first with Share, Add to Home Screen. Then open it from its icon and turn messages on.','iPhone वर ॲप होम स्क्रीनवर असेल तरच सूचना येतात. आधी Share, Add to Home Screen वापरून ते तिथे ठेवा. मग आयकॉनवरून उघडून सूचना सुरू करा.'], tlOld:['This browser cannot show messages. The list here works all the same.','हा ब्राउझर सूचना दाखवू शकत नाही. इथली यादी मात्र चालू आहे.'], tlBlk:['Messages are blocked on this phone. Allow notifications for WITH US or Chrome in the phone’s Settings, then come back here.','या फोनवर सूचना बंद केलेल्या आहेत. फोनच्या सेटिंग्जमध्ये WITH US किंवा Chrome साठी सूचनांना परवानगी द्या, मग इथे परत या.'], tlNo:['The phone did not get your permission. Nothing was changed.','फोनला तुमची परवानगी मिळाली नाही. काहीही बदललेले नाही.'], tlPh:['This phone could not be registered. Try again when the internet is better.','या फोनची नोंद झाली नाही. इंटरनेट चांगले असताना पुन्हा प्रयत्न करा.'],
- 'n-newpay':['A member reported a payment','सदस्याने पेमेंट कळवले'], 'n-newreq':['New loan request','कर्जाची नवीन विनंती'], 'n-guarans':['The new guarantor has answered','नवीन जामीनदाराने उत्तर दिले'], 'n-newleave':['A member asks to leave','सदस्याची संस्था सोडण्याची विनंती']
+ 'n-newpay':['A member reported a payment','सदस्याने पेमेंट कळवले'], 'n-newreq':['A guarantor’s answer has to be recorded','जामीनदाराचे उत्तर नोंदवायचे आहे'], 'n-guarans':['The new guarantor has answered','नवीन जामीनदाराने उत्तर दिले'], 'n-newleave':['A member asks to leave','सदस्याची संस्था सोडण्याची विनंती'],
+ hAcc:['Accepted, waiting for money','मंजूर, पैशांच्या प्रतीक्षेत'], qM:['Accepted, waiting for money','मंजूर, पैशांच्या प्रतीक्षेत'], qMd:['Paid in the order in which they were accepted. Nothing has to be decided.','मंजूर झालेल्या क्रमाने दिली जातात. काहीही ठरवायचे नाही.'], qP:['Accepted, but a check does not pass','मंजूर, पण एक तपासणी पूर्ण होत नाही'], qAc:['Accepted on','मंजूर झाले'], qOld:['From the list of {m}','{m} च्या यादीतून'], qTn:['Turn','क्रमांक'], qSh:['Money still missing','अजून कमी असलेले पैसे'], qEn:['Entered by {n}','{n} यांनी नोंदवली'], pM:['Waiting for money','पैशांच्या प्रतीक्षेत'], pC:['Closed','बंद'], pay1:['Pay {a}','{a} द्या'], fK:['Kept for accepted loans','मंजूर कर्जांसाठी राखीव'], fMd:['Counted from deposits and loans in the app, not from the bank balance. Look at the bank before you send money.','ॲपमधील ठेवी आणि कर्जांवरून मोजलेले, बँकेतील शिलकीवरून नाही. पैसे पाठवण्यापूर्वी बँक खाते पहा.'], fP:['Places used in {m}','{m} मध्ये वापरलेल्या जागा'], fNo:['{n}, no limit','{n}, मर्यादा नाही'], nrB:['Enter a request for a member','सदस्यासाठी विनंती नोंदवा'], eFull:['All places for {a} were used in {m}.','{m} मध्ये {a} च्या सर्व जागा भरल्या.'], eCheck:['Closed by the app: {w}','ॲपने बंद केली: {w}'], eEnd:['The month ended before every guarantor had agreed.','सर्व जामीनदार सहमत होण्यापूर्वी महिना संपला.'], eMem:['The member cancelled it.','सदस्याने रद्द केली.'], eAdm:['An admin cancelled it.','ॲडमिनने रद्द केली.'], eExp:['It waited too long for an answer.','उत्तरासाठी खूप वेळ झाला.'], eRul:['Closed when the new loan rules started. The member can ask again.','नवीन कर्ज नियम सुरू झाल्यावर बंद झाली. सदस्य पुन्हा मागू शकतो.'], eLeft:['The member has left the society.','सदस्याने सोसायटी सोडली आहे.'], cancA:['Cancel this accepted loan','हे मंजूर कर्ज रद्द करा'], canc2:['Yes, cancel it','होय, रद्द करा'], cancM:['Only the member can cancel this request, in the app.','ही विनंती फक्त सदस्य ॲपमध्ये रद्द करू शकतो.'], gNext:['The member chooses another guarantor in the app. Without the app, cancel this request and enter a new one.','सदस्य ॲपमध्ये दुसरा जामीनदार निवडतो. ॲप नसल्यास ही विनंती रद्द करा आणि नवीन नोंदवा.'], accR:['Accepted. The money is available','मंजूर. पैसे उपलब्ध आहेत'], accRd:['Send the money from the bank first. Then tap Pay and record the day.','आधी बँकेतून पैसे पाठवा. मग “द्या” दाबा आणि दिवस नोंदवा.'], accM:['Accepted. Waiting for money','मंजूर. पैशांच्या प्रतीक्षेत'], accMn:['{n} accepted before this one. {a} is still missing for all of them together.','याआधी मंजूर झालेली कर्जे: {n}. सर्वांसाठी मिळून अजून {a} कमी आहेत.'], accM1:['It is the next to be paid. {a} is still missing.','यापुढे हेच कर्ज दिले जाईल. अजून {a} कमी आहेत.'], accS:['Accepted, but it cannot be paid now','मंजूर, पण आता देता येत नाही'], accSd:['The point with a cross must be put right first. The loan keeps its turn and its money until then. If it cannot be put right, cancel the loan with a reason.','फुलीचा मुद्दा आधी पूर्ण करावा लागेल. तोपर्यंत कर्जाचा क्रमांक आणि पैसे राखीव राहतात. तो पूर्ण होत नसल्यास कारण लिहून कर्ज रद्द करा.'], oldD:['This loan was accepted in the Applications list before the app accepted loans by itself. It keeps its turn, its money and its place in its month.','ॲप स्वतः कर्ज मंजूर करू लागण्यापूर्वी हे कर्ज अर्जांच्या यादीत मंजूर झाले होते. त्याचा क्रमांक, पैसे आणि त्या महिन्यातील जागा राखीव आहे.'], oldX:['Remove it from the list','यादीतून काढा'], oldQ:['Remove this accepted loan?','हे मंजूर कर्ज काढायचे?'], oldQd:['Do this only if the loan will not be given, or was given long ago. Its place, its money and the guarantor are then free. The reason stays in the list.','हे कर्ज दिले जाणार नसेल किंवा पूर्वीच दिले असेल तरच हे करा. मग जागा, पैसे आणि जामीनदार मोकळे होतात. कारण यादीत राहते.'], oldY:['Yes, remove it','होय, काढा'], oldOk:['Removed. The reason is saved.','काढले. कारण जतन झाले.'], pyT:['Pay the loan','कर्ज द्या'], pyD:['The app does not send money. Send it from the bank, and then record it here.','ॲप पैसे पाठवत नाही. बँकेतून पाठवा आणि मग इथे नोंदवा.'], pyW:['Day on which the money was sent','पैसे पाठवल्याचा दिवस'], pyS:['I have sent {a} from the bank','मी बँकेतून {a} पाठवले आहेत'], pySs:['The loan starts with this day.','कर्ज या दिवसापासून सुरू होते.'], pyB:['Record the loan','कर्ज नोंदवा'], pyOk:['Loan {l} is recorded','कर्ज {l} नोंदवले'], nrT:['Request for a member','सदस्यासाठी विनंती'], nrD:['For a member who does not use the app. The same rules apply as in the app. First choose the member who wants the loan.','ॲप न वापरणाऱ्या सदस्यासाठी. ॲपमधील नियमच इथेही लागू आहेत. आधी कर्ज हवे असलेला सदस्य निवडा.'], nrApp:['Uses the app and can also ask there','ॲप वापरतात आणि तिथेही मागू शकतात'], nrA:['Amount','रक्कम'], nrNo:['no limit','मर्यादा नाही'], nrLeft:['{n} of {c} places left','{c} पैकी {n} जागा शिल्लक'], nrG0:['No guarantor','जामीनदार नको'], nrG1:['1 guarantor','1 जामीनदार'], nrG2:['2 guarantors','2 जामीनदार'], nrF0:['No guarantor is free now','सध्या कोणताही जामीनदार मोकळा नाही'], nrF1:['Only one guarantor is free now. {a} needs two','सध्या फक्त एकच जामीनदार मोकळा आहे. {a} साठी दोन हवेत'], nrFd:['Try again later this month. A guarantor is free when the loan he stands for is returned.','या महिन्यात थोड्या दिवसांनी पुन्हा प्रयत्न करा. जामीनदाराचे सध्याचे कर्ज परत झाल्यावर तो मोकळा होतो.'], nrN:['No place is kept while a guarantor decides. Ask him, then record his answer in the request. The loan is accepted with the last yes.','जामीनदार निर्णय घेत असताना जागा राखीव राहत नाही. त्यांना विचारा आणि उत्तर विनंतीमध्ये नोंदवा. शेवटच्या होकारानंतर कर्ज मंजूर होते.'], nrN0:['This loan is accepted at once.','हे कर्ज लगेच मंजूर होते.'], nrS:['Save the request for {a}','{a} ची विनंती जतन करा'], nrOk:['Saved. Now record the guarantor’s answer.','जतन झाले. आता जामीनदाराचे उत्तर नोंदवा.'], nrOkA:['Accepted','मंजूर झाले'], ansCl:['Saved. The request is closed now.','जतन झाले. विनंती आता बंद झाली आहे.'], aLast:['This is the last answer that is missing. With a yes, the loan is accepted at once.','हे शेवटचे बाकी उत्तर आहे. होकार दिल्यास कर्ज लगेच मंजूर होते.'], cxTa:['Cancel this accepted loan?','हे मंजूर कर्ज रद्द करायचे?'], cxDa:['Its place and its money are then free for other members. The member and both admins see your reason.','मग त्याची जागा आणि पैसे इतर सदस्यांसाठी मोकळे होतात. सदस्याला आणि दोन्ही ॲडमिनना तुमचे कारण दिसते.'], cxW:['Reason','कारण'], 'l-has-request':['This member already has an open request','या सदस्याची एक विनंती आधीच चालू आहे'], 'l-request-waiting':['This member has an open request','या सदस्याची एक विनंती चालू आहे'], 'l-in-list':['This member already has an accepted loan in the Applications list','या सदस्याचे मंजूर कर्ज आधीच अर्जांच्या यादीत आहे'], 'l-monthly-cap':['All {c} places for {a} are used in that month','त्या महिन्यात {a} च्या सर्व {c} जागा भरल्या आहेत'], 'l-no-funds':['Only {f} is available to lend now','सध्या कर्जासाठी फक्त {f} उपलब्ध आहेत'], 'l-money-reserved':['The money is kept for loans that were accepted earlier. Free: {f}','पैसे आधी मंजूर झालेल्या कर्जांसाठी राखीव आहेत. मोकळे: {f}'], 'l-date-before-accepted':['Choose the day of acceptance ({b}) or a later day','मंजुरीचा दिवस ({b}) किंवा त्यानंतरचा दिवस निवडा'], 'l-application-gone':['This loan is no longer in the list','हे कर्ज आता यादीत नाही'], 'l-request-not-accepted':['This request is not accepted','ही विनंती मंजूर नाही'], 'l-loan-given':['This loan is already given','हे कर्ज आधीच दिले आहे'], 'l-cannot-guarantee':['This guarantor is not free now. Choose another one','हा जामीनदार सध्या मोकळा नाही. दुसरा निवडा'], 'x-old-app':['This page is from an older version. Close the app and open it again. Nothing was saved.','हे पान जुन्या आवृत्तीचे आहे. ॲप बंद करून पुन्हा उघडा. काहीही जतन झाले नाही.'], 'x-app-decides':['The app decides this now. Nothing was changed.','हे आता ॲप ठरवते. काहीही बदलले नाही.'], 'x-member-cancels':['Only the member can cancel this request, in the app.','ही विनंती फक्त सदस्य ॲपमध्ये रद्द करू शकतो.'], 'x-already-decided':['This was already decided. The list is now up to date.','यावर आधीच निर्णय झाला आहे. यादी आता अद्ययावत आहे.'], lvWy:['That loan is accepted. He is free when it is returned, or when an admin cancels it before it is paid.','ते कर्ज मंजूर आहे. ते परत झाल्यावर, किंवा देण्यापूर्वी ॲडमिनने रद्द केल्यावर हे मोकळे होतील.'], 'n-topay':['A loan is ready to be paid','एक कर्ज देण्यासाठी तयार आहे'], 'n-reqwait':['A loan is accepted and waits for money','एक कर्ज मंजूर झाले आहे आणि पैशांची प्रतीक्षा आहे'], 'n-reqgone':['An accepted loan was cancelled','एक मंजूर कर्ज रद्द झाले']
 };
 
 /* Member module, admin side. It opens over the admin page in #mmAdmin and has its own small stack of screens.
@@ -2163,7 +2166,7 @@ var MMAdmin = (function(){
     var h = ''; if(r.notice) h += noticeHtml(r.notice); if(r.paused && !(r.notice && r.notice.kind !== 'resumed')) h += card('<h3 class="sm">' + t('paused') + '</h3><p class="txt">' + t('pH', { n:r.paused.by, d:U.when(r.paused.at) }) + '</p>' + btn(t('open'), 'openPay', 'outline block'), 'bad');
     if(r.claims) h += attn('cT', 'openClaims', r.claims);
     if(r.nearLimit) h += note('', t('near', { n:r.last24 }), 'warn');
-    if(r.ready) h += attn('hRq', 'openReq', r.ready); if(r.leave) h += attn('lvT', 'openLeave', r.leave);
+    if(r.ready) h += attn('hRq', 'openReq', r.ready); else if(r.accepted) h += attn('hAcc', 'openReq', r.accepted); if(r.leave) h += attn('lvT', 'openLeave', r.leave);
     if(notes && notes.mode !== 'off' && MMPhone.ask('admin', notes)) h += card('<h3 class="sm">' + t('tlQ') + '</h3><p class="txt">' + t('tlQd') + '</p><div class="a2">' + btn(t('tlOn'), 'openNotes') + btn(t('tlLater'), 'tellLater', 'ghost') + '</div>');
     return h;
   }
@@ -2315,21 +2318,36 @@ var MMAdmin = (function(){
   function loadReq(){ return read('rqList', {}, 'rq'); }
   var span = function(n){ if(n === null || n === undefined) return ''; var y = Math.floor(n / 12), m = n % 12; return !y ? t('mO', { m:m }) : m ? t('yM', { y:y, m:m }) : t('yO', { y:y }); }, thisMonth = function(){ return U.month(S.d.rq.today.slice(0, 7)); };
   var gName = function(g){ return g.name ? nm(g.name) : nm(g.typed); }, gSay = function(g){ return g.a === 'yes' ? t('gY') : g.a === 'no' ? t('gN') : g.a === 'again' ? t('gO') : !g.id ? t('gQ') : t('gW'); };
-  function rqPill(r){ var k = { WithAdmin:['pR', 'ok'], WaitGuarantor:['pW', 'due'], Accepted:['pA', 'ok'], Given:['pG', 'ok'], Rejected:['pJ', 'bad'], Cancelled:['pX', ''] }[r.status] || ['pW', '']; return pill(t(k[0]), k[1]); }
-  function rqCard(r){ return card('<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + rqPill(r) + '</div>' + kv(t('qL'), rs(r.amount)) + r.g.map(function(g){ return kv(t('qG'), esc(gName(g)) + ' · ' + gSay(g), g.a === 'yes' ? 'ok' : g.a === 'no' ? 'no' : ''); }).join('') + kv(t('qS'), U.when(r.at)) + btn(t('qO'), 'rq', r.status === 'WithAdmin' ? 'solid block' : 'outline block', r.id)); }
+  var mon1 = function(k){ return U.month(k); }, isAcc = function(r){ return r.status === 'Accepted' || r.old; };
+  function rqPill(r){ var k = isAcc(r) ? { ready:['pR', 'ok'], money:['pM', 'due'], stop:['pS', 'bad'] }[r.pay.state] : { WaitGuarantor:['pW', 'due'], Given:['pG', 'ok'], Rejected:['pJ', 'bad'], Closed:['pC', 'bad'], Cancelled:['pX', ''] }[r.status] || ['pW', '']; return pill(t(k[0]), k[1]); }
+  // the accepted loans in the order of payment: requests, and entries that were in the list before
+  function accList(){ return S.d.rq.requests.filter(function(r){ return r.status === 'Accepted'; }).concat(S.d.rq.old.map(function(o){ return Object.assign({ old:true, id:o.key, listKey:o.key, accAt:o.at }, o, { g:o.g.map(function(g){ return Object.assign({ typed:g.name, a:g.no ? 'no' : 'yes' }, g); }) }); })).sort(function(a, b){ return a.pay.n - b.pay.n || (a.accAt < b.accAt ? -1 : 1); }); }
+  var accOf = function(key){ return S.d.rq && S.d.rq.ok ? accList().filter(function(r){ return r.listKey === key; })[0] : null; };
+  function whyEnd(r){
+    var w = r.why || {}, c = w.code; if(c === 'full') return t('eFull', { a:rs(r.amount), m:mon1(r.decidedAt.slice(0, 7)) }); if(c === 'check') return t('eCheck', { w:flat(w).map(lText).join(', ') });
+    return c === 'text' ? esc(w.text) : t({ 'month-end':'eEnd', member:'eMem', admin:'eAdm', expired:'eExp', 'rules-new':'eRul', left:'eLeft' }[c] || 'eAdm');
+  }
+  function rqCard(r){
+    var h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + rqPill(r) + '</div>' + kv(t('qL'), rs(r.amount)) + r.g.map(function(g){ return kv(t('qG'), esc(gName(g)) + (r.old ? '' : ' · ' + gSay(g)), r.old ? '' : g.a === 'yes' ? 'ok' : g.a === 'no' ? 'no' : ''); }).join('');
+    if(isAcc(r)) return card(h + kv(t('qAc') + (r.old ? '<small>' + t('qOld', { m:mon1(r.month) }) + '</small>' : ''), d(r.accAt)) + (r.pay.n ? kv(t('qTn'), r.pay.n) : '') + (r.pay.state === 'money' ? kv(t('qSh'), rs(r.pay.short), 'no') : '') + (r.pay.state === 'stop' ? r.pay.problems.length ? flat(r.pay.problems).map(function(x){ return ck(false, lText(x)); }).join('') : '' : '') + '<div class="gap"></div>' + (r.pay.state === 'ready' ? btn(t('pay1', { a:rs(r.amount) }), 'rqPay', 'solid block', r.listKey) + '<div class="gap"></div>' : '') + btn(t('open'), r.old ? 'oldRq' : 'rq', 'outline block', r.old ? r.listKey : r.id));
+    return card(h + kv(t('qS'), U.when(r.at)) + (r.why ? '<p class="mut" style="overflow-wrap:anywhere;margin-bottom:8px">' + whyEnd(r) + '</p>' : '') + btn(t('qO'), 'rq', 'outline block', r.id));
+  }
+  function moneyCard(){ var q = S.d.rq; return card(kv(t('fM'), rs(q.free), q.free > 0 ? 'ok' : 'no') + (q.kept ? kv(t('fK'), rs(q.kept)) : '') + '<p class="mut">' + t('fMd') + '</p>'); }
+  function placeCard(){ return card('<h3 class="sm">' + t('fP', { m:mon1(S.d.rq.month) }) + '</h3>' + S.d.rq.places.map(function(x){ return kv(rs(x.amount), x.cap ? t('fOf', { n:x.used, c:x.cap }) : t('fNo', { n:x.used }), x.cap && !x.left ? 'no' : ''); }).join('')); }
   V.requests = function(){
     var w = need('rq', 'reReq'); if(w){ w.title = t('qT'); return w; }
-    var g = { qR:['WithAdmin'], qW:['WaitGuarantor'], qA:['Accepted'], qD:['Given', 'Rejected', 'Cancelled'] }, h = Object.keys(g).map(function(k){ var l = S.d.rq.requests.filter(function(r){ return g[k].indexOf(r.status) >= 0; }); return l.length ? '<div class="sec">' + t(k) + '</div>' + l.map(rqCard).join('') : ''; }).join('');
-    return { title:t('qT'), main:h || note('', t('qNo')) };
+    var a = accList(), by = function(k){ return a.filter(function(r){ return r.pay.state === k; }); }, st1 = function(l){ return S.d.rq.requests.filter(function(r){ return l.indexOf(r.status) >= 0; }); }, sec = function(k, l){ return l.length ? '<div class="sec">' + t(k) + '</div>' + l.map(rqCard).join('') : ''; };
+    return { title:t('qT'), main:moneyCard() + (a.length ? '' : note('', t('qNo'))) + sec('qR', by('ready')) + sec('qM', by('money')) + (by('money').length ? '<p class="mut">' + t('qMd') + '</p>' : '') + sec('qP', by('stop')) + sec('qW', st1(['WaitGuarantor'])) + placeCard() + sec('qD', st1(['Given', 'Closed', 'Rejected', 'Cancelled'])), foot:btn(t('nrB'), 'rqNew', 'outline block') };
   };
   var rqOf = function(id){ return S.d.rq && S.d.rq.ok ? S.d.rq.requests.filter(function(r){ return r.id === id; })[0] : null; };
   function flat(p){ if(!p) return []; var a = Array.isArray(p) ? p : [p], o = []; a.forEach(function(x){ if(x.error === 'not-eligible' || (x.reasons && x.reasons.length)) (x.reasons || []).forEach(function(r){ o.push({ k:r.type, r:r }); }); else o.push({ k:x.error, r:x }); }); return o; }
-  var lText = function(x){ var k = 'l-' + x.k, r = x.r; return t(has(MWA, k) ? k : 'l-other', { d:d(r.until), l:r.loanId || '', t:span(r.have) }); };
+  var lText = function(x){ var k = 'l-' + x.k, r = x.r; return t(has(MWA, k) ? k : 'l-other', { d:d(r.until), l:r.loanId || '', t:span(r.have), c:r.cap, a:r.amount ? rs(r.amount) : '', f:rs(r.available || 0), b:r.from ? d(r.from) : '' }); };
   V.request = function(id){
     var w = need('rq', 'reReq'); if(w){ w.title = t('q1'); return w; } var r = rqOf(id); if(!r) return { title:t('q1'), main:note('', t('eGone')) };
-    var open = r.status === 'WithAdmin' || r.status === 'WaitGuarantor' || r.status === 'Accepted', P = flat(r.problems), bad = function(l){ return P.filter(function(x){ return l.indexOf(x.k) >= 0; }); }, line = function(l, txt, small){ var b = bad(l); return b.length ? b.map(function(x){ return ck(false, lText(x), small); }).join('') : ck(true, txt, small); };
-    var h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + (r.status !== 'WithAdmin' ? rqPill(r) : '') + '<b class="big" style="font-size:20px">' + rs(r.amount) + '</b></div><p class="mut">' + t('qSum', { id:r.memberId, t:rs(r.total), d:d(r.due), m:thisMonth() }) + '</p>';
-    if(!open) return { title:t('q1'), main:card(h + kv(t('qS'), U.when(r.at)) + (r.decidedAt ? kv(t('dDec'), esc(at(r.by, r.decidedAt))) : '') + (r.loanId ? kv(t('qL'), esc(r.loanId)) : '') + (r.reason && r.reason !== 'admin' && r.reason !== 'member' ? '<p class="txt">' + esc(r.reason) + '</p>' : '')) + r.g.map(function(g){ return card(kv(t('qG'), esc(gName(g)) + ' · ' + gSay(g))); }).join('') };
+    var acc = r.status === 'Accepted', open = acc || r.status === 'WaitGuarantor', P = flat(r.problems), bad = function(l){ return P.filter(function(x){ return l.indexOf(x.k) >= 0; }); }, line = function(l, txt, small){ var b = bad(l); return b.length ? b.map(function(x){ return ck(false, lText(x), small); }).join('') : ck(true, txt, small); };
+    var h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + rqPill(r) + '</div><div class="big">' + rs(r.amount) + '</div><p class="mut">' + t('qSum', { id:r.memberId, t:rs(r.total), d:d(r.due), m:thisMonth() }) + (r.entered ? '<br>' + t('qEn', { n:esc(r.entered) }) : '') + '</p>';
+    if(!open) return { title:t('q1'), main:card(h + kv(t('qS'), U.when(r.at)) + (r.accAt ? kv(t('qAc'), U.when(r.accAt)) : '') + (r.decidedAt && r.status !== 'Given' ? kv(t(r.status === 'Cancelled' ? 'pX' : 'pC'), r.by && r.by !== 'app' ? esc(at(r.by, r.decidedAt)) : U.when(r.decidedAt)) : '') + (r.loanId ? kv(t('qL'), esc(r.loanId)) : '') + (r.why ? '<p class="txt" style="overflow-wrap:anywhere">' + whyEnd(r) + '</p>' : '')) + r.g.map(function(g){ return card(kv(t('qG'), esc(gName(g)) + ' · ' + gSay(g))); }).join('') };
+    var py = r.pay;
     var rest = P.filter(function(x){ return ['member-too-new', 'no-join-date', 'arrears', 'penalty', 'open-loan', 'loan-suspension', 'repaid-this-month'].indexOf(x.k) < 0; });
     h = card(h + line(['member-too-new', 'no-join-date'], t('kMem', { t:span(r.months) }), t('kNeed2', { t:span(r.need) })) + line(['arrears', 'penalty'], t('kDue')) + line(['open-loan', 'loan-suspension'], t('kLoan')) + line(['repaid-this-month'], t('kMon')) + rest.map(function(x){ return ck(false, lText(x)); }).join(''));
     h += r.g.map(function(g, i){
@@ -2338,33 +2356,66 @@ var MMAdmin = (function(){
       if(g.id && g.a !== 'again'){ var nw = b(['guarantor-too-new', 'no-join-date']), bz = b(['guarantor-busy']), ot = q.filter(function(x){ return ['guarantor-too-new', 'no-join-date', 'guarantor-busy'].indexOf(x.k) < 0; }); c += (nw.length ? ck(false, lText(nw[0]), t('kNeed2', { t:span(r.gNeed) })) : ck(true, t('kMem', { t:span(g.months) }), t('kNeed2', { t:span(r.gNeed) }))) + ot.map(function(x){ return ck(false, lText(x)); }).join('') + (bz.length ? ck(false, lText(bz[0])) : ot.length ? '' : ck(true, t('kFree'))); }
       else if(!g.id) c += ck(false, t('l-no-member-number'), U.mob(g.mobile));
       if(g.newPin) c += '<div class="gap"></div>' + note('', t(g.pinHow === 'seen' ? 'kPinS' : 'kPin', { n:gName(g), b:g.pinBy }), 'warn');
-      if(r.status === 'WaitGuarantor' && g.id && g.by !== 'self' && g.a !== 'again') c += '<div class="gap"></div>' + btn(t('rec'), 'ans', 'outline block', r.id + '|' + i) + '<p class="mut">' + t('recH') + '</p>';
-      if(g.a !== 'again') c += '<div class="gap"></div>' + btn(t('other'), 'askOther', 'ghost block', r.id + '|' + i); return card(c);
+      if(!acc && g.id && g.by !== 'self' && g.a !== 'again') c += '<div class="gap"></div>' + btn(t('rec'), 'ans', 'outline block', r.id + '|' + i) + '<p class="mut">' + t('recH') + '</p>';
+      if(!acc && (g.a === 'again' || g.a === 'no')) c += '<p class="mut">' + t('gNext') + '</p>'; return card(c);
     }).join('');
-    h += card((r.cap ? kv(t('fG', { a:rs(r.amount) }), t('fOf', { n:r.given, c:r.cap }), r.given >= r.cap ? 'no' : '') : '') + kv(t('fW'), r.acceptedNotGiven) + kv(t('fM'), rs(r.free), r.free < r.amount ? 'no' : 'ok'));
-    var fine = r.status === 'WithAdmin' && !P.length && r.g.every(function(g){ return !g.problem; }); if(r.status === 'Accepted') h = note(t('accOk'), t('accN')) + h; else if(!fine) h += note('', t('accNo'));
-    return { title:t('q1'), main:h + btn(t('canc'), 'askCancel', 'ghost block', r.id) + '<p class="mut">' + t('ownQ') + '</p>', foot:'<div class="a2">' + (r.status === 'Accepted' ? '' : btn(t('acc'), 'accept', 'solid', r.id, fine ? '' : 'disabled')) + btn(t('rej'), 'rqRej', 'danger-ghost', r.id) + '</div>' };
+    if(acc) h = note(t(py.state === 'ready' ? 'accR' : py.state === 'money' ? 'accM' : 'accS'), py.state === 'ready' ? t('accRd') : py.state === 'money' ? t(py.n > 1 ? 'accMn' : 'accM1', { n:py.n - 1, a:rs(py.short) }) : t('accSd'), py.state === 'ready' ? '' : 'warn') + card(kv(t('qAc'), U.when(r.accAt)) + (py.n ? kv(t('qTn'), py.n) : '')) + h; else h += note('', t('accNo', { m:thisMonth() }));
+    return { title:t('q1'), main:h + (r.canCancel ? btn(t(acc ? 'cancA' : 'canc'), 'askCancel', 'danger-ghost block', r.id) : open && !acc ? '<p class="mut">' + t('cancM') + '</p>' : ''), foot:acc && py.state === 'ready' ? btn(t('pay1', { a:rs(r.amount) }), 'rqPay', 'solid block', r.listKey) : '' };
   };
+  // an accepted entry that was in the Applications list before the app accepted loans by itself
+  V.oldRq = function(key){
+    var w = need('rq', 'reReq'); if(w){ w.title = t('qT'); return w; } var r = accOf(key); if(!r) return { title:t('qT'), main:note('', t('eGone')) };
+    return { title:t('qT'), main:card('<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + rqPill(r) + '</div><div class="big">' + rs(r.amount) + '</div><p class="mut">' + (r.memberId ? esc(r.memberId) + ' · ' : '') + t('qOld', { m:mon1(r.month) }) + '</p>' + r.g.map(function(g){ return kv(t('qG'), esc(gName(g))); }).join('') + (r.pay.n ? kv(t('qTn'), r.pay.n) : '') + (r.pay.state === 'money' ? kv(t('qSh'), rs(r.pay.short), 'no') : '') + flat(r.pay.problems).map(function(x){ return ck(false, lText(x)); }).join('')) + note('', t('oldD')) + btn(t('oldX'), 'askOld', 'danger-ghost block', key), foot:r.pay.state === 'ready' ? btn(t('pay1', { a:rs(r.amount) }), 'rqPay', 'solid block', key) : '' };
+  };
+  A.oldRq = function(k){ go('oldRq', k); };
+  // after the money was sent: the day, and that it was really sent
+  A.rqPay = function(k){ S.f.rpD = S.d.rq.today; S.paid = false; go('rqPay', k); };
+  V.rqPay = function(key){
+    var w = need('rq', 'reReq'); if(w){ w.title = t('pyT'); return w; } var r = accOf(key); if(!r) return { title:t('pyT'), main:note('', t('eGone')) }; var from = r.old ? '' : r.accAt.slice(0, 10);
+    return { title:t('pyT'), main:card('<h3>' + esc(nm(r.name)) + '</h3><div class="big">' + rs(r.amount) + '</div>' + r.g.filter(function(g){ return g.a !== 'no'; }).map(function(g){ return kv(t('qG'), esc(gName(g))); }).join('')) + note('', t('pyD')) + card(fld(t('pyW'), 'rpD', { type:'date', more:(from ? 'min="' + from + '" ' : '') + 'max="' + S.d.rq.today + '"' })) + opt(t('pyS', { a:rs(r.amount) }), t('pySs'), S.paid, 'rqPaid'), foot:btn(t('pyB'), 'rqPayGo', 'solid block', key, S.paid ? '' : 'disabled') };
+  };
+  A.rqPaid = function(){ S.paid = !S.paid; S.err = ''; draw(); };
+  A.rqPayGo = function(key){
+    var r = accOf(key), x = val('rpD'); if(!/^\d{4}-\d\d-\d\d$/.test(x) || x > S.d.rq.today){ S.err = t('eDate'); draw(); return; }
+    send('loanDisburse', { rule:2, appKey:key, memberId:r.memberId, amount:r.amount, date:x, guarantors:r.g.filter(function(g){ return g.id && g.a !== 'no'; }).map(function(g){ return g.id; }) }, function(z){ backTo('requests'); if(!top()) go('requests'); loadReq().then(function(){ toast(t('pyOk', { l:z.loanId })); }); }, rqFail);
+  };
+  // what the server refused, in words, with the newest state behind it
+  function rqFail(x){ if(x.error === 'net' || x.error === 'busy') return false; var f = x.error !== 'changed' && flat(x)[0], m = f && has(MWA, 'l-' + f.k) ? lText(f) : errText(x); S.sheet = ''; loadReq().then(function(){ S.err = m; draw(); var e = root.querySelector('.main'); if(e) e.scrollTop = 0; }); return true; }
+  // a request for a member who does not use the app
+  A.rqNew = function(a){ var p = String(a || '').split('|'); S.nr = { id:p[0] || '', amount:+p[1] || 0, g:p[2] ? p[2].split(',') : [], rid:U.rid() }; delete S.f.nrF; delete S.f.nrG; S.d.ask = null; go('rqNew'); if(S.nr.id) askInfo(); };
+  function askInfo(){ return read('rqAskInfo', { memberId:S.nr.id, amount:S.nr.amount }, 'ask', function(r){ var ok = {}; r.list.forEach(function(m){ ok[m.id] = 1; }); var x = r.tiers.filter(function(y){ return y.amount === S.nr.amount; })[0]; if(x && x.problem) S.nr.amount = 0; S.nr.g = S.nr.g.filter(function(id, i){ return ok[id] && x && i < x.g; }); }); }
+  A.reAsk = function(){ askInfo(); };
+  function nrList(){ var q = val('nrF').toLowerCase(), l = (X.members ? X.members() : []).filter(function(m){ return q && m.status !== 'Exited' && (m.id + ' ' + m.name).toLowerCase().indexOf(q) >= 0; }).slice(0, 12); return l.map(function(m){ return U.row(esc(nm(m.name)), 'nrMem', esc(m.id), m.id); }).join('') || (q ? note('', t('cgNo')) : ''); }
+  function nrGs(){ var q = val('nrG').toLowerCase(), n = S.nr, l = S.d.ask.list.filter(function(m){ return n.g.indexOf(m.id) < 0 && (!q || (m.id + ' ' + m.n).toLowerCase().indexOf(q) >= 0); }); return l.slice(0, 12).map(function(m){ return U.row(esc(nm(m.n)), 'nrGua', esc(m.id), m.id); }).join('') || note('', t('cgNo')); }
+  V.rqNew = function(){
+    var n = S.nr, ti = t('nrT'), r, x, h; if(!n.id) return { title:ti, main:note('', t('nrD')) + fld(t('sF'), 'nrF') + '<div id="nrL">' + nrList() + '</div>' };
+    var w = need('ask', 'reAsk'); if(w){ w.title = ti; return w; } r = S.d.ask; x = r.tiers.filter(function(y){ return y.amount === n.amount; })[0];
+    h = card('<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + btn(t('change'), 'nrMem', 'outline') + '</div><p class="mut">' + esc(r.id) + (r.app ? '<br>' + t('nrApp') : '') + '</p>'); if(r.open) return { title:ti, main:h + note('', t('l-has-request'), 'warn') + btn(t('qO'), 'rqIn', 'solid block', r.open) };
+    h += '<div class="sec">' + t('nrA') + '</div>' + r.tiers.map(function(y){ var left = !y.cap ? t('nrNo') : t('nrLeft', { n:y.left, c:y.cap }); return y.problem ? opt(rs(y.amount), flat(y.problem).map(lText).join(', '), false, '', '', { round:true, off:true }) : opt(rs(y.amount), t('nrG' + y.g) + ' · ' + left, n.amount === y.amount, 'nrAmt', y.amount, { round:true }); }).join('');
+    if(x && x.g){
+      h += '<div class="sec">' + t(x.g > 1 ? 'nrG2' : 'qG') + '</div>' + n.g.map(function(id){ var m = r.list.filter(function(z){ return z.id === id; })[0]; return card('<div class="top"><h3 class="sm">' + esc(nm(m.n)) + ', ' + esc(id) + '</h3>' + btn(t('change'), 'nrDrop', 'outline', id) + '</div>'); }).join('');
+      if(r.list.length < x.g) h += note(t(r.list.length ? 'nrF1' : 'nrF0', { a:rs(x.amount) }), t('nrFd'), 'warn'); else if(n.g.length < x.g) h += fld(t('sF'), 'nrG') + '<div id="nrGl">' + nrGs() + '</div>';
+    }
+    return { title:ti, main:h + (x && r.list.length >= x.g ? note('', t(x.g ? 'nrN' : 'nrN0')) : ''), foot:x && n.g.length === x.g ? btn(t('nrS', { a:rs(x.amount) }), 'nrGo', 'solid block') : '' };
+  };
+  A.nrMem = function(id){ S.nr = { id:id, amount:0, g:[], rid:U.rid() }; S.err = ''; S.d.ask = null; if(id) askInfo(); else draw(); }; A.nrAmt = function(a){ S.nr.amount = +a; S.nr.g = []; S.err = ''; delete S.f.nrG; askInfo(); };
+  A.nrGua = function(id){ S.nr.g.push(id); S.err = ''; delete S.f.nrG; draw(); }; A.nrDrop = function(id){ S.nr.g = S.nr.g.filter(function(z){ return z !== id; }); draw(); };
+  A.rqIn = function(id){ S.stack.pop(); if(!top() || top().v !== 'requests') go('requests'); go('request', id); loadReq(); };
+  A.nrGo = function(){ var n = S.nr; send('rqAdd', { rule:2, rid:n.rid, memberId:n.id, amount:n.amount, guarantors:n.g }, function(r){ A.rqIn(r.id); toast(t(r.status === 'Accepted' ? 'nrOkA' : 'nrOk')); }, function(x){ if(x.error === 'net' || x.error === 'busy') return false; var f = flat(x)[0], m = f && has(MWA, 'l-' + f.k) ? lText(f) : errText(x); askInfo().then(function(){ S.err = m; draw(); root.querySelector('.main').scrollTop = 0; }); return true; }); };
   A.reReq = loadReq; A.rq = function(id){ go('request', id); };
-  var reqDone = function(msg, leave){ return function(){ S.sheet = ''; if(leave && top().v === 'request') S.stack.pop(); loadReq().then(function(){ toast(msg); }); }; }, reqGone = function(r){ if(r.error !== 'not-waiting' && r.error !== 'changed' && r.error !== 'answered-himself') return false; var m = errText(r); S.sheet = ''; if(top().v === 'answer') S.stack.pop(); loadReq().then(function(){ S.err = m; draw(); }); return true; };
-  function accept(id, any){ S.sheet = ''; send('rqAccept', any ? { id:id, anyway:true } : { id:id }, function(){ loadReq().then(function(){ var m = root.querySelector('.main'); if(m) m.scrollTop = 0; }); }, function(r){
-    if(r.error === 'confirm-needed'){ var q = rqOf(id); sheet(function(){ return '<h3>' + t('cnT') + '</h3>' + r.why.map(function(x){ return '<p class="txt">' + (x.error === 'no-funds' ? t('c-no-funds', { a:rs(x.available) }) : t('c-monthly-cap', { c:x.cap, a:rs(q.amount) })) + '</p>'; }).join('') + stack(btn(t('cnY'), 'acceptAny', 'solid block', id) + btn(t('rej'), 'rqRej', 'danger-ghost block', id) + no()); }); return true; }
-    if(reqGone(r)) return true; var f = flat(r)[0]; if(f && has(MWA, 'l-' + f.k)){ S.err = lText(f); var m = S.err; loadReq().then(function(){ S.err = m; draw(); }); return true; } return false; }); }
-  A.accept = function(id){ accept(id); }; A.acceptAny = function(id){ accept(id, true); };
-  A.rqRej = function(id){ var r = rqOf(id); S.rq = ''; delete S.f.rqX; sheet(function(){ var o = function(k, a, b){ return opt(a, b || '', S.rq === k, 'rqPick', k, { round:true }); }; return '<h3>' + t('rjT') + '</h3><p class="mut" style="margin-bottom:10px">' + t('rjS', { n:nm(r.name), a:rs(r.amount) }) + '</p>' + o('r1', t('r1')) + o('r2', t('r2')) + o('r3', t('r3'), t('r3s')) + (S.rq ? '<div class="fld"><label for="rqX">' + t('jX') + '</label><textarea class="in" id="rqX" rows="3" maxlength="200">' + esc(S.f.rqX || '') + '</textarea></div>' : '') + stack(btn(t('rjB'), 'rqRejGo', 'danger-ghost block', id, S.rq ? '' : 'disabled') + no()); }); };
-  A.rqPick = function(k){ S.rq = k; S.f.rqX = k === 'r3' ? '' : MWA[k + 'x'][U.lang === 'mr' ? 1 : 0]; S.err = ''; draw(); };
-  A.rqRejGo = function(id){ if(val('rqX').length < 5){ S.err = t('eReason'); draw(); return; } send('rqReject', { id:id, text:val('rqX') }, reqDone(t('rjOk'), true), reqGone); };
-  A.askOther = function(v){ var p = v.split('|'), g = rqOf(p[0]).g[+p[1]]; sheet(function(){ return '<h3>' + t('oT') + '</h3><p class="txt">' + t('oD', { n:gName(g) }) + '</p>' + stack(btn(t('other'), 'otherGo', 'solid block', v) + no()); }); };
-  A.otherGo = function(v){ var p = v.split('|'); send('rqAskOther', { id:p[0], i:+p[1] }, reqDone(t('oOk')), reqGone); };
-  A.askCancel = function(id){ sheet(function(){ return '<h3>' + t('cxT') + '</h3><p class="txt">' + t('cxD') + '</p>' + stack(btn(t('canc'), 'cancelGo', 'danger-ghost block', id) + no()); }); };
-  A.cancelGo = function(id){ send('rqCancel', { id:id }, reqDone(t('cxOk'), true), reqGone); };
+  var reqDone = function(msg, leave){ return function(){ S.sheet = ''; if(leave && top().v === 'request') S.stack.pop(); if(!top()) go('requests'); loadReq().then(function(){ toast(msg); }); }; }, reqGone = function(r){ if(['not-waiting', 'changed', 'answered-himself', 'member-cancels', 'not-found'].indexOf(r.error) < 0) return false; var m = errText(r); S.sheet = ''; if(top().v === 'answer') S.stack.pop(); loadReq().then(function(){ S.err = m; draw(); }); return true; };
+  var whySheet = function(h, go1, v, word){ delete S.f.cxW; sheet(function(){ return h + U.area(t('cxW'), 'cxW', val('cxW'), { max:200, rows:3 }) + stack(btn(t(word || 'canc2'), go1, 'danger-ghost block', v) + no()); }); }, whyOk = function(){ if(val('cxW').length >= 5) return true; S.err = t('eReason'); draw(); return false; };
+  A.askCancel = function(id){ var r = rqOf(id), a = r.status === 'Accepted'; whySheet('<h3>' + t(a ? 'cxTa' : 'cxT') + '</h3><p class="mut" style="margin-bottom:8px">' + esc(nm(r.name)) + ' · ' + rs(r.amount) + '</p><p class="txt">' + t(a ? 'cxDa' : 'cxD') + '</p>', 'cancelGo', id); };
+  A.cancelGo = function(id){ if(whyOk()) send('rqCancel', { rule:2, id:id, text:val('cxW') }, reqDone(t('cxOk'), true), reqGone); };
+  A.askOld = function(key){ var r = accOf(key); whySheet('<h3>' + t('oldQ') + '</h3><p class="mut" style="margin-bottom:8px">' + esc(nm(r.name)) + ' · ' + rs(r.amount) + '</p><p class="txt">' + t('oldQd') + '</p>', 'oldGo', key, 'oldY'); };
+  A.oldGo = function(key){ if(!whyOk()) return; var p = key.split('|'), m = {}; m[p[1]] = null; send('apply', { rule:2, month:p[0], marks:m, reason:val('cxW') }, function(){ S.sheet = ''; if(top().v === 'oldRq') S.stack.pop(); if(!top()) go('requests'); loadReq().then(function(){ toast(t('oldOk')); }); }, rqFail); };
   A.ans = function(v){ S.an = ''; S.how = ''; go('answer', v); };
   V.answer = function(v){
     var p = String(v || top().a).split('|'), r = rqOf(p[0]), g = r && r.g[+p[1]]; if(!g) return { title:t('aT'), main:note('', t('eGone')) };
-    return { title:t('aT'), main:card('<h3 class="sm">' + esc(gName(g)) + ', ' + esc(g.id) + '</h3><p class="mut">' + t('aS', { m:U.mob(g.mobile) }) + '</p>') + note(t('aTell'), t('aTd', { n:nm(r.name), a:rs(r.amount), t:rs(r.total), d:d(r.due), m:thisMonth() })) + '<div class="sec">' + t('aQ') + '</div>' + opt(t('aY'), '', S.an === 'y', 'anPick', 'y', { round:true }) + opt(t('no'), t('aNs'), S.an === 'n', 'anPick', 'n', { round:true }) + '<div class="sec">' + t('aHow') + '</div>' + opt(t('aPh'), '', S.how === 'phone', 'howPick', 'phone', { round:true }) + opt(t('aPe'), '', S.how === 'person', 'howPick', 'person', { round:true }) + '<p class="mut">' + t('aNt') + '</p>', foot:btn(t('aSv'), 'ansGo', 'solid block', v) };
+    return { title:t('aT'), main:card('<h3 class="sm">' + esc(gName(g)) + ', ' + esc(g.id) + '</h3><p class="mut">' + t('aS', { m:U.mob(g.mobile) }) + '</p>') + note(t('aTell'), t('aTd', { n:nm(r.name), a:rs(r.amount), t:rs(r.total), d:d(r.due), m:thisMonth() })) + '<div class="sec">' + t('aQ') + '</div>' + opt(t('aY'), '', S.an === 'y', 'anPick', 'y', { round:true }) + opt(t('no'), t('aNs'), S.an === 'n', 'anPick', 'n', { round:true }) + '<div class="sec">' + t('aHow') + '</div>' + opt(t('aPh'), '', S.how === 'phone', 'howPick', 'phone', { round:true }) + opt(t('aPe'), '', S.how === 'person', 'howPick', 'person', { round:true }) + (S.an === 'y' && r.g.every(function(x, k){ return k === +p[1] || x.a === 'yes'; }) ? note('', t('aLast'), 'warn') : '') + '<p class="mut">' + t('aNt') + '</p>', foot:btn(t('aSv'), 'ansGo', 'solid block', v) };
   };
   A.anPick = function(k){ S.an = k; S.err = ''; draw(); }; A.howPick = function(k){ S.how = k; S.err = ''; draw(); };
-  A.ansGo = function(v){ var p = v.split('|'), r = rqOf(p[0]); if(!S.an || !S.how){ S.err = t('aNeed'); draw(); return; } send('rqGuarAnswer', { id:p[0], i:+p[1], amount:r.amount, yes:S.an === 'y', how:S.how }, function(){ S.stack.pop(); loadReq().then(function(){ toast(t('saved')); }); }, function(x){ if(reqGone(x)) return true; var f = flat(x)[0]; if(f && has(MWA, 'l-' + f.k)){ S.err = lText(f); draw(); return true; } return false; }); };
+  A.ansGo = function(v){ var p = v.split('|'), r = rqOf(p[0]); if(!S.an || !S.how){ S.err = t('aNeed'); draw(); return; } send('rqGuarAnswer', { rule:2, id:p[0], i:+p[1], gid:r.g[+p[1]].id, amount:r.amount, yes:S.an === 'y', how:S.how }, function(x){ S.stack.pop(); loadReq().then(function(){ toast(t(x.status === 'Accepted' ? 'nrOkA' : x.status === 'Closed' ? 'ansCl' : 'saved')); }); }, function(x){ if(reqGone(x)) return true; var f = flat(x)[0]; if(f && has(MWA, 'l-' + f.k)){ S.err = lText(f); draw(); return true; } return false; }); };
 
   /* ---------- one member: PIN, phones, reports ---------- */
   function loadMem(id){ return read('mmMember', { id:id }, 'mem'); }
@@ -2477,7 +2528,7 @@ var MMAdmin = (function(){
     var p = r.plan, h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + pill(t({ Open:'lvPo', Cancelled:'lvPc', Declined:'lvPd', Done:'lvPx' }[r.state]), { Open:'due', Declined:'bad', Done:'ok' }[r.state] || '') + '</div><p class="mut">' + esc(r.memberId) + ' · ' + U.when(r.at) + '</p>' + (r.reason ? kv(t('reason'), esc(r.reason)) : '') + (r.state === 'Open' && r.from ? kv(t('lvF') + '<small>' + t('lvFs') + '</small>', d(r.from)) : ''); if(r.state !== 'Open' || !p) return card(h + (r.decidedAt ? kv(t('dDec'), esc(at(r.by, r.decidedAt))) : '') + (r.answer ? U.typed(r.answer) : ''));
     var b = function(k, own){ return p.blocks.filter(function(x){ return x.type === k && (own === undefined || x.own === own); }); }, li = function(l, ok, f){ return l.length ? l.map(f).join('') : ck(true, t(ok)); }, cl = b('claims-waiting');
     h += '<div class="gap"></div>' + li(b('open-loan'), 'lvL', function(x){ return ck(false, t('lvLn', { l:x.loanId, a:rs(x.amount) })) + next('lvLx', t('lvLb'), 'leaveLoan', x.loanId); }) + li(b('guarantor'), 'lvG', function(x){ return ck(false, t('lvGn', { l:x.loanId, n:nm(x.borrower) }), x.asked ? t('lvGa', { n:nm(x.asked) }) : '') + next('lvGx', t(S.d.leave.canExit && !x.asked ? 'cgB' : 'lvGo2'), 'change', x.loanId); })
-      + li(cl, 'lvC', function(x){ return ck(false, t('lvCn', { n:x.count, a:rs(x.amount) })) + next('lvCx', t('lvCb'), 'toClaims'); }) + li(b('request-waiting', true), 'lvQ', function(x){ return ck(false, t('lvQn', { a:rs(x.amount) })) + next(x.accepted ? 'lvQy' : 'lvQx', t('qO'), 'leaveReq', x.id); }) + li(b('request-waiting', false), 'lvW', function(x){ return ck(false, t('lvWn', { n:nm(x.borrower) })) + next('lvWx', t('qO'), 'leaveReq', x.id); })
+      + li(cl, 'lvC', function(x){ return ck(false, t('lvCn', { n:x.count, a:rs(x.amount) })) + next('lvCx', t('lvCb'), 'toClaims'); }) + li(b('request-waiting', true), 'lvQ', function(x){ return ck(false, t('lvQn', { a:rs(x.amount) })) + next(x.accepted ? 'lvQy' : 'lvQx', t('qO'), 'leaveReq', x.id); }) + li(b('request-waiting', false), 'lvW', function(x){ return ck(false, t('lvWn', { n:nm(x.borrower) })) + next(x.accepted ? 'lvWy' : 'lvWx', t('qO'), 'leaveReq', x.id); })
       + ck(p.penaltyDue ? null : true, p.penaltyDue ? t('lvPn', { a:rs(p.penaltyDue) }) : t('lvP')) + ck(p.arrearsMonths.length ? null : true, p.arrearsMonths.length ? t('lvMn', { m:U.months(p.arrearsMonths), a:rs(p.arrearsAmount) }) : t('lvM'));
     h += '<div class="gap"></div>' + kv(t('lvD'), rs(p.gross)) + (p.penTake ? kv(t('lvDp'), '− ' + rs(p.penTake)) : '') + (p.arrTake ? kv(t('lvDm'), '− ' + rs(p.arrTake)) : '') + kv('<b>' + t('lvDr') + '</b>', rs(p.refund)) + (p.shortfall > 0 ? note('', t('lvSh', { a:rs(p.shortfall) }), 'warn') : '') + '<div class="gap"></div>';
     if(p.penaltyDue || p.arrearsMonths.length) h += '<p class="mut">' + t('lvPx') + '</p><div class="gap"></div>';
@@ -2623,7 +2674,7 @@ var MMAdmin = (function(){
   V.notes = function(){
     if(!notes) return { title:t('tlT'), main:U.load(t('loading')) }; var s = MMPhone.state(), on = MMPhone.isOn('admin') && notes.on, h;
     if(!notes.key) h = note(t('tlP'), t('tlNot'), 'warn'); else if(on) h = card('<div class="top"><h3 class="sm">' + t('tlP') + '</h3>' + pill(t('tlIs'), 'ok') + '</div><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOff'), 'tellOff', 'ghost block')); else if(renew) h = note(t('tlP'), t('tlWait')); else if(s === 'ios') h = note(t('tlP'), t('tlIos'), 'warn'); else if(s !== 'ready') h = note(t('tlP'), t(s === 'old' ? 'tlOld' : 'tlBlk'), 'warn'); else h = card('<h3 class="sm">' + t('tlP') + '</h3><p class="txt">' + t('tlQd') + '</p><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOn'), 'tellOn', 'solid block'));
-    return { title:t('tlT'), main:h + (notes.list.length ? notes.list.map(function(n){ return '<button type="button" class="hist" data-a="' + ({ newpay:'toClaims2', newreq:'noteReq', newleave:'noteLeave', guarans:'noteChg' }[n.kind] || 'toClaims2') + '" data-v="' + esc(n.ref || '') + '"><span><b>' + t('n-' + n.kind) + '</b><small>' + U.when(n.at) + '</small></span>' + (n.at > (S.seen || '') ? pill(t('tlNew'), 'due') : U.svg('go', 'go')) + '</button>'; }).join('') : note('', t('tlNone'))) };
+    return { title:t('tlT'), main:h + (notes.list.length ? notes.list.map(function(n){ return '<button type="button" class="hist" data-a="' + ({ newpay:'toClaims2', newreq:'noteReq', topay:'noteReq', reqwait:'noteReq', reqgone:'noteReq', newleave:'noteLeave', guarans:'noteChg' }[n.kind] || 'toClaims2') + '" data-v="' + esc(n.ref || '') + '"><span><b>' + t('n-' + n.kind) + '</b><small>' + U.when(n.at) + '</small></span>' + (n.at > (S.seen || '') ? pill(t('tlNew'), 'due') : U.svg('go', 'go')) + '</button>'; }).join('') : note('', t('tlNone'))) };
   };
   A.noteReq = function(){ go('requests'); loadReq(); }; A.noteLeave = function(){ go('leave'); loadLeave(); }; A.noteChg = function(id){ A.change(id); };
   A.tellOn = function(){ var p = MMPhone.on('admin', notes.key, pushCall, KEY()); S.busy = t('tlWait'); draw(); p.then(function(r){ S.busy = ''; if(!top()) return; if(!r.ok) return fail(r); notes.on = true; draw(); toast(t(r.test === 'ok' ? 'tlOk' : 'tlOkNo')); }); };
@@ -2631,12 +2682,12 @@ var MMAdmin = (function(){
 
   /* ---------- opening, taps and typing ---------- */
   function start(){ if(S.stack.length) return; var f = S.filter; seq++; S = fresh(); S.filter = f; U.setLook(); }
-  function open(v, a){ if(top() && top().v === 'postEdit') kept(); start(); S.stack = []; go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); else if(v === 'leave') loadLeave(); else if(v === 'posts') loadPosts(); else if(v === 'notes') openedNotes(); else if(v === 'change') loadChg(a); else if(v === 'rules') loadRules(); else if(v === 'records') loadArch(); }
+  function open(v, a){ if(top() && top().v === 'postEdit') kept(); start(); S.stack = []; if(v === 'rqNew'){ A.rqNew(a); return; } go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request' || v === 'oldRq') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); else if(v === 'leave') loadLeave(); else if(v === 'posts') loadPosts(); else if(v === 'notes') openedNotes(); else if(v === 'change') loadChg(a); else if(v === 'rules') loadRules(); else if(v === 'records') loadArch(); }
   A.openClaims = function(){ open('claims'); }; A.openReq = function(){ open('requests'); };
   A.back = back; A.noSheet = function(){ clearPw(); S.sheet = ''; S.err = ''; draw(); }; A.scrim = function(){ A.noSheet(); };
   A.theme = function(){ if(X.flip) X.flip('theme'); else { U.flip('theme'); draw(); } }; A.lang = function(){ if(X.flip) X.flip('lang'); else { U.flip('lang'); draw(); } };
   function tap(e){ var b = e.target.closest('[data-a]'); if(!b || !e.currentTarget.contains(b) || b.disabled) return; var a = b.getAttribute('data-a'); if(a === 'scrim' && e.target !== b) return; if(!has(A, a)) return; e.preventDefault(); e.stopPropagation(); A[a](b.getAttribute('data-v') || '', b); }
-  function typed(e){ var x = e.target; if(x.type === 'file' || !x.id) return; S.f[x.id] = x.value; if(x.id === 'rjX'){ var s = root.querySelector('#rjSee'); if(s) s.innerHTML = rjText(S.rj, val('rjX')); } if(x.id === 'sFind'){ var p = root.querySelector('#pilots'), r = S.d.acc; if(p) p.innerHTML = pilots(Object.keys(r.names), val('sFind').toLowerCase(), r); } if(x.id === 'wFind'){ var sl = root.querySelector('#swl'); if(sl) sl.innerHTML = swList(); } if(x.id === 'cgFind'){ var g = root.querySelector('#cgList'); if(g) g.innerHTML = cgList(); } if(/^mA_/.test(x.id)){ var b = root.querySelector('[data-a=okOne][data-v="' + x.id.slice(3) + '"]'); if(b && Number(x.value) > 0) b.textContent = t('cOk', { a:rs(x.value) }); } }
+  function typed(e){ var x = e.target; if(x.type === 'file' || !x.id) return; S.f[x.id] = x.value; if(x.id === 'rjX'){ var s = root.querySelector('#rjSee'); if(s) s.innerHTML = rjText(S.rj, val('rjX')); } if(x.id === 'sFind'){ var p = root.querySelector('#pilots'), r = S.d.acc; if(p) p.innerHTML = pilots(Object.keys(r.names), val('sFind').toLowerCase(), r); } if(x.id === 'wFind'){ var sl = root.querySelector('#swl'); if(sl) sl.innerHTML = swList(); } if(x.id === 'nrF'){ var nl = root.querySelector('#nrL'); if(nl) nl.innerHTML = nrList(); } if(x.id === 'nrG'){ var ng = root.querySelector('#nrGl'); if(ng) ng.innerHTML = nrGs(); } if(x.id === 'cgFind'){ var g = root.querySelector('#cgList'); if(g) g.innerHTML = cgList(); } if(/^mA_/.test(x.id)){ var b = root.querySelector('[data-a=okOne][data-v="' + x.id.slice(3) + '"]'); if(b && Number(x.value) > 0) b.textContent = t('cOk', { a:rs(x.value) }); } }
   function bind(el){ if(el.mmBound) return; el.mmBound = true; el.classList.add('mm'); if(el !== root) el.classList.add('mm-in'); el.addEventListener('click', tap); }
   function init(o){
     X = o; root = document.getElementById('mmAdmin'); U.setLook(); if(root.mmBound) return; bind(root); root.addEventListener('input', typed);
@@ -3242,21 +3293,12 @@ var MMAdmin = (function(){
     rpRemove:["Cancel entry", "नोंद रद्द करा"],
     rpRecOn:["Received on {d}", "मिळाले {d}"],
     apLblAmt:["Loan amount", "कर्ज रक्कम"],
-    apUnTitle:["Remove this loan?", "हे कर्ज काढून टाकायचे?"],
-    apUnBody:["Use this only if it was marked disbursed by mistake. The loan goes back to the Accepted list, and it will no longer count as an active loan in the eligibility checks.", "हे कर्ज चुकून वितरित केले असेल तरच काढा. कर्ज पुन्हा मंजूर यादीत जाईल आणि पात्रता तपासणीत ते चालू कर्ज म्हणून धरले जाणार नाही."],
+    apUnTitle:["Remove this entry?", "ही नोंद काढून टाकायची?"],
+    apUnBody:["It was marked as disbursed, but the Sheet has no loan for it. Remove it only if the money was never given. The reason stays in the list.", "ही नोंद वितरित म्हणून आहे, पण शीटमध्ये तिचे कर्ज नाही. पैसे कधीच दिले नसतील तरच काढा. कारण यादीत राहते."],
     apUnOk:["Remove", "काढा"],
     apUnKeep:["Keep it", "ठेवा"],
-    apUnDone:["{n} moved back to Accepted", "{n} पुन्हा मंजूर यादीत गेले"],
-    apDisbWarn:["Check the details. This creates the loan in the Sheet, and it cannot be removed afterwards.", "तपशील तपासा. यामुळे शीटमध्ये कर्ज तयार होते आणि नंतर ते काढता येत नाही."],
-    apDisbBtn:["Mark disbursed", "वितरित केले"],
     apDisbPill:["Disbursed", "वितरित"],
     apDisbChip:["Disbursed", "वितरित"],
-    apDisbTitle:["Mark loan as disbursed", "कर्ज वितरित म्हणून नोंदवा"],
-    apDisbDate:["Loan taken date", "कर्ज घेतल्याची तारीख"],
-    apDisbRetDate:["Return date", "परतफेड तारीख"],
-    apDisbRetAmt:["Return amount", "परतफेड रक्कम"],
-    apDisbConfirm:["Confirm disbursed", "वितरण निश्चित करा"],
-    apDisbDone:["{n}: loan marked as disbursed", "{n}: कर्ज वितरित नोंदवले"],
     apGenDis:["Disbursed loans list", "वाटप केलेल्या कर्जांची यादी"],
     apNoDisb:["No disbursed loans this month yet.", "या महिन्यात अजून वितरित कर्ज नाही."],
     apDisbHint:["These applications are now loans in the Sheet.", "हे अर्ज आता शीटमध्ये कर्ज म्हणून आहेत."],
@@ -3266,7 +3308,6 @@ var MMAdmin = (function(){
     hiElig:["Loans", "कर्ज"],
     apSwCheck:["Check", "तपासा"],
     apSwApps:["Applications", "अर्ज"],
-    apAddBtn:["Add to application list", "अर्ज यादीत जोडा"],
     apAddRejBtn:["Save as rejected application", "नाकारलेला अर्ज म्हणून जतन करा"],
     apCopyMsg:["Copy message for member", "सदस्यासाठी संदेश कॉपी करा"],
     apApplicant:["Applicant", "अर्जदार"],
@@ -3541,7 +3582,7 @@ var MMAdmin = (function(){
     moGAdmin:["Admin", "ॲडमिन"],
     xlOld:["Old Excel records (totals, loans, deposits)", "जुन्या एक्सेल नोंदी (एकूण, कर्जे, ठेवी)"],
     lgAsk:["Sign out of this device?", "या फोनवरून साइन आउट करायचे?"],
-    apNotDisbHint:["Accepted applications where the amount is not yet given.", "मंजूर अर्ज ज्यांची रक्कम अजून दिलेली नाही."],
+    apNotDisbHint:["Accepted loans where the amount is not yet given. Open one to pay it, or to cancel it with a reason.", "मंजूर कर्जे ज्यांची रक्कम अजून दिलेली नाही. देण्यासाठी किंवा कारण लिहून रद्द करण्यासाठी उघडा."],
     apDisbNoMem:["{n} was not found as one member in the member list, so the loan could not be created.", "{n} सदस्य यादीत एकच सदस्य म्हणून सापडला नाही, म्हणून कर्ज तयार करता आले नाही."],
     apDisbFail:["Not disbursed. {n}: {r}", "वितरित झाले नाही. {n}: {r}"],
     apSyncMsg:["{n} disbursed application(s) are not in the Sheet as loans yet: {l}. They are not counted in Loans out and cannot be marked received in Monthly.", "{n} वितरित अर्ज अजून शीटमध्ये कर्ज म्हणून नाहीत: {l}. ते दिलेल्या कर्जांमध्ये मोजले जात नाहीत आणि मासिक मध्ये रक्कम मिळाली म्हणून नोंदवता येत नाहीत."],
@@ -3550,7 +3591,7 @@ var MMAdmin = (function(){
     apSyncDone:["Created {n} loan(s) in the Sheet.", "{n} कर्ज(जे) शीटमध्ये तयार केली."],
     lnETooNew:["{n} has been a member for {b} months. At least {a} months are needed for this loan.", "{n} यांना सदस्य होऊन {b} महिने झाले. या कर्जासाठी किमान {a} महिने लागतात."],
     lnEGTooNew:["Guarantor {n} needs at least {a} months of membership.", "जामीनदार {n} यांना किमान {a} महिने सदस्यत्व हवे."],
-    lnECap:["The limit of {c} loan(s) of {a} for this month is already reached.", "या महिन्यासाठी {a} च्या {c} कर्जांची मर्यादा आधीच पूर्ण झाली आहे."],
+    lnECap:["All {c} place(s) for {a} are used this month.", "या महिन्यात {a} च्या सर्व {c} जागा भरल्या आहेत."],
     lnERepaid:["This member repaid a loan this month. A new loan can be given from next month.", "या सदस्याने या महिन्यात कर्ज फेडले आहे. नवीन कर्ज पुढील महिन्यापासून देता येईल."],
     lnENoJoin:["{n} has no joining date, so membership length cannot be checked.", "{n} यांची सामील होण्याची तारीख नाही, म्हणून सदस्यत्वाचा कालावधी तपासता येत नाही."],
     s6PastDue1:["Past due date, not marked overdue", "मुदत संपली, थकीत नोंदवलेले नाही"],
@@ -3579,7 +3620,6 @@ var MMAdmin = (function(){
     c_gSelfYes:["Applicant cannot be their own guarantor", "अर्जदार स्वतःचा जामीनदार होऊ शकत नाही"],
     c_gDup:["Guarantor{i} is different from the other guarantor", "जामीनदार{i} दुसऱ्या जामीनदारापेक्षा वेगळा आहे"],
     c_gDupYes:["{name} is selected twice as guarantor", "{name} दोनदा जामीनदार म्हणून निवडला आहे"],
-    apDisbGWarn:["{g} is already jamin for another active loan, so this loan cannot be disbursed.", "{g} हा आधीच दुसऱ्या चालू कर्जाला जामीनदार आहे, म्हणून हे कर्ज वितरित करता येत नाही."],
     viewCards:["Cards", "कार्ड"],
     viewTable:["Table", "तक्ता"],
     xcAppOnly:["{n} payments worth {a} were entered in the app and are not in the Excel yet. They are not counted as differences.", "{a} किमतीचे {n} भरणे ॲपमध्ये नोंदवले आहेत, एक्सेलमध्ये अजून नाहीत. ते फरक म्हणून धरलेले नाहीत."],
@@ -3757,12 +3797,27 @@ var MMAdmin = (function(){
     mmQPenN:["Not paid, penalty still to post: {n}", "भरले नाही, दंड नोंदवणे बाकी: {n}"],
     mmDecideLate:["Decide about late payers", "उशिरा भरणाऱ्यांचा निर्णय घ्या"],
     mmQReq:["This belongs to a member request", "हे सदस्याच्या विनंतीचे आहे"],
-    mmQReqU:["The member asked for this loan in the app. Decide in the request.", "सदस्याने हे कर्ज ॲपमधून मागितले आहे. निर्णय विनंतीमध्ये घ्या."],
-    mmQReqW:["This member already has an open request. Decide about it first.", "या सदस्याची एक विनंती आधीच चालू आहे. आधी तिचा निर्णय घ्या."],
+    mmQReqU:["The member asked for this loan in the app. Pay or cancel it in the request.", "सदस्याने हे कर्ज ॲपमधून मागितले आहे. ते विनंतीमध्ये द्या किंवा रद्द करा."],
+    mmQReqW:["This member already has an open request. It is finished there.", "या सदस्याची एक विनंती आधीच चालू आहे. ती तिथेच पूर्ण होते."],
     mmEGone:["This application has changed or is no longer in the list. No loan was given. The list is being refreshed.", "हा अर्ज बदलला आहे किंवा यादीत नाही. कर्ज दिलेले नाही. यादी पुन्हा घेतली जात आहे."],
     mmERef:["This bank reference is already recorded: {n}. Nothing was saved.", "हा बँक संदर्भ आधीच नोंदवला आहे: {n}. काहीही जतन केले नाही."],
-    mmQReqN:["The request must be accepted before the loan is given.", "कर्ज देण्यापूर्वी विनंती मंजूर करावी लागते."],
+    mmQReqN:["This request is not accepted, so the loan cannot be given.", "ही विनंती मंजूर नाही, म्हणून कर्ज देता येत नाही."],
     mmQReqG:["The guarantor has not agreed yet.", "जामीनदाराने अजून होकार दिलेला नाही."],
+    rqEBefore:["Choose the day of acceptance ({d}) or a later day.", "मंजुरीचा दिवस ({d}) किंवा त्यानंतरचा दिवस निवडा."],
+    rqEKept:["The money is kept for loans that were accepted earlier. Free: {a}.", "पैसे आधी मंजूर झालेल्या कर्जांसाठी राखीव आहेत. मोकळे: {a}."],
+    rqEMonth:["Choose a date in the current month.", "चालू महिन्यातील तारीख निवडा."],
+    rqEList:["This member already has an accepted loan in the Applications list. Pay it or remove it there.", "या सदस्याचे मंजूर कर्ज आधीच अर्जांच्या यादीत आहे. ते तिथे द्या किंवा काढा."],
+    rqEApp:["The app accepts loans by itself now. Nothing was changed. The list is being refreshed.", "आता ॲप स्वतः कर्ज मंजूर करते. काहीही बदलले नाही. यादी पुन्हा घेतली जात आहे."],
+    rqEOld:["This page is from an older version. Close the app and open it again. Nothing was saved.", "हे पान जुन्या आवृत्तीचे आहे. ॲप बंद करून पुन्हा उघडा. काहीही जतन झाले नाही."],
+    lnEYes:["Ask {n} first, then choose how he or she said yes.", "आधी {n} यांना विचारा, मग होकार कसा दिला ते निवडा."],
+    lnYesPe:["In person", "प्रत्यक्ष भेटून"],
+    lnYesPh:["By phone", "फोनवर"],
+    lnYesHow:["How did he or she say yes to you?", "त्यांनी तुम्हाला होकार कसा दिला?"],
+    lnKept:["{a} is kept for accepted loans.", "{a} मंजूर कर्जांसाठी राखीव आहेत."],
+    lnNewHint:["For a loan that was asked for outside the app. It takes one of this month’s places, and each guarantor must have said yes to you.", "ॲपबाहेर मागितलेल्या कर्जासाठी. हे या महिन्यातील एक जागा घेते, आणि प्रत्येक जामीनदाराने तुम्हाला होकार दिलेला असावा."],
+    apUnWhy:["Reason (at least 5 letters)", "कारण (किमान 5 अक्षरे)"],
+    apOpenAcc:["Open to pay or cancel", "देण्यासाठी किंवा रद्द करण्यासाठी उघडा"],
+    apAskBtn:["Enter the request", "विनंती नोंदवा"],
     mmEClaim:["The member has reported this payment. Confirm it under “Payments to confirm”.", "सदस्याने हे पेमेंट कळवले आहे. ते “तपासायची पेमेंट” मध्ये मंजूर करा."],
     mmEGiven:["The loan was already given, so this cannot be changed.", "कर्ज आधीच दिले आहे, त्यामुळे हे बदलता येत नाही."],
     mmEExist:["Member requests are in this list, so it cannot be replaced.", "या यादीत सदस्यांच्या विनंत्या आहेत, त्यामुळे ती बदलता येत नाही."],
@@ -3834,6 +3889,9 @@ var MMAdmin = (function(){
     au_guarantor_change_refused:["New guarantor said no", "नवीन जामीनदाराने नकार दिला"],
     au_guarantor_change_stopped:["Change of guarantor stopped", "जामीनदार बदलणे थांबवले"],
     au_guarantor_changed:["Guarantor changed", "जामीनदार बदलला"],
+    au_member_dob_set:["Date of birth entered by the member", "सदस्याने जन्मतारीख भरली"],
+    au_member_dob_unreadable:["Unreadable date of birth kept in the log", "न वाचता येणारी जन्मतारीख नोंदीत ठेवली"],
+    au_switch_account_member:["Member for \"Switch account\" changed", "\"खाते बदला\" साठीचा सदस्य बदलला"],
     au_rules_changed:["Society rules changed", "सोसायटीचे नियम बदलले"],
     s6LeaveBy:["Asked to leave on {d}", "{d} रोजी संस्था सोडण्याची विनंती केली"],
     au_payment_reported:["Payment reported", "पेमेंट कळवले"],
@@ -4847,6 +4905,7 @@ var MMAdmin = (function(){
   }
 
   function monthlyIssuedCount(tierAmount){
+    var pl = (ln.book.places || []).filter(function(x){ return x.amount === tierAmount; })[0]; if(pl) return pl.used;
     var now = today0(), n = (ln.book.takenMonth || []).filter(function(x){ return Math.abs(x.amount - tierAmount) < 500; }).length;
     virtRows().forEach(function(r){ if(sameMonth(r.takenDate, now) && Math.abs(r.takenAmt - tierAmount) < 500) n++; });
     return n;
@@ -5869,7 +5928,7 @@ var MMAdmin = (function(){
       .catch(function(){ return false; });
   }
   // ops: { id: entry | null }. Updates the screen at once, saves for everyone, reverts if the save fails.
-  function setApps(month, ops){
+  function setApps(month, ops, reason){
     var ids = Object.keys(ops);
     function applyLocal(){
       var m = apps.months[month] || (apps.months[month] = {}), prev = {};
@@ -5889,7 +5948,7 @@ var MMAdmin = (function(){
       var revert = applyLocal();
       appsPending++;
       var job = appsQueue.then(function(){
-        return admCall({ kind:'apply', month:month, marks:ops });
+        return admCall({ kind:'apply', rule:2, month:month, marks:ops, reason:reason || '' });
       }).then(function(res){
         appsPending--;
         if(res && res.ok){
@@ -5970,7 +6029,7 @@ var MMAdmin = (function(){
   }
   function apActionsHtml(){
     var el = lastElig; if(!el) return '';
-    var h = '<div class="elig-copy-row"><button type="button" class="clear-filter-btn pri" id="eligAddBtn">' + esc(t(el.appOK ? 'apAddBtn' : 'apAddRejBtn')) + '</button>';
+    var h = '<div class="elig-copy-row"><button type="button" class="clear-filter-btn pri" id="eligAddBtn">' + esc(t(el.appOK ? 'apAskBtn' : 'apAddRejBtn')) + '</button>';
     if(!el.appOK) h += copyWaHtml('apmsg', apRejMsg(el.n, el.a, el.reasons), 'apCopyMsg');
     return h + '</div>';
   }
@@ -6135,16 +6194,14 @@ var MMAdmin = (function(){
       if(conflict[e.id]) html += '<small class="bad">&#9888; ' + esc(t('apConflict', { g:conflict[e.id].g, n:conflict[e.id].n, a:apRupee(conflict[e.id].a) })) + '</small>';
       if(isRej || rejG || (e.rm && e.rm !== AP_MATCHED)) html += '<small class="bad">' + esc(e.rm || AP_MATCHED) + '</small>';
       html += '<div class="ap-acts">';
-      if(!isRej) html += '<button type="button" class="ap-disb" data-id="' + esc(e.id) + '">' + esc(t('apDisbBtn')) + '</button>';
-      if(isRej){
+      if(!isRej) html += '<button type="button" class="ap-open" data-mem="mmopen" data-v="' + (e.rq ? 'request' : 'oldRq') + '" data-a="' + esc(e.rq || mo.key + '|' + e.id) + '">' + esc(t('apOpenAcc')) + '</button></div></div>';
+      else {
         var reasons = String(e.rm || '').split(/;\s*/).filter(Boolean);
         html += copyWaHtml('apm_' + e.id, apRejMsg(e.n, e.a, reasons), 'apCopyMsg');
+        html += '<button type="button" class="ap-edit" data-id="' + esc(e.id) + '">' + esc(t('apEdit')) + '</button><button type="button" class="ap-del del" data-id="' + esc(e.id) + '">' + esc(t('apRemove')) + '</button></div></div>';
       }
-      html += '<button type="button" class="ap-edit" data-id="' + esc(e.id) + '">' + esc(t('apEdit')) + '</button><button type="button" class="ap-del del" data-id="' + esc(e.id) + '">' + esc(t('apRemove')) + '</button></div></div>';
     });
     box.innerHTML = html;
-    var ub = document.getElementById('apUndo'), AL = apState.last;
-    if(ub) ub.innerHTML = (AL && AL.month === mo.key) ? undoBarHtml(t('apUnDone', { n:AL.name }), 'apUndoBtn', AL.at) : '';
   }
   function apGuar(e, one, many){ return (e.g || []).map(function(g, j){ return (e.g.length > 1 ? many.replace('#', j + 1) : one) + waSafe(LANG === 'mr' ? mrName(g, 'loan') : g) + (e.gb && e.gb[j] ? ' ❌' : ''); }); }
   function apName(e){ return waSafe(LANG === 'mr' ? mrName(e.n, 'loan') : e.n); }
@@ -6171,40 +6228,6 @@ var MMAdmin = (function(){
     showList('apListResult', 'aplist', text);
   }
 
-  function apDisbSheet(id){
-    var cur = (apps.months[apCurMonth().key] || {})[id]; if(!cur || apDisb(cur)) return;
-    apState.disb = { id:id, month:apCurMonth().key };
-    var sh = document.getElementById('apSheet');
-    var e = { a:cur.a, ds:mem.today || todayStr() }, inf = apLoanInfo(e);
-    var h = '<div class="ap-sheet"><span class="ap-grab"></span><h3>' + esc(t('apDisbTitle')) + '</h3><div class="ap-rows">' +
-      '<div><span>' + esc(t('apLblName')) + '</span><b>' + esc(cur.n) + '</b></div>' +
-      '<div><span>' + esc(t('apLblAmt')) + '</span><b>' + esc(apRupee(cur.a)) + '</b></div>';
-    (cur.g || []).forEach(function(g, i){ h += '<div><span>' + esc(t('apLblJamin') + ((cur.g.length > 1) ? ' ' + (i + 1) : '')) + '</span><b>' + esc(g || '—') + '</b></div>'; });
-    h += '</div><div style="display:flex;flex-direction:column;gap:6px;"><label for="apDisbDate">' + esc(t('apDisbDate')) + '</label><input type="date" id="apDisbDate" max="' + e.ds + '" value="' + e.ds + '"></div>' +
-      '<div class="ap-rows"><div><span>' + esc(t('apDisbRetDate')) + '</span><b id="apDisbRd">' + ddmmyyyy(inf.ret) + '</b></div><div><span>' + esc(t('apDisbRetAmt')) + '</span><b>' + esc(apRupee(inf.retAmt)) + '</b></div></div>' +
-      '<div class="ap-warn">' + esc(t('apDisbWarn')) + '</div>' +
-      '<div class="ap-btnrow"><button type="button" class="ap-btn" id="apDisbOk">' + esc(t('apDisbConfirm')) + '</button><button type="button" class="ap-btn ghost" id="apSheetCancel">' + esc(t('apCancel')) + '</button></div></div>';
-    sh.innerHTML = h; sh.style.display = '';
-  }
-  function apDisbSave(){
-    var d = apState.disb, inp = document.getElementById('apDisbDate'); if(!d || !inp) return;
-    var cur = (apps.months[d.month] || {})[d.id];
-    if(!cur || apDisb(cur) || !/^\d{4}-\d{2}-\d{2}$/.test(inp.value)) return;
-    var busy = null;
-    (cur.g || []).forEach(function(g, j){ if(!busy && g && !(cur.gb && cur.gb[j]) && activeGuaranteedLoans(g).length) busy = g; });
-    if(busy){ apCloseSheet(); apState.disb = null; apSay(t('apDisbGWarn', { g:busy }), 'warn'); return; }
-    var entry = { n:cur.n, a:cur.a, g:(cur.g || []).slice(), gb:(cur.gb || []).slice(), st:'a', rm:cur.rm || AP_MATCHED, ts:cur.ts || Date.now(), ds:inp.value };
-    if(cur.lid) entry.lid = cur.lid;
-    var ops = {}; ops[d.id] = entry; var month = d.month, id = d.id, date = inp.value;
-    apCloseSheet(); apState.disb = null;
-    function finish(){ setApps(month, ops).then(function(ok){ if(ok) apSay(t('apDisbDone', { n:entry.n }), 'ok'); }); }
-    if(!dbMon()){ apSay(t('errNet'), 'bad'); return; }
-    apSay(t('monSaving'));
-    apCreateSheetLoan(entry, month + '|' + id, date).then(function(r){
-      if(r.ok){ entry.lid = r.loanId; try{ lnBookLoad(); memLoad(true); }catch(e){} finish(); }
-      else apSay(r.msg, 'warn');
-    });
-  }
   /* looks up the members by name, asks the Sheet to create the loan. Resolves { ok, loanId } or { ok:false, msg } */
   function memIdByName(name){ var p = findMemberByName(name); return p ? p.id : ''; }
   /* disbursed applications that have no loan in the Sheet yet (marked disbursed before this version) */
@@ -6245,7 +6268,7 @@ var MMAdmin = (function(){
     var gids = [], bad = '';
     (e.g || []).forEach(function(g, j){ if(!g || (e.gb && e.gb[j])) return; var gid = memIdByName(g); if(!gid) bad = g; else gids.push(gid); });
     if(bad) return Promise.resolve({ ok:false, msg:t('apDisbNoMem', { n:bad }) });
-    return admCall({ kind:'loanDisburse', memberId:mid, amount:e.a, date:date, guarantors:gids, appKey:key }).then(function(res){
+    return admCall({ kind:'loanDisburse', rule:2, memberId:mid, amount:e.a, date:date, guarantors:gids, appKey:key }).then(function(res){
       return res && res.ok ? { ok:true, loanId:res.loanId } : apDisbNo(e.n, errText(res));
     }).catch(function(){ return { ok:false, msg:t('reqLost') }; });
   }
@@ -6275,21 +6298,16 @@ var MMAdmin = (function(){
     sh.innerHTML = '<div class="ap-sheet"><span class="ap-grab"></span><h3>' + esc(t('apUnTitle')) + '</h3><div class="ap-rows">' +
       '<div><span>' + esc(t('apLblName')) + '</span><b>' + esc(cur.n) + '</b></div>' +
       '<div><span>' + esc(t('apLblAmt')) + '</span><b>' + esc(apRupee(cur.a) + ' · ' + ddmmyyyy(inf.taken)) + '</b></div></div>' +
-      '<div class="ap-warn">' + esc(t('apUnBody')) + '</div>' +
+      '<div class="ap-warn">' + esc(t('apUnBody')) + '</div><div style="display:flex;flex-direction:column;gap:6px;"><label for="apUnWhy">' + esc(t('apUnWhy')) + '</label><textarea id="apUnWhy" maxlength="200"></textarea></div>' +
       '<div class="ap-btnrow"><button type="button" class="ap-btn ap-danger" id="apUnOk">' + esc(t('apUnOk')) + '</button><button type="button" class="ap-btn ghost" id="apSheetCancel">' + esc(t('apUnKeep')) + '</button></div></div>';
     sh.style.display = '';
   }
   function apUnSave(){
     var d = apState.un; if(!d) return;
     var cur = (apps.months[d.month] || {})[d.id]; if(!cur || !apDisb(cur) || cur.lid) return;
-    var back = { n:cur.n, a:cur.a, g:(cur.g || []).slice(), gb:(cur.gb || []).slice(), st:'a', rm:cur.rm || AP_MATCHED, ts:cur.ts || Date.now() };
-    var ops = {}; ops[d.id] = back;
-    apCloseSheet(); apState.un = null;
-    var L = { month:d.month, id:d.id, name:cur.n, prev:cur, at:Date.now() };
-    setApps(d.month, ops).then(function(ok){
-      if(!ok) return;
-      apState.last = L; undoExpire(apState, renderApps); renderApps();
-    });
+    var why = document.getElementById('apUnWhy').value.trim(); if(why.length < 5){ document.getElementById('apUnWhy').focus(); return; }
+    var ops = {}; ops[d.id] = null; apCloseSheet(); apState.un = null;
+    setApps(d.month, ops, why).then(function(ok){ if(ok) apSay(t('apRemoved'), 'ok'); });
   }
   function apStep(d){
     var ms = apMonths(), mo = apCurMonth(), i = 0;
@@ -6298,18 +6316,12 @@ var MMAdmin = (function(){
     apState.month = nx.key; document.getElementById('apListResult').style.display = 'none'; renderApps();
   }
 
-  document.addEventListener('change', function(e){
-    if(!e.target || e.target.id !== 'apDisbDate' || !apState.disb) return;
-    var cur = (apps.months[apState.disb.month] || {})[apState.disb.id], rd = document.getElementById('apDisbRd');
-    if(cur && rd && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) rd.textContent = ddmmyyyy(apLoanInfo({ a:cur.a, ds:e.target.value }).ret);
-  });
   document.addEventListener('click', function(e){
     var sec = document.getElementById('eligibilitySection'), tg = e.target;
     if(!tg.closest) return;
     var sheet = document.getElementById('apSheet');
     if(sheet && sheet.contains(tg) || tg === sheet){
       if(tg.id === 'apSheetSave'){ apSaveSheet(); return; }
-      if(tg.id === 'apDisbOk'){ apDisbSave(); return; }
       if(tg.id === 'apUnOk'){ apUnSave(); return; }
       if(tg.id === 'apSheetCancel' || tg === sheet){ apCloseSheet(); return; }
       return;
@@ -6329,6 +6341,7 @@ var MMAdmin = (function(){
     }
     if(tg.closest('#eligAddBtn')){
       if(!lastElig) return;
+      if(lastElig.appOK){ MMAdmin.open('rqNew', [memIdByName(lastElig.n), lastElig.a, lastElig.g.map(function(g, i){ return lastElig.gb[i] ? '' : memIdByName(g); }).filter(Boolean).join(',')].join('|')); return; }
       apOpenSheet(apDraftEntry(lastElig), null);
       return;
     }
@@ -6337,19 +6350,13 @@ var MMAdmin = (function(){
     if(tr){ apState.tier = tr.getAttribute('data-t'); renderApps(); return; }
     var chip = tg.closest('.ap-chip');
     if(chip){ apState.filter = chip.getAttribute('data-f'); renderApps(); return; }
-    var db = tg.closest('.ap-disb');
-    if(db){ apDisbSheet(db.getAttribute('data-id')); return; }
-    var ol = tg.closest('.ap-open');
+    var ol = tg.closest('.ap-open[data-lid]');
     if(ol){ lnOpen(ol.getAttribute('data-lid')); return; }
     var ed = tg.closest('.ap-edit');
     if(ed){
       var cur = (apps.months[apCurMonth().key] || {})[ed.getAttribute('data-id')];
-      if(cur && !apDisb(cur)) apOpenSheet({ n:cur.n, a:cur.a, g:(cur.g || []).slice(), gb:(cur.gb || []).slice(), st:cur.st === 'r' ? 'r' : 'a', rm:cur.rm || '', ts:cur.ts }, ed.getAttribute('data-id'));
+      if(cur && cur.st === 'r') apOpenSheet({ n:cur.n, a:cur.a, g:(cur.g || []).slice(), gb:(cur.gb || []).slice(), st:cur.st === 'r' ? 'r' : 'a', rm:cur.rm || '', ts:cur.ts }, ed.getAttribute('data-id'));
       return;
-    }
-    if(tg.id === 'apUndoBtn'){
-      var AL = apState.last; if(!AL || Date.now() - AL.at < 400) return;
-      apState.last = null; var uo = {}; uo[AL.id] = AL.prev; setApps(AL.month, uo); return;
     }
     var dl = tg.closest('.ap-del');
     if(dl){
@@ -7490,13 +7497,14 @@ var MMAdmin = (function(){
   var LN_TIERS = [{ a:10000, g:0, m:3, x:500 }, { a:25000, g:1, m:4, x:1000 }, { a:50000, g:1, m:5, x:2000 }, { a:100000, g:2, m:5, x:4000 }];
   function lnTier(a){ for(var i = 0; i < LN_TIERS.length; i++) if(LN_TIERS[i].a === a) return LN_TIERS[i]; return null; }
   function lnNewOpen(){
-    ln.form = { mode:'new', mid:'', mname:'', amount:0, gs:[], date:mem.today, q:'', gq:['', ''] };
+    ln.form = { mode:'new', mid:'', mname:'', amount:0, gs:[], date:mem.today, q:'', gq:['', ''], yes:{} };
     lnNewForm('');
   }
   function lnNewForm(msg){
     var f = ln.form, tr = lnTier(f.amount); mem.kind = 'lnnew';
     var h = '<h3>' + esc(t('lnNewTitle')) + '</h3><div class="ap-note" id="memMsg" style="' + (msg ? '' : 'display:none;') + '">' + esc(msg || '') + '</div>';
-    if(ln.book) h += '<p class="adm-sub">' + esc(t('lnAvail', { a:memMoney(ln.book.available) })) + '</p>';
+    if(ln.book) h += '<p class="adm-sub">' + esc(t('lnAvail', { a:memMoney(Math.max(0, ln.book.available - (ln.book.kept || 0))) }) + (ln.book.kept ? '. ' + t('lnKept', { a:memMoney(ln.book.kept) }) : '')) + '</p>';
+    h += '<p class="adm-sub">' + esc(t('lnNewHint')) + '</p>';
     h += '<p class="adm-lbl">' + esc(t('lnMember')) + '</p>';
     if(f.mid) h += '<div class="adm-card"><div class="adm-top"><div><b>' + esc(f.mname) + '</b><span class="adm-role">' + esc(f.mid) + '</span></div><button type="button" class="adm-ob mem-void" data-mem="lnchgb">' + esc(t('lnChange')) + '</button></div></div>';
     else h += '<input class="adm-in" data-f="lnbq" id="lnBq" type="search" autocomplete="off" placeholder="' + esc(t('lnPickMember')) + '" value="' + esc(f.q) + '"><p class="adm-sub" style="font-size:12px;">' + esc(t('lnOnlyElig')) + '</p><div id="lnRes_b" class="mem-pick"></div>';
@@ -7504,10 +7512,10 @@ var MMAdmin = (function(){
     if(tr){
       for(var i = 0; i < tr.g; i++){
         h += '<p class="adm-lbl">' + esc(t('lnGuarSel', { i:i + 1 })) + '</p>';
-        if(f.gs[i]) h += '<div class="adm-card"><div class="adm-top"><div><b>' + esc(f.gs[i].name) + '</b><span class="adm-role">' + esc(f.gs[i].id) + '</span></div><button type="button" class="adm-ob mem-void" data-mem="lnchgg" data-i="' + i + '">' + esc(t('lnChange')) + '</button></div></div>';
+        if(f.gs[i]) h += '<div class="adm-card"><div class="adm-top"><div><b>' + esc(f.gs[i].name) + '</b><span class="adm-role">' + esc(f.gs[i].id) + '</span></div><button type="button" class="adm-ob mem-void" data-mem="lnchgg" data-i="' + i + '">' + esc(t('lnChange')) + '</button></div><p class="adm-lbl">' + esc(t('lnYesHow')) + '</p><div class="mc-chips" style="margin:0;">' + ['phone', 'person'].map(function(x){ return '<button type="button" class="mc-chip' + (f.yes[f.gs[i].id] === x ? ' active' : '') + '" data-mem="lnyes" data-id="' + esc(f.gs[i].id) + '" data-v="' + x + '">' + esc(t(x === 'phone' ? 'lnYesPh' : 'lnYesPe')) + '</button>'; }).join('') + '</div></div>';
         else h += '<input class="adm-in" data-f="lngq' + i + '" id="lnGq' + i + '" type="search" autocomplete="off" placeholder="' + esc(t('lnPickMember')) + '" value="' + esc(f.gq[i]) + '"><p class="adm-sub" style="font-size:12px;">' + esc(t('lnOnlyGuar')) + '</p><div id="lnRes_g' + i + '" class="mem-pick"></div>';
       }
-      h += memFld(t('lnDate'), '<input class="adm-in" data-f="lndate2" type="date" max="' + esc(mem.today) + '" value="' + esc(f.date) + '">');
+      h += memFld(t('lnDate'), '<input class="adm-in" data-f="lndate2" type="date" min="' + esc(mem.today.slice(0, 7)) + '-01" max="' + esc(mem.today) + '" value="' + esc(f.date) + '">');
       h += '<p class="adm-sub">' + esc(t('lnSummary', { t:memMoney(tr.a + tr.x), d:memD(loanReturnYmd(f.date, tr.m)), e:memMoney(tr.x) })) + '</p>';
     }
     h += '<div class="ap-btnrow"><button type="button" class="ap-btn" data-mem="lngive">' + esc(t('lnGive')) + '</button><button type="button" class="ap-btn ghost" data-mem="close">' + esc(t('memCancel')) + '</button></div>';
@@ -7518,7 +7526,7 @@ var MMAdmin = (function(){
     var f = ln.form, isB = which === 'b', q = String(isB ? f.q : f.gq[+which.slice(1)] || '').trim().toLowerCase();
     var taken = {}; if(f.mid) taken[f.mid] = 1; f.gs.forEach(function(g){ if(g) taken[g.id] = 1; });
     ((ln.book || {}).loans || []).forEach(function(x){ if(isB) taken[x.memberId] = 1; else x.guarantors.forEach(function(g){ if(g.id) taken[g.id] = 1; }); });
-    var l = mem.list.filter(function(m){ return m.status === 'Active' && (isB ? m.canApply : m.canGuarantee) && !taken[m.id] && (!q || m.name.toLowerCase().indexOf(q) >= 0 || m.id.toLowerCase().indexOf(q) >= 0); }).slice(0, 6);
+    var l = mem.list.filter(function(m){ return m.status === 'Active' && (isB ? m.canApply : m.canGuarantee && !apPendingGuarantee(m.name, '')) && !taken[m.id] && (!q || m.name.toLowerCase().indexOf(q) >= 0 || m.id.toLowerCase().indexOf(q) >= 0); }).slice(0, 6);
     el.innerHTML = q.length < 1 ? '' : l.map(function(m){ return '<div class="mem-row" data-mem="lnsel" data-w="' + which + '" data-id="' + esc(m.id) + '"><div class="mem-main"><b>' + esc(m.name) + '</b><span>' + esc(m.id) + '</span></div></div>'; }).join('');
   }
   function lnGive(btn){
@@ -7526,8 +7534,9 @@ var MMAdmin = (function(){
     if(!f.mid){ say(t('lnEMember')); return; }
     if(!tr){ say(t('lnEAmount')); return; }
     var gs = f.gs.filter(Boolean); if(gs.length !== tr.g){ say(t('lnEGuarPick')); return; }
+    var yes = {}, no = gs.filter(function(g){ if(f.yes[g.id]) yes[g.id] = f.yes[g.id]; return !f.yes[g.id]; })[0]; if(no){ say(t('lnEYes', { n:no.name })); return; }
     btn.disabled = true;
-    admCall({ kind:'loanDisburse', memberId:f.mid, amount:f.amount, date:f.date, guarantors:gs.map(function(g){ return g.id; }) }).then(function(res){
+    admCall({ kind:'loanDisburse', rule:2, memberId:f.mid, amount:f.amount, date:f.date, guarantors:gs.map(function(g){ return g.id; }), yes:yes }).then(function(res){
       if(res && res.ok){ admSay(t('lnGiven', { id:res.loanId })); memLoad(true); lnBookLoad(); memSheetClose(); }
       else { btn.disabled = false; say(lnErr(res)); }
     }).catch(function(){ btn.disabled = false; say(t('errNet')); });
@@ -7566,6 +7575,7 @@ var MMAdmin = (function(){
     if(act === 'lnsettlego'){ lnSettleGo(tg); return true; }
     if(act === 'lntier'){ ln.form.amount = Number(tg.getAttribute('data-a')); var tr2 = lnTier(ln.form.amount); ln.form.gs = ln.form.gs.slice(0, tr2.g); lnNewForm(''); return true; }
     if(act === 'lnchgb'){ ln.form.mid = ''; ln.form.mname = ''; ln.form.q = ''; lnNewForm(''); return true; }
+    if(act === 'lnyes'){ ln.form.yes[tg.getAttribute('data-id')] = tg.getAttribute('data-v'); lnNewForm(''); return true; }
     if(act === 'lnchgg'){ var gi = Number(tg.getAttribute('data-i')); ln.form.gs[gi] = null; ln.form.gq[gi] = ''; lnNewForm(''); return true; }
     if(act === 'lnsel'){
       var w = tg.getAttribute('data-w'), mid = tg.getAttribute('data-id'), m = memById(mid); if(!m) return true;
@@ -8294,7 +8304,7 @@ var MMAdmin = (function(){
     memSheetShow(h + '<div class="s6-btns" style="margin-top:12px;"><button type="button" class="ap-btn" data-mem="s6xc">' + esc(t('xcAgain')) + '</button><button type="button" class="ap-btn ghost" data-mem="s6more">' + esc(t('s6Back')) + '</button></div>');
   }
   var st6 = { data:null, key:'' };
-  var BUILD_INFO = { app:'V40.3', date:'01/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
+  var BUILD_INFO = { app:'V40.4', date:'01/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
   function s6VerOpen(){
     mem.kind = 's6form'; var w = getWho() || {}, v = { cache:'', sc:'', gl:null };
     function row(l, x){ return '<div class="adm-act"><span>' + esc(t(l)) + '</span><b>' + esc(x) + '</b></div>'; }
@@ -8475,7 +8485,7 @@ var MMAdmin = (function(){
     var bk = document.getElementById('eligPaneBook'); bk.addEventListener('click', onClick);
     document.getElementById('fpCard').addEventListener('click', onClick);
     document.getElementById('dashCard').addEventListener('click', onClick);
-    ['mmMonBtn', 'mmAppBtn'].forEach(function(i){ document.getElementById(i).addEventListener('click', onClick); });
+    ['mmMonBtn', 'mmAppBtn', 'apList'].forEach(function(i){ document.getElementById(i).addEventListener('click', onClick); });
     bk.addEventListener('input', function(e){ if(e.target.id === 'lnQ'){ ln.q = e.target.value; var rr = document.getElementById('lnRows'); if(rr && ln.book) rr.innerHTML = lnRowsHtml(); } });
     bk.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ var tg2 = e.target.closest ? e.target.closest('.mem-row[data-mem]') : null; if(tg2){ e.preventDefault(); memAct(tg2); } } });
     sh.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ var t3 = e.target; if(t3.getAttribute && t3.getAttribute('data-mem') && t3.getAttribute('role')){ e.preventDefault(); memAct(t3); } } });
@@ -8711,6 +8721,13 @@ var MMAdmin = (function(){
       case 'request-waiting': return t('mmQReqW');
       case 'request-not-accepted': return t('mmQReqN');
       case 'application-gone': pullApps(); return t('mmEGone');
+      case 'old-app': return t('rqEOld');
+      case 'app-decides': pullApps(); return t('rqEApp');
+      case 'in-list': return t('rqEList', { n:r.name || '' });
+      case 'date-this-month': return t('rqEMonth');
+      case 'yes-needed': return t('lnEYes', { n:r.name || '' });
+      case 'money-reserved': return t('rqEKept', { a:memMoney(r.available || 0) });
+      case 'date-before-accepted': return t('rqEBefore', { d:memD(r.from || '') });
       case 'ref-used': return t('mmERef', { n:r.by || '' });
       case 'guarantor-not-agreed': return t('mmQReqG');
       case 'loan-given': return t('mmEGiven');
@@ -8870,6 +8887,7 @@ var MMAdmin = (function(){
   var mm = { home:null, homeAt:0, prof:null, profId:'', counts:null };
   function mmInit(){
     MMAdmin.init({
+      members:function(){ return mem.list || []; },
       get user(){ return (getWho() || {}).u || ''; }, get role(){ return (getWho() || {}).r || ''; },
       call:function(kind, b){ return admCall(Object.assign({ kind:kind }, b), false, null, true); },
       flip:function(what){ document.getElementById(what === 'lang' ? 'langToggle' : 'themeToggle').click(); },
@@ -8892,7 +8910,7 @@ var MMAdmin = (function(){
   }
   function mmButtons(){
     var c = mm.counts || {}, on = !!mm.counts && c.mode !== 'off';
-    [['mmMonBtn', 'claims', 'mmClaims', c.claims || 0], ['mmAppBtn', 'requests', 'mmRequests', (c.ready || 0) + (c.waiting || 0)]].forEach(function(x){
+    [['mmMonBtn', 'claims', 'mmClaims', c.claims || 0], ['mmAppBtn', 'requests', 'mmRequests', Math.max(c.ready || 0, c.accepted || 0) + (c.waiting || 0)]].forEach(function(x){
       var el = document.getElementById(x[0]); el.hidden = !(on || x[3]); el.innerHTML = '<i class="s6-dot"></i><span>' + esc(t(x[2])) + '</span><b>' + (x[3] || '\u2713') + '</b>'; el.classList.toggle('ok', !x[3]);
     });
   }

@@ -150,6 +150,9 @@
 .mm .fld:last-child{margin-bottom:4px}
 .mm .fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
 .mm .in{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:17px;font-weight:600;background:var(--card);color:var(--ink);min-width:0;-webkit-appearance:none;appearance:none}
+.mm .dob3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1.15fr);gap:8px}
+.mm .dob3 .fld{margin:0 0 6px}
+.mm .sel{padding:0 6px 0 10px;-webkit-appearance:auto;appearance:auto}
 .mm textarea.in{padding:10px 12px;font-size:15px;line-height:1.4;font-weight:500;resize:vertical;display:block}
 .mm .in::placeholder{color:var(--mute);opacity:1;font-weight:500}
 .mm .in.wrong{border-color:var(--od)}
@@ -319,7 +322,7 @@ var MMUI = (function(){
     x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Foundation', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
     x.textAlign = 'center'; x.fillStyle = '#14323A'; if(o.title){ fit(o.title, 38, 700, 820); x.fillText(o.title, W / 2, y); y += 40; } if(o.big){ x.font = f(76, 700); x.fillText(o.big, W / 2, y + 45); y += 105; }
     (o.sub || []).forEach(function(t){ x.fillStyle = '#4A6670'; fit(t, 30, 500, 840); x.fillText(t, W / 2, y + 12); y += 46; }); if(o.qr){ MMQR.draw(x, o.qr, W / 2 - 330, y + 5, 660); y += 690; }
-    (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
+    (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32, 770 - w0); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
     if(o.foot){ x.textAlign = 'center'; x.fillStyle = '#7A4E10'; fit(o.foot, 32, 700, 840); x.fillText(o.foot, W / 2, y + 42); }
     return new Promise(function(ok){ c.toBlob(ok, 'image/png'); });
   };
