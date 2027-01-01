@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WITH US">
-<title>WITH US Society</title>
+<title>WITH US Foundation</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,6 +91,7 @@
 .mm .kv:last-child{border-bottom:0}
 .mm .kv span{color:var(--mute)}
 .mm .kv b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.mm .kv b.nw{white-space:nowrap;flex:none}
 .mm .kv small{display:block;font-size:13px}
 .mm .kv b.ok{color:var(--paid)}
 .mm .kv b.no{color:var(--od)}
@@ -126,7 +127,8 @@
 .mm .payb .btn{min-height:52px;font-size:16.5px;margin:0}
 .mm .app{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 14px;margin-bottom:8px;text-align:left;font-size:15px;font-weight:600}
 .mm .app small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
-.mm .app .go{margin-left:auto;color:var(--mute);width:20px;height:20px;flex:none}
+.mm .go{margin-left:auto;color:var(--mute);width:20px;height:20px;flex:none}
+.mm .app[aria-expanded=true] .go{transform:rotate(90deg)}
 .mm .opt{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:9px 12px;margin-bottom:8px;font-size:15px;line-height:1.35}
 .mm .opt.on{border-color:var(--btn);background:var(--pill)}
 .mm .opt>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
@@ -179,11 +181,12 @@
 .mm .amt-lg{font-size:28px;font-weight:700;margin:4px 0}
 .mm .stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .mm .stack .btn{margin:0 !important}
-.mm .hero{background:var(--hdr);color:#fff;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 24px;flex:none}
-.mm .hero img{width:76px;height:76px;border-radius:50%;background:#fff;margin:4px auto 8px;display:block}
-.mm .hero h1{font-size:26px;margin:0;line-height:1.2}
-.mm .hero p{margin:2px 0 0;font-size:14.5px}
-.mm .hero .hacts{justify-content:flex-end}
+.mm .hero{background:var(--hdr);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mm .hero img{width:44px;height:44px;border-radius:50%;background:#fff;flex:none}
+.mm .hero .hname{flex:1 1 130px;min-width:0}
+.mm .hero h1{font-size:17px;font-weight:700;margin:0;line-height:1.25}
+.mm .hero p{margin:0;font-size:12.5px;line-height:1.3}
+.mm .hero .hacts{flex:none;margin-left:auto}
 .mm .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .mm .av{width:52px;height:52px;border-radius:50%;background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
 .mm .ph b{font-size:18px;display:block;line-height:1.3}
@@ -240,10 +243,21 @@ html.mm-open{overflow:hidden}
 #mmProf{margin:8px 0}
 #mmProf:empty{display:none}
 #mmHomeSlot:empty,#mmProfSlot:empty{display:none}
+.mm .nx{margin:0 0 6px;padding:2px 0 8px 32px;border-bottom:1px solid var(--line)}
+.mm .nx p{margin:0 0 6px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.mm .nx .btn{min-height:44px;margin:0}
+.mm .ck:has(+.nx){border-bottom:0}
+.mm .rules{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.mm .rules h2{font-size:19px;line-height:1.35;margin:0 0 10px}
+.mm .rules h3{font-size:16.5px;line-height:1.4;margin:18px 0 6px}
+.mm .rules h4{font-size:15px;margin:12px 0 4px}
+.mm .rules p{margin:0 0 9px}
+.mm .rules ul{margin:0 0 9px}
+.mm details summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--outline)}
 </style>
 </head>
 <body><div id="app" class="mm"></div>
-<noscript>WITH US Society needs JavaScript.</noscript>
+<noscript>WITH US Foundation needs JavaScript.</noscript>
 <script>/* Small helpers for all member-module screens. Everything that comes from the server or a file goes through esc(). */
 var MMUI = (function(){
   var P = {
@@ -269,7 +283,7 @@ var MMUI = (function(){
   var att = function(a, v){ return (a ? ' data-a="' + a + '"' : '') + (v !== undefined && v !== null ? ' data-v="' + U.esc(v) + '"' : ''); };
   U.btn = function(t, a, c, v, more){ return '<button type="button" class="btn ' + (c || 'solid') + '"' + att(a, v) + (more ? ' ' + more : '') + '>' + t + '</button>'; };
   U.ib = function(k, l, a){ return '<button type="button" class="icon-btn" aria-label="' + l + '"' + att(a) + '>' + U.svg(k) + '</button>'; };
-  U.kv = function(a, b, c){ return '<div class="kv"><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>'; };
+  U.kv = function(a, b, c){ c = (c || '') + (/^[\d\/₹,.-]{1,12}$/.test(b) ? ' nw' : ''); return '<div class="kv"><span>' + a + '</span><b' + (c ? ' class="' + c.trim() + '"' : '') + '>' + b + '</b></div>'; };
   U.pill = function(t, c){ return '<span class="pill ' + (c || '') + '">' + t + '</span>'; };
   U.note = function(h, t, c){ return '<div class="note ' + (c || '') + '">' + (h ? '<b class="h">' + h + '</b>' : '') + (t || '') + '</div>'; };
   U.card = function(h, c){ return '<div class="card ' + (c || '') + '">' + h + '</div>'; };
@@ -289,6 +303,12 @@ var MMUI = (function(){
     var out = '', at = 0; String(s || '').replace(/https?:\/\/[^\s<>"'`]+/gi, function(x, i){ var u = x.replace(/[.,;:!?)\]}]+$/, ''); out += U.esc(s.slice(at, i)); at = i + u.length; out += '<a href="' + U.esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + U.esc(u) + '</a>'; return x; });
     return '<div class="typed">' + out + U.esc(String(s || '').slice(at)) + '</div>';
   };
+  // The rules of the society, with their light marks: # heading, - list, **bold**. Everything else is plain text.
+  U.rules = function(s){
+    var h = '', li = false, b = function(x){ return U.esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }, end = function(){ if(li) h += '</ul>'; li = false; };
+    String(s || '').split('\n').forEach(function(x){ var l = x.trim(), m; if((m = /^(#{1,3})\s+(.+)$/.exec(l))){ end(); var n = Math.min(4, m[1].length + 1); h += '<h' + n + '>' + b(m[2]) + '</h' + n + '>'; } else if((m = /^[-\u2022]\s+(.+)$/.exec(l))){ if(!li){ h += '<ul class="pl">'; li = true; } h += '<li>' + b(m[1]) + '</li>'; } else { end(); if(l) h += '<p>' + b(l) + '</p>'; } });
+    end(); return '<div class="rules">' + h + '</div>';
+  };
   // A notice as the members see it. pic: '' none, 'load', 'fail', or the picture itself
   U.notice = function(p, pic, words){ return '<h2 class="ptitle">' + U.esc(p.title) + '</h2>' + (pic === 'load' ? U.load(words.wait) : pic === 'fail' ? '<p class="err">' + words.fail + '</p>' : pic ? '<img class="full" alt="' + words.alt + '" src="' + pic + '">' : '') + U.typed(p.text); };
   U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
@@ -296,7 +316,7 @@ var MMUI = (function(){
   U.picture = function(o){
     var W = 900, c = document.createElement('canvas'), x = c.getContext('2d'), f = function(s, w){ return (w || 500) + ' ' + s + "px Mukta,'Noto Sans Devanagari',sans-serif"; }, H = 190 + (o.qr ? 700 : 0) + (o.big ? 110 : 0) + (o.sub || []).length * 46 + (o.rows || []).length * 70 + (o.foot ? 90 : 30); c.width = W; c.height = H;
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#0F5C63'; x.fillRect(0, 0, W, 120); if(o.logo){ x.save(); x.beginPath(); x.arc(75, 60, 40, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip(); try{ x.drawImage(o.logo, 35, 20, 80, 80); }catch(e){} x.restore(); }
-    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Society', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
+    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Foundation', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
     x.textAlign = 'center'; x.fillStyle = '#14323A'; if(o.title){ fit(o.title, 38, 700, 820); x.fillText(o.title, W / 2, y); y += 40; } if(o.big){ x.font = f(76, 700); x.fillText(o.big, W / 2, y + 45); y += 105; }
     (o.sub || []).forEach(function(t){ x.fillStyle = '#4A6670'; fit(t, 30, 500, 840); x.fillText(t, W / 2, y + 12); y += 46; }); if(o.qr){ MMQR.draw(x, o.qr, W / 2 - 330, y + 5, 660); y += 690; }
     (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
@@ -318,6 +338,7 @@ var MMUI = (function(){
 
 /* Every text of the opening page: [English, Marathi]. Words that a phone shows in English stay in English. */
 var OW = {
+ name:['WITH US Foundation','WITH US फाउंडेशन'],
  theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], back:['Back','मागे'], show:['Show','दाखवा'], hide:['Hide','लपवा'],
  sub:['Savings and loans, together','बचत आणि कर्ज, सगळे मिळून'], in:['Sign in','साइन इन करा'], who:['Mobile number or username','मोबाईल क्रमांक किंवा युजरनेम'], pin:['6-digit PIN','6 अंकी PIN'], pass:['Password','पासवर्ड'], keep:['Remember me on this phone','या फोनवर मला लक्षात ठेवा'], busy:['Signing in…','साइन इन होत आहे…'],
  fPin:['I forgot my PIN','मी PIN विसरलो'], fPass:['I forgot my password','मी पासवर्ड विसरलो'], first:['First time?','पहिल्यांदा येत आहात?'], firstD:['Use the 6-digit PIN that an admin gave you. No PIN yet? Ask an admin.','ॲडमिनने दिलेला 6 अंकी PIN वापरा. PIN नाही? ॲडमिनला विचारा.'], adm:['Admins','ॲडमिनसाठी'], admD:['To see your own savings, sign in with your mobile number and PIN.','स्वतःची बचत पाहण्यासाठी तुमचा मोबाईल क्रमांक आणि PIN वापरा.'],
@@ -338,7 +359,7 @@ var OW = {
 /* The one opening page: sign-in for members and admins, PIN help, and how to put the app on the phone. */
 (function(){
   var U = MMUI, t = U.words(OW), btn = U.btn, note = U.note, root = document.getElementById('app'), API = window.MM_API || 'https://script.google.com/macros/s/AKfycbw4lpRg6Yk42Etzge9b6b3hZjdpAuBw_qEbzjdT2jDiXOi7mSYVJt9K1-lAxNqfkKx2/exec', q = new URLSearchParams(location.search), LS = window.localStorage;
-  var get = function(k){ try{ return LS.getItem(k); }catch(e){ return null; } }, js = function(k){ try{ return JSON.parse(get(k) || 'null'); }catch(e){ return null; } }, B = function(s){ return '<b>' + s + '</b>'; }, SITE = 'husenmiyanbobade.github.io/with-us-society';
+  var get = function(k){ try{ return LS.getItem(k); }catch(e){ return null; } }, js = function(k){ try{ return JSON.parse(get(k) || 'null'); }catch(e){ return null; } }, B = function(s){ return '<b>' + s + '</b>'; }, SITE = 'husenmiyanbobade.github.io/with-us-foundation';
   var mem = js('mmSession'), adm = false; try{ adm = !!(LS.getItem('withusSession') || sessionStorage.getItem('withusSession')); }catch(e){}
   var last = get('withusLast'), as = q.get('as') || '';
   // Signed in already: straight on, to the side that was used last. An older admin phone has a session but no "last" mark.
@@ -351,7 +372,7 @@ var OW = {
   if(q.get('install')) S.v = ph === 'iPhone' ? 'ios' : ph === 'Android' ? 'get' : 'pc';
   try{ history.replaceState(null, '', location.pathname); }catch(e){}
   var isAdm = function(){ return S.who ? !/^[\d+\s\-]*$/.test(S.who) : as === 'admin'; }, mob = function(){ return S.who.replace(/\D/g, '').replace(/^(?:0|91)(?=\d{10}$)/, ''); };
-  function top(big, title){ var a = '<div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div>'; return big ? '<div class="hero">' + a + '<img src="logo-128.png" alt="WITH US logo"><h1>WITH US Society</h1><p>' + t('sub') + '</p></div>' : '<header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span>' + a + '</div><div class="backrow">' + U.ib('back', t('back'), 'home') + '<h1 class="b-title">' + title + '</h1></div></header>'; }
+  function top(big, title){ var a = '<div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div>'; return big ? '<div class="hero"><img src="logo-128.png" alt="WITH US logo"><div class="hname"><h1>' + t('name') + '</h1><p>' + t('sub') + '</p></div>' + a + '</div>' : '<header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span>' + a + '</div><div class="backrow">' + U.ib('back', t('back'), 'home') + '<h1 class="b-title">' + title + '</h1></div></header>'; }
   var li = function(a){ return '<ol class="steps">' + a.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'; }, shot = function(h){ return '<div class="shot">' + h + '</div>'; }, ico = '<span style="display:flex;gap:10px;align-items:center"><img src="icon-192.png" alt=""><span><b>WITH US</b><br><small style="color:var(--mute);font-size:13px">' + SITE.split('/')[0] + '</small></span></span>';
   var apkBtn = function(k, c){ return '<a class="btn ' + c + '" href="WITH-US.apk" download="WITH-US.apk" data-a="dl">' + t(k) + '</a>'; }, choice = function(b, k){ return '<div class="card">' + b + '<p class="mut" style="margin-top:8px;font-size:14.5px">' + t(k) + '</p></div>'; };
   var V = {

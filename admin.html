@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WITH US">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>WITH US Society Register</title>
+<title>WITH US Foundation</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1118,6 +1118,7 @@ function loadXlsx(cb, fail){
 .mm .kv:last-child{border-bottom:0}
 .mm .kv span{color:var(--mute)}
 .mm .kv b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.mm .kv b.nw{white-space:nowrap;flex:none}
 .mm .kv small{display:block;font-size:13px}
 .mm .kv b.ok{color:var(--paid)}
 .mm .kv b.no{color:var(--od)}
@@ -1153,7 +1154,8 @@ function loadXlsx(cb, fail){
 .mm .payb .btn{min-height:52px;font-size:16.5px;margin:0}
 .mm .app{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 14px;margin-bottom:8px;text-align:left;font-size:15px;font-weight:600}
 .mm .app small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
-.mm .app .go{margin-left:auto;color:var(--mute);width:20px;height:20px;flex:none}
+.mm .go{margin-left:auto;color:var(--mute);width:20px;height:20px;flex:none}
+.mm .app[aria-expanded=true] .go{transform:rotate(90deg)}
 .mm .opt{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:9px 12px;margin-bottom:8px;font-size:15px;line-height:1.35}
 .mm .opt.on{border-color:var(--btn);background:var(--pill)}
 .mm .opt>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
@@ -1206,11 +1208,12 @@ function loadXlsx(cb, fail){
 .mm .amt-lg{font-size:28px;font-weight:700;margin:4px 0}
 .mm .stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .mm .stack .btn{margin:0 !important}
-.mm .hero{background:var(--hdr);color:#fff;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 24px;flex:none}
-.mm .hero img{width:76px;height:76px;border-radius:50%;background:#fff;margin:4px auto 8px;display:block}
-.mm .hero h1{font-size:26px;margin:0;line-height:1.2}
-.mm .hero p{margin:2px 0 0;font-size:14.5px}
-.mm .hero .hacts{justify-content:flex-end}
+.mm .hero{background:var(--hdr);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mm .hero img{width:44px;height:44px;border-radius:50%;background:#fff;flex:none}
+.mm .hero .hname{flex:1 1 130px;min-width:0}
+.mm .hero h1{font-size:17px;font-weight:700;margin:0;line-height:1.25}
+.mm .hero p{margin:0;font-size:12.5px;line-height:1.3}
+.mm .hero .hacts{flex:none;margin-left:auto}
 .mm .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .mm .av{width:52px;height:52px;border-radius:50%;background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
 .mm .ph b{font-size:18px;display:block;line-height:1.3}
@@ -1267,6 +1270,17 @@ html.mm-open{overflow:hidden}
 #mmProf{margin:8px 0}
 #mmProf:empty{display:none}
 #mmHomeSlot:empty,#mmProfSlot:empty{display:none}
+.mm .nx{margin:0 0 6px;padding:2px 0 8px 32px;border-bottom:1px solid var(--line)}
+.mm .nx p{margin:0 0 6px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.mm .nx .btn{min-height:44px;margin:0}
+.mm .ck:has(+.nx){border-bottom:0}
+.mm .rules{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.mm .rules h2{font-size:19px;line-height:1.35;margin:0 0 10px}
+.mm .rules h3{font-size:16.5px;line-height:1.4;margin:18px 0 6px}
+.mm .rules h4{font-size:15px;margin:12px 0 4px}
+.mm .rules p{margin:0 0 9px}
+.mm .rules ul{margin:0 0 9px}
+.mm details summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--outline)}
 </style>
 </head>
 <body>
@@ -1275,7 +1289,7 @@ html.mm-open{overflow:hidden}
     <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle class="sp-ring" cx="75" cy="75" r="64" fill="none" stroke="#C9A65A" stroke-width="2.5" stroke-linecap="round"/></svg>
     <img class="sp-logo" id="spLogo" alt="">
   </div>
-  <div class="sp-txt"><span class="sp-word">WITH US</span><div class="sp-line"></div><span class="sp-sub">SOCIETY REGISTER</span></div>
+  <div class="sp-txt"><span class="sp-word">WITH US</span><div class="sp-line"></div><span class="sp-sub">FOUNDATION</span></div>
 </div>
 
 <header class="band" id="appHeader">
@@ -1693,7 +1707,7 @@ var MMUI = (function(){
   var att = function(a, v){ return (a ? ' data-a="' + a + '"' : '') + (v !== undefined && v !== null ? ' data-v="' + U.esc(v) + '"' : ''); };
   U.btn = function(t, a, c, v, more){ return '<button type="button" class="btn ' + (c || 'solid') + '"' + att(a, v) + (more ? ' ' + more : '') + '>' + t + '</button>'; };
   U.ib = function(k, l, a){ return '<button type="button" class="icon-btn" aria-label="' + l + '"' + att(a) + '>' + U.svg(k) + '</button>'; };
-  U.kv = function(a, b, c){ return '<div class="kv"><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>'; };
+  U.kv = function(a, b, c){ c = (c || '') + (/^[\d\/₹,.-]{1,12}$/.test(b) ? ' nw' : ''); return '<div class="kv"><span>' + a + '</span><b' + (c ? ' class="' + c.trim() + '"' : '') + '>' + b + '</b></div>'; };
   U.pill = function(t, c){ return '<span class="pill ' + (c || '') + '">' + t + '</span>'; };
   U.note = function(h, t, c){ return '<div class="note ' + (c || '') + '">' + (h ? '<b class="h">' + h + '</b>' : '') + (t || '') + '</div>'; };
   U.card = function(h, c){ return '<div class="card ' + (c || '') + '">' + h + '</div>'; };
@@ -1713,6 +1727,12 @@ var MMUI = (function(){
     var out = '', at = 0; String(s || '').replace(/https?:\/\/[^\s<>"'`]+/gi, function(x, i){ var u = x.replace(/[.,;:!?)\]}]+$/, ''); out += U.esc(s.slice(at, i)); at = i + u.length; out += '<a href="' + U.esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + U.esc(u) + '</a>'; return x; });
     return '<div class="typed">' + out + U.esc(String(s || '').slice(at)) + '</div>';
   };
+  // The rules of the society, with their light marks: # heading, - list, **bold**. Everything else is plain text.
+  U.rules = function(s){
+    var h = '', li = false, b = function(x){ return U.esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }, end = function(){ if(li) h += '</ul>'; li = false; };
+    String(s || '').split('\n').forEach(function(x){ var l = x.trim(), m; if((m = /^(#{1,3})\s+(.+)$/.exec(l))){ end(); var n = Math.min(4, m[1].length + 1); h += '<h' + n + '>' + b(m[2]) + '</h' + n + '>'; } else if((m = /^[-\u2022]\s+(.+)$/.exec(l))){ if(!li){ h += '<ul class="pl">'; li = true; } h += '<li>' + b(m[1]) + '</li>'; } else { end(); if(l) h += '<p>' + b(l) + '</p>'; } });
+    end(); return '<div class="rules">' + h + '</div>';
+  };
   // A notice as the members see it. pic: '' none, 'load', 'fail', or the picture itself
   U.notice = function(p, pic, words){ return '<h2 class="ptitle">' + U.esc(p.title) + '</h2>' + (pic === 'load' ? U.load(words.wait) : pic === 'fail' ? '<p class="err">' + words.fail + '</p>' : pic ? '<img class="full" alt="' + words.alt + '" src="' + pic + '">' : '') + U.typed(p.text); };
   U.wa = function(text, mobile){ return 'https://wa.me/' + (mobile ? '91' + String(mobile).replace(/\D/g, '').slice(-10) : '') + '?text=' + encodeURIComponent(text); };
@@ -1720,7 +1740,7 @@ var MMUI = (function(){
   U.picture = function(o){
     var W = 900, c = document.createElement('canvas'), x = c.getContext('2d'), f = function(s, w){ return (w || 500) + ' ' + s + "px Mukta,'Noto Sans Devanagari',sans-serif"; }, H = 190 + (o.qr ? 700 : 0) + (o.big ? 110 : 0) + (o.sub || []).length * 46 + (o.rows || []).length * 70 + (o.foot ? 90 : 30); c.width = W; c.height = H;
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#0F5C63'; x.fillRect(0, 0, W, 120); if(o.logo){ x.save(); x.beginPath(); x.arc(75, 60, 40, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip(); try{ x.drawImage(o.logo, 35, 20, 80, 80); }catch(e){} x.restore(); }
-    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Society', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
+    x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.textAlign = 'left'; x.font = f(40, 700); x.fillText('WITH US Foundation', 135, 62); var y = 165, fit = function(t, s, w, max){ do{ x.font = f(s, w); s -= 2; } while(x.measureText(t).width > max && s > 16); };
     x.textAlign = 'center'; x.fillStyle = '#14323A'; if(o.title){ fit(o.title, 38, 700, 820); x.fillText(o.title, W / 2, y); y += 40; } if(o.big){ x.font = f(76, 700); x.fillText(o.big, W / 2, y + 45); y += 105; }
     (o.sub || []).forEach(function(t){ x.fillStyle = '#4A6670'; fit(t, 30, 500, 840); x.fillText(t, W / 2, y + 12); y += 46; }); if(o.qr){ MMQR.draw(x, o.qr, W / 2 - 330, y + 5, 660); y += 690; }
     (o.rows || []).forEach(function(r){ x.textAlign = 'left'; x.fillStyle = '#4A6670'; x.font = f(30); x.fillText(r[0], 50, y + 32); var w0 = x.measureText(r[0]).width; x.textAlign = 'right'; x.fillStyle = '#14323A'; fit(r[1], 32, 700, 770 - w0); x.fillText(r[1], W - 50, y + 32); x.fillStyle = '#D9E6E7'; x.fillRect(50, y + 66, W - 100, 2); y += 70; });
@@ -1927,6 +1947,14 @@ var MMPhone = (function(){
     if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'old';
     return Notification.permission === 'denied' ? 'blocked' : 'ready';
   };
+  // What was chosen on this phone: 'on', 'off', or the time of "Not now". Signing out keeps it: a new sign-in must not ask again.
+  var WAIT = 30 * 864e5, mark = function(role, v){ var k = 'mmAsk_' + role; try{ if(v) LS.setItem(k, v); return LS.getItem(k) || ''; }catch(e){ return v || ''; } };
+  P.later = function(role){ mark(role, String(Date.now())); };
+  // Whether the app may ask by itself. Never where the phone allows messages already: P.sync then registers it again without a question.
+  P.ask = function(role, n){
+    var s = P.state(), m = mark(role); if(!n || !n.key || m === 'off' || (s !== 'ready' && s !== 'ios') || (s === 'ios' && n.apple)) return false;
+    return /^\d+$/.test(m) ? Date.now() - m > WAIT : s === 'ios' || Notification.permission !== 'granted';
+  };
   function subscribe(key){
     return worker().then(function(reg){ return reg.pushManager.getSubscription().then(function(s){
       var k = s && s.options && s.options.applicationServerKey; if(s && (!k || b64(k) === key)) return s;
@@ -1934,15 +1962,21 @@ var MMPhone = (function(){
     }); });
   }
   // what the server knows about this phone; when it differs, it is sent again
-  function tell(role, key, call, who, quiet){
-    return subscribe(key).then(function(s){ var j = s.toJSON(), sig = [who.slice(-12), U.lang, j.endpoint.slice(-24)].join('|'); if(quiet && flag(role) === sig) return { ok:true };
+  function tell(role, key, call, who, quiet, known){
+    return subscribe(key).then(function(s){ var j = s.toJSON(), sig = [who.slice(-12), U.lang, j.endpoint.slice(-24)].join('|'); if(quiet && known && flag(role) === sig) return { ok:true };
       return call({ sub:{ endpoint:j.endpoint, keys:j.keys }, lang:U.lang, quiet:!!quiet }).then(function(r){ if(r.ok) flag(role, sig); return r; }); });
   }
   // Only after a tap: the phone's own question comes first, before anything else is waited for.
   P.on = function(role, key, call, who){
-    return Promise.resolve(Notification.requestPermission()).then(function(p){ if(p !== 'granted') return { ok:false, error:p === 'denied' ? 'blocked' : 'not-allowed' }; return tell(role, key, call, who, false); }).catch(function(){ return { ok:false, error:'phone' }; });
+    return Promise.resolve(Notification.requestPermission()).then(function(p){ if(p !== 'granted'){ if(p !== 'denied') P.later(role); return { ok:false, error:p === 'denied' ? 'blocked' : 'not-allowed' }; } mark(role, 'on'); return tell(role, key, call, who, false); }).catch(function(){ return { ok:false, error:'phone' }; });
   };
-  P.sync = function(role, key, call, who){ if(!flag(role) || !key || P.state() !== 'ready' || Notification.permission !== 'granted') return Promise.resolve(); return tell(role, key, call, who, true).catch(function(){}); };
+  // n: the answer of the server. The phone allows messages, but the server or the phone has lost the registration: it is made again silently.
+  P.lost = function(role, n){ var m = mark(role); return !!n && !!n.key && (!m || m === 'on') && P.state() === 'ready' && Notification.permission === 'granted' && !(n.on && flag(role)); };
+  P.sync = function(role, n, call, who){
+    var m = mark(role); if(!n.key || (m && m !== 'on') || P.state() !== 'ready' || Notification.permission !== 'granted') return Promise.resolve(false);
+    return tell(role, n.key, call, who, true, n.on).then(function(r){ return !!r.ok; }).catch(function(){ return false; });
+  };
+  P.off = function(role){ mark(role, 'off'); return P.leave(role, true); };
   // Signing out. The server has forgotten the phone already; without an answer from it, the phone itself stops taking messages.
   P.leave = function(role, answered){
     var other = flag(role === 'admin' ? 'member' : 'admin'), had = flag(role); flag(role, ''); if(!had || (other && answered) || !('serviceWorker' in navigator)) return Promise.resolve();
@@ -1960,6 +1994,9 @@ var MMPhone = (function(){
       URL.revokeObjectURL(u); if(d.indexOf('data:image/jpeg') !== 0 || d.length < 200 || d.length >= 1100000) bad(new Error('type')); else ok(d);
     }; im.src = u;
   }); };
+  // V40.2 kept "Not now" without its day, and for a member under his number
+  (function(){ try{ if(!mark('admin') && LS.getItem('mmTellLater')) mark('admin', flag('admin') ? 'on' : String(Date.now())); LS.removeItem('mmTellLater');
+    if(!mark('member')) Object.keys(LS).forEach(function(k){ if(k.indexOf('mmSeen_') === 0 && (JSON.parse(LS.getItem(k)) || {}).tell) mark('member', flag('member') ? 'on' : String(Date.now())); }); }catch(e){} })();
   return P;
 })();
 
@@ -1979,7 +2016,7 @@ var MWA = {
  'w-no-ref':['No reference','संदर्भ नाही'], 'w-bank-amount':['The bank shows {a}, not the reported amount. The bank’s amount will be recorded.','बँकेत {a} दिसते, कळवलेली रक्कम नाही. बँकेची रक्कम नोंदवली जाईल.'], 'w-other-account':['The money arrived in the other account.','पैसे दुसऱ्या खात्यात आले.'], 'w-note-other':['The note in the bank names something else: {n}. Please check.','बँकेतील टीप वेगळे सांगते: {n}. कृपया तपासा.'], 'w-ref-recorded':['This reference is already used by another entry.','हा संदर्भ क्रमांक आधीच दुसऱ्या नोंदीत आहे.'], 'w-ref-twice':['Two reports have the same reference.','दोन पेमेंटमध्ये एकच संदर्भ क्रमांक आहे.'], 'w-sent-back':['The same amount went out again with this reference. The payment may have been returned.','याच संदर्भाने तेवढीच रक्कम परत गेली आहे. पेमेंट परत झाले असू शकते.'], 'w-several':['More than one bank line has this reference. Choose the right one.','एकापेक्षा जास्त बँक नोंदींत हा संदर्भ आहे. योग्य नोंद निवडा.'], 'w-not-found':['This reference is not in the statement.','हा संदर्भ क्रमांक स्टेटमेंटमध्ये नाही.'], 'w-statement-old':['The statement is not complete for {d} yet. Load one downloaded after that day.','स्टेटमेंटमध्ये {d} चा पूर्ण दिवस अजून नाही. त्या दिवसानंतर घेतलेले स्टेटमेंट घ्या.'], 'w-statement-none':['No statement is loaded. Compare it with the bank yourself.','स्टेटमेंट घेतलेले नाही. बँकेशी स्वतः तुलना करा.'], 'w-statement-starts-later':['The statement starts after {d}. Load an earlier one.','स्टेटमेंट {d} नंतर सुरू होते. आधीचे घ्या.'], 'w-loan-same':['This loan already has a payment of this amount on this date: {r}. Is it the same one?','या कर्जात याच रकमेचा आणि तारखेचा भरणा आधीच आहे: {r}. तो हाच आहे का?'], 'w-loan-closed':['This loan is already closed.','हे कर्ज आधीच बंद आहे.'], 'w-too-much':['This is more than what is left of the loan.','ही रक्कम बाकी कर्जापेक्षा जास्त आहे.'], 'w-amount-differs':['Reported {a}, but these months and penalties come to {b}.','{a} कळवले, पण या महिन्यांची आणि दंडाची रक्कम {b} होते.'], 'w-already-paid':['A month in this report is already recorded: {r}.','यातील महिना आधीच नोंदवला आहे: {r}.'], 'w-penalty-changed':['The penalty is no longer the same.','दंडाची रक्कम आता बदलली आहे.'], 'w-duplicate':['Another report has the same member, amount and date.','याच सदस्याचे, रकमेचे आणि तारखेचे दुसरे पेमेंट कळवले आहे.'], 'w-month-closed':['The month of this payment is closed.','या पेमेंटचा महिना बंद आहे.'],
  pMiss:['Statement missing','स्टेटमेंट नाही'], pMissB:['Load that statement','ते स्टेटमेंट घ्या'], pChk:['Check','तपासा'], opt:['These bank lines have the same amount. Choose one, or none.','या बँक नोंदींची रक्कम तीच आहे. एक निवडा, किंवा काहीही नको.'], seen:['I found it in the bank myself','मी स्वतः बँकेत पाहिले'], seenD:['Then type what the bank shows','मग बँकेत दिसते ते टाका'], bkD:['Date in the bank','बँकेतील तारीख'], bkA:['Amount in the bank','बँकेतील रक्कम'], bkR:['Reference in the bank','बँकेतील संदर्भ क्रमांक'], eDate:['Type the date that the bank shows, not later than today.','बँकेतील तारीख टाका, आजच्या नंतरची नको.'], eAmt:['Type the amount that the bank shows.','बँकेतील रक्कम टाका.'], pick:['Choose the bank line first, or tap “I found it in the bank myself”.','आधी बँक नोंद निवडा, किंवा “मी स्वतः बँकेत पाहिले” दाबा.'],
  xT:['Money nobody reported','कोणीही न कळवलेले पैसे'], xS:['Lines in the bank: {n}, {a}','बँकेतील नोंदी: {n}, {a}'], xD:['These payments are in the bank, but no member has reported them. Ask the member, or record them by hand under Monthly or Loans.','ही पेमेंट बँकेत आहेत, पण कोणत्याही सदस्याने कळवलेली नाहीत. सदस्याला विचारा, किंवा “मासिक” किंवा “कर्ज” मध्ये स्वतः नोंदवा.'], xM:['The note names {n}','टीपेत {n} आहे'], xOwn:['Between own accounts','स्वतःच्या खात्यांमध्ये'],
- dDec:['Decided by','निर्णय'], dT:['Last decisions','शेवटचे निर्णय'], dC:['Confirmed','मंजूर'], dR:['Rejected','नाकारले'], undo:['Undo','मागे घ्या'], undoQ:['Undo this confirmation?','ही मंजुरी मागे घ्यायची?'], undoD:['The receipts {r} become void, and the report waits again.','पावत्या {r} रद्द होतील आणि पेमेंट पुन्हा प्रतीक्षेत जाईल.'], undone:['Undone. The report waits again.','मागे घेतले. पेमेंट पुन्हा प्रतीक्षेत आहे.'], eUndo:['Only the admin who confirmed it can undo it, within 2 minutes. After that only admin1 can.','मंजूर करणारा ॲडमिनच 2 मिनिटांत ते मागे घेऊ शकतो. त्यानंतर फक्त admin1.'],
+ dDec:['Decided by','निर्णय'], dT:['Last decisions','शेवटचे निर्णय'], dC:['Confirmed','मंजूर'], dR:['Rejected','नाकारले'], undo:['Undo','मागे घ्या'], undoQ:['Undo this confirmation?','ही मंजुरी मागे घ्यायची?'], undoD:['The receipts {r} are cancelled, and the report waits again.','पावत्या {r} रद्द होतील आणि पेमेंट पुन्हा प्रतीक्षेत जाईल.'], undone:['Undone. The report waits again.','मागे घेतले. पेमेंट पुन्हा प्रतीक्षेत आहे.'], eUndo:['Only the admin who confirmed it can undo it, within 2 minutes. After that only admin1 can.','मंजूर करणारा ॲडमिनच 2 मिनिटांत ते मागे घेऊ शकतो. त्यानंतर फक्त admin1.'],
  nT:['Payments confirmed','पेमेंट मंजूर झाली'], nH:['{n} payments confirmed · {a}','{n} पेमेंट मंजूर · {a}'], nH1:['1 payment confirmed · {a}','1 पेमेंट मंजूर · {a}'], nD:['Receipts are ready, and each member can see his own.','पावत्या तयार आहेत, आणि प्रत्येक सदस्याला त्याची दिसते.'], nR:['Receipt','पावती'], nDep:['Deposit now','आता ठेव'], nBad:['{n} could not be confirmed','{n} मंजूर करता आले नाही'], nBadD:['Nothing was recorded for these. They stay in the list.','यांच्यासाठी काहीही नोंदवले नाही. ती यादीत राहतील.'], nLeft:['Still to check: {n}, {a}.','अजून तपासायची पेमेंट: {n}, {a}.'], nNo:['Everything is done.','सर्व झाले.'], nBack:['Back to the list','यादीकडे परत'], nRest:['{a} was left over and is not recorded. Settle it with the member.','{a} शिल्लक राहिले आणि नोंदवलेले नाही. सदस्याशी बोलून ते मिटवा.'],
  'e-already-paid':['The month is already recorded.','महिना आधीच नोंदवला आहे.'], 'e-left-over':['Money is left over.','रक्कम शिल्लक राहते.'], 'e-ref-used':['This reference is already used by {n}.','हा संदर्भ क्रमांक {n} मध्ये आधीच आहे.'], 'e-month-closed':['{m} is closed. Reopen the month first, or use Undo there.','{m} बंद आहे. आधी तो महिना उघडा.'], 'e-nothing-to-record':['Nothing is due for this amount.','या रकमेसाठी काहीही बाकी नाही.'], 'e-save-incomplete':['The save stopped here. Confirm it once more.','जतन इथे थांबले. पुन्हा एकदा मंजूर करा.'], 'e-member-exited':['This member has left the society.','या सदस्याने सोसायटी सोडली आहे.'], 'e-over':['This is more than what is left of the loan ({a}).','ही रक्कम बाकी कर्जापेक्षा ({a}) जास्त आहे.'], 'e-bad-date':['The date is not right.','तारीख बरोबर नाही.'], 'e-half-saved':['Part of this is already recorded. Confirm it again to complete it, then undo it.','याचा काही भाग आधीच नोंदवला आहे. तो पूर्ण करण्यासाठी पुन्हा मंजूर करा, मग मागे घ्या.'],
  paT:['This month is already recorded','हा महिना आधीच नोंदवला आहे'], paD:['Receipt {r}. Did an admin record this payment by hand?','पावती {r}. हे पेमेंट ॲडमिनने स्वतः नोंदवले आहे का?'], paL:['Yes, link the report to {r}','होय, हे {r} शी जोडा'], paS:['No, record only what is not paid','नाही, जे बाकी आहे तेच नोंदवा'], loT:['{a} is left over','{a} शिल्लक राहते'], loD:['The bank shows {b}. Only {c} is due. The rest is not recorded, and you settle it with the member.','बँकेत {b} दिसते. फक्त {c} बाकी आहे. उरलेली रक्कम नोंदवली जात नाही; ती सदस्याशी बोलून मिटवा.'], loY:['Record {c}','{c} नोंदवा'],
@@ -2007,7 +2044,7 @@ var MWA = {
  pQ:['Pause payments?','पेमेंट थांबवायची?'], pD:['Members can no longer see the UPI ID or the bank account. Only admin1 can start payments again.','सदस्यांना UPI आयडी किंवा बँक खाते दिसणार नाही. पेमेंट पुन्हा फक्त admin1 सुरू करू शकतो.'], pWh:['Why? (for the other admin)','का? (दुसऱ्या ॲडमिनसाठी)'], pH:['By {n}, {d}. Members cannot see the UPI ID or the bank account now.','{n}, {d}. सदस्यांना सध्या UPI आयडी किंवा बँक खाते दिसत नाही.'], pN:['What to do now','आता काय करायचे'], pN1:['Call admin1. Do not only send a message.','admin1 ला फोन करा. फक्त मेसेज पाठवू नका.'], pN2:['If he did not make the change, he first changes his password and then puts back the right details.','त्याने बदल केला नसेल, तर तो आधी पासवर्ड बदलतो आणि मग योग्य तपशील परत टाकतो.'], pN3:['Tell the WhatsApp group not to pay for now.','सध्या पैसे भरू नका, असे WhatsApp ग्रुपला सांगा.'], pS:['Start payments again','पेमेंट पुन्हा सुरू करा'], pSm:['Members will pay to','सदस्य इथे पैसे भरतील'], pSc:['I have checked each detail','मी प्रत्येक तपशील तपासला आहे'], pScs:['The UPI ID and the bank account are right','UPI आयडी आणि बँक खाते बरोबर आहेत'], pSn:['Tick that you have checked each detail.','प्रत्येक तपशील तपासल्याची खूण करा.'], pK:['Keep payments paused','पेमेंट थांबवलेलीच ठेवा'], pOk:['Payments are paused.','पेमेंट थांबवली.'], pSk:['Payments have started again.','पेमेंट पुन्हा सुरू झाली.'],
  bW:['These buttons can stop working at any time','ही बटणे कधीही बंद पडू शकतात'], bWd:['UPI rules tell UPI apps to block them for an ordinary UPI ID. If members say that they do not work, switch them off here.','साध्या UPI आयडीसाठी ती अडवावीत, असे UPI चे नियम सांगतात. ती चालत नाहीत असे सदस्यांनी सांगितले, तर इथे बंद करा.'], bA:['Buttons for GPay, PhonePe and other UPI apps','GPay, PhonePe आणि इतर UPI ॲपची बटणे'], bI:['Leave this off until it is tested on an iPhone','iPhone वर चाचणी होईपर्यंत बंद ठेवा'], bH:['What members see','सदस्यांना काय दिसते'], bH1:['Buttons first, then the backups','आधी बटणे, मग पर्यायी मार्ग'], bH2:['Only the backups','फक्त पर्यायी मार्ग'], bK:['The backups cannot be switched off','पर्यायी मार्ग बंद करता येत नाहीत'], bKd:['QR picture up to ₹2,000, copying the UPI ID, and bank transfer.','₹2,000 पर्यंत QR फोटो, UPI आयडी कॉपी करणे आणि बँक ट्रान्सफर.'], bC:['Changed by {n}, {d}. A change works the next time a member opens Pay.','{n} यांनी {d} रोजी बदलले. सदस्याने “पैसे भरा” पुन्हा उघडल्यावर बदल दिसतो.'], bC0:['A change works the next time a member opens Pay.','सदस्याने “पैसे भरा” पुन्हा उघडल्यावर बदल दिसतो.'],
  // sign-in switch
- sT:['Member sign-in','सदस्य साइन इन'], s0:['Off','बंद'], s0d:['Nobody can sign in as a member','कोणीही सदस्य म्हणून साइन इन करू शकत नाही'], s1:['Pilot','चाचणी'], s1d:['Only the members chosen below','फक्त खाली निवडलेले सदस्य'], s2:['Everyone','सर्व सदस्य'], s2d:['Every member who has a PIN','PIN असलेला प्रत्येक सदस्य'], sP:['Pilot members','चाचणीतील सदस्य'], sPn:['{n} chosen','{n} निवडले'], sF:['Find a name or number','नाव किंवा क्रमांक शोधा'], sSv:['Save','जतन करा'], sQ:['Close the member app?','सदस्य ॲप बंद करायचे?'], sQd:['Members are signed out and cannot see their figures. Their records do not change, and you can still confirm reports.','सदस्य साइन आउट होतात आणि त्यांना माहिती दिसत नाही. नोंदी बदलत नाहीत, आणि तुम्ही पेमेंट मंजूर करू शकता.'], sQy:['Switch it off','बंद करा'], sPi:['Members with a PIN: {n}','PIN असलेले सदस्य: {n}'], sNp:['Choose at least one pilot member.','किमान एक सदस्य निवडा.'], sMo:['Mobile numbers to correct','दुरुस्त करायचे मोबाईल क्रमांक'], sMoN:['Without a number: {n}. Used twice: {m}','क्रमांक नाही: {n}. दोनदा वापरलेले: {m}'], sMo0:['Every member has his own number','प्रत्येक सदस्याचा स्वतःचा क्रमांक आहे'], sMn:['Without a mobile number','मोबाईल क्रमांक नाही'], sMt:['Same number for more than one member','एकापेक्षा जास्त सदस्यांचा एकच क्रमांक'], sMd:['These members cannot sign in until the number is corrected in their profile.','प्रोफाइलमध्ये क्रमांक दुरुस्त होईपर्यंत हे सदस्य साइन इन करू शकत नाहीत.'],
+ aswT:['“Switch account” in Profile','प्रोफाइलमधील “खाते बदला”'], aswNo:['Nobody','कोणीही नाही'], aswNoD:['No member sees the button','कोणत्याही सदस्याला बटण दिसत नाही'], aswD:['Pick the one member who is also an admin. Only he then sees “Switch account” in his member Profile. It opens the admin sign-in and gives no admin rights.','जो सदस्य ॲडमिनही आहे त्यालाच निवडा. मग फक्त त्याच्या सदस्य प्रोफाइलमध्ये “खाते बदला” दिसते. ते ॲडमिन साइन इन उघडते, ॲडमिनचे अधिकार देत नाही.'], sT:['Member sign-in','सदस्य साइन इन'], s0:['Off','बंद'], s0d:['Nobody can sign in as a member','कोणीही सदस्य म्हणून साइन इन करू शकत नाही'], s1:['Pilot','चाचणी'], s1d:['Only the members chosen below','फक्त खाली निवडलेले सदस्य'], s2:['Everyone','सर्व सदस्य'], s2d:['Every member who has a PIN','PIN असलेला प्रत्येक सदस्य'], sP:['Pilot members','चाचणीतील सदस्य'], sPn:['{n} chosen','{n} निवडले'], sF:['Find a name or number','नाव किंवा क्रमांक शोधा'], sSv:['Save','जतन करा'], sQ:['Close the member app?','सदस्य ॲप बंद करायचे?'], sQd:['Members are signed out and cannot see their figures. Their records do not change, and you can still confirm reports.','सदस्य साइन आउट होतात आणि त्यांना माहिती दिसत नाही. नोंदी बदलत नाहीत, आणि तुम्ही पेमेंट मंजूर करू शकता.'], sQy:['Switch it off','बंद करा'], sPi:['Members with a PIN: {n}','PIN असलेले सदस्य: {n}'], sNp:['Choose at least one pilot member.','किमान एक सदस्य निवडा.'], sMo:['Mobile numbers to correct','दुरुस्त करायचे मोबाईल क्रमांक'], sMoN:['Without a number: {n}. Used twice: {m}','क्रमांक नाही: {n}. दोनदा वापरलेले: {m}'], sMo0:['Every member has his own number','प्रत्येक सदस्याचा स्वतःचा क्रमांक आहे'], sMn:['Without a mobile number','मोबाईल क्रमांक नाही'], sMt:['Same number for more than one member','एकापेक्षा जास्त सदस्यांचा एकच क्रमांक'], sMd:['These members cannot sign in until the number is corrected in their profile.','प्रोफाइलमध्ये क्रमांक दुरुस्त होईपर्यंत हे सदस्य साइन इन करू शकत नाहीत.'],
  // late payers
  lT:['Paid after the due date','मुदतीनंतर पैसे भरले'], lS:['Decide before {m} can be closed','{m} बंद करण्यापूर्वी निर्णय घ्या'], lD:['These members paid for {m}, but the money reached the bank after {d}. Choose for each one.','या सदस्यांनी {m} चे पैसे भरले, पण ते {d} नंतर बँकेत आले. प्रत्येकासाठी निवडा.'], lB:['In the bank {d}','बँकेत {d}'], lC:['Charge {a}','{a} दंड'], lF:['No penalty','दंड नाही'], lSv:['Save decisions ({n})','निर्णय जतन करा ({n})'], lN:['Nobody needs a decision for {m}.','{m} साठी कोणाचाही निर्णय बाकी नाही.'], lP:['Members who have not paid at all: {n}. Charge them on the Penalties screen.','काहीच न भरलेले सदस्य: {n}. त्यांना “दंड” मध्ये दंड लावा.'], lW:['Payment reports still waiting for {m}: {n}. Decide them first.','{m} ची प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या.'], lOk:['Saved: {c} charged, {f} without a penalty.','जतन झाले: {c} जणांना दंड, {f} जणांना दंड नाही.'],
  // screenshot of a payment
@@ -2015,17 +2052,51 @@ var MWA = {
  // requests to leave
  lvT:['Requests to leave','संस्था सोडण्याच्या विनंत्या'], lvNone:['No open requests.','चालू विनंत्या नाहीत.'], lvOld:['Decided','निर्णय झालेल्या'], lvIn:['Asked to leave on {d}','{d} रोजी संस्था सोडण्याची विनंती केली'], lvPo:['Open','चालू'], lvPc:['Taken back','मागे घेतली'], lvPd:['Declined','नाकारली'], lvPx:['Left','सोडली'],
  lvL:['No open loan','चालू कर्ज नाही'], lvLn:['Open loan {l}: {a} left','चालू कर्ज {l}: {a} बाकी'], lvG:['Not a guarantor for an open loan','चालू कर्जाला जामीनदार नाही'], lvGn:['Guarantor for loan {l} of {n}','{n} यांच्या कर्ज {l} ला जामीनदार'], lvC:['No payment report waiting','कळवलेले पेमेंट प्रतीक्षेत नाही'], lvCn:['Payment reports waiting: {n} ({a})','प्रतीक्षेत असलेली पेमेंट: {n} ({a})'], lvQ:['No own loan request waiting','स्वतःची कर्ज विनंती प्रतीक्षेत नाही'], lvQn:['Own loan request for {a} is waiting','त्यांची {a} ची कर्ज विनंती प्रतीक्षेत आहे'], lvW:['Not named in a waiting loan request','प्रतीक्षेतील कर्ज विनंतीत नाव नाही'], lvWn:['Named as guarantor in the request of {n}','{n} यांच्या विनंतीत जामीनदार म्हणून नाव आहे'],
- lvP:['No unpaid penalty','दंड बाकी नाही'], lvPn:['Unpaid penalties: {a}','बाकी दंड: {a}'], lvM:['All months are paid','सर्व महिने भरलेले आहेत'], lvMn:['Unpaid: {m} ({a})','न भरलेले: {m} ({a})'], lvD:['Deposit','ठेव'], lvDp:['Penalties','दंड'], lvDm:['Unpaid months','न भरलेले महिने'], lvDr:['To return','परत द्यायचे'], lvSh:['The deposit is less than what is owed. {a} stays unpaid.','ठेव देय रकमेपेक्षा कमी आहे. {a} बाकी राहतील.'],
+ lvP:['No unpaid penalty','दंड बाकी नाही'], lvPn:['Unpaid penalties: {a}','बाकी दंड: {a}'], lvM:['All months are paid','सर्व महिने भरलेले आहेत'], lvMn:['Unpaid: {m} ({a})','न भरलेले: {m} ({a})'], lvD:['Deposit','ठेव'], lvDp:['Penalties','दंड'], lvDm:['Unpaid months','न भरलेले महिने'], lvDr:['To return','परत द्यायचे'], lvSh:['The deposit is less than what he owes. After the exit he still owes {a}.','ठेव देय रकमेपेक्षा कमी आहे. सदस्यत्व बंद झाल्यावरही {a} देणे बाकी राहील.'],
  lvBl:['The points with a cross must be settled first.','फुलीचे मुद्दे आधी पूर्ण करावे लागतील.'], lv1:['Only withusadmin1 can complete the exit.','फक्त withusadmin1 सदस्यत्व बंद करू शकतो.'], lvGo:['Go to exit','पुढे जा'], lvDn:['Decline','नाकारा'], lvNq:['Decline this request?','ही विनंती नाकारायची?'], lvNok:['Declined. The member will see your reason.','नाकारली. सदस्याला तुमचे कारण दिसेल.'], 'l-leaving':['Has asked to leave the society','संस्था सोडण्याची विनंती केली आहे'],
  // notices to all members
  poT:['Notices to members','सदस्यांना सूचना'], poN:['Notice','सूचना'], poNew:['New notice','नवीन सूचना'], poWho:['Members who can see notices in the app: {n}','ॲपमध्ये सूचना पाहू शकणारे सदस्य: {n}'], poOff:['Member sign-in is off, so no member can see a notice now.','सदस्य साइन इन बंद आहे, त्यामुळे सध्या कोणालाही सूचना दिसणार नाही.'], poNow:['Shown now','सध्या दिसत आहेत'], poOld:['Ended','संपलेल्या'], poNone:['No notice is shown now.','सध्या कोणतीही सूचना नाही.'], poU:['until {d}','{d} पर्यंत'],
  poTi:['Title','शीर्षक'], poTx:['Message','मजकूर'], poE:['Show until','या तारखेपर्यंत दाखवा'], poEs:['After this day it leaves the members’ Home screen.','या दिवसानंतर ती सदस्यांच्या मुख्य स्क्रीनवरून जाते.'], poPi:['Picture','चित्र'], poPicA:['Picture of the notice','सूचनेतील चित्र'], poNoPic:['The picture could not be loaded.','चित्र उघडता आले नाही.'], poHas:['This notice has a picture.','या सूचनेला चित्र आहे.'], poSee:['Preview','आधी पाहा'], poSeeD:['Members will see it like this:','सदस्यांना असे दिसेल:'], poSay:['{n} members will see it. Their phones show the title only.','{n} सदस्यांना दिसेल. फोनवर फक्त शीर्षक दिसते.'], poNo2:['The change is shown at once. No second message goes to the phones.','बदल लगेच दिसेल. फोनवर दुसरी सूचना जाणार नाही.'], poGo:['Send to members','सदस्यांना पाठवा'], poSv:['Save the change','बदल जतन करा'],
  poOk:['Sent to the members','सदस्यांना पाठवली'], poSvOk:['The change is saved','बदल जतन झाला'], poBy:['Posted','पाठवली'], poEd:['Changed','बदलली'], poPh:['Message on the phone','फोनवरील सूचना'], poPhN:['Members: {n}','सदस्य: {n}'], poPhW:['{n} still to come','{n} बाकी'], poPhF:['{n} did not arrive; they see it in the app','{n} पोहोचली नाही; त्यांना ॲपमध्ये दिसते'], poWa:['Share to WhatsApp','WhatsApp वर शेअर करा'], poCh:['Change','बदला'], poChT:['Change the notice','सूचना बदला'], poDel:['Delete','काढून टाका'], poDq:['Delete this notice?','ही सूचना काढून टाकायची?'], poDd:['It disappears for all members, with its picture. A message already on a phone stays there.','ती सर्व सदस्यांसाठी चित्रासह जाते. फोनवर आधीच आलेली सूचना तिथे राहते.'], poDok:['The notice is deleted','सूचना काढून टाकली'],
  poET:['Please write a title.','कृपया शीर्षक लिहा.'], poEX:['Please write the message.','कृपया मजकूर लिहा.'], poEE:['Please choose an end date from today, within a year.','कृपया आजपासून एका वर्षातील शेवटची तारीख निवडा.'], poLong:['The text is too long.','मजकूर खूप मोठा आहे.'], poChg:['The other admin has changed this notice. Go back and open it again.','दुसऱ्या ॲडमिनने ही सूचना बदलली आहे. मागे जा आणि पुन्हा उघडा.'], poMax:['There are 8 notices already. Delete one first.','आधीच 8 सूचना आहेत. आधी एक काढून टाका.'],
+ // the next step for each point of a request to leave
+ lvF:['Earliest leaving date','सोडण्याची सर्वात लवकरची तारीख'], lvFs:['Two months after the request. Admin1 can complete it sooner.','विनंतीनंतर दोन महिने. admin1 त्याआधीही पूर्ण करू शकतो.'],
+ lvLx:['The loan must be repaid in full. Record the repayment in the loan, or confirm the payment that the member reports.','कर्ज पूर्ण परत करावे लागेल. परतफेड कर्जात नोंदवा, किंवा सदस्याने कळवलेले पेमेंट मंजूर करा.'], lvLb:['Open the loan','कर्ज उघडा'],
+ lvGx:['Change the guarantor of this loan, or wait until the loan is repaid.','या कर्जाचा जामीनदार बदला, किंवा कर्ज परत होईपर्यंत थांबा.'], lvGa:['{n} has been asked to take over and has not answered yet.','{n} यांना जामीनदार होण्यास विचारले आहे, अजून उत्तर नाही.'], lvGo2:['See the guarantor','जामीनदार पाहा'],
+ lvCx:['Check the bank, then confirm or reject the report.','बँक तपासा, मग पेमेंट मंजूर करा किंवा नाकारा.'], lvCb:['Open the report','पेमेंट उघडा'],
+ lvQx:['The member cancels it in the app, or an admin rejects it.','सदस्य ॲपमध्ये ती रद्द करेल, किंवा ॲडमिन ती नाकारेल.'], lvQy:['It is accepted but the money is not given yet. The member cancels it in the app, or an admin cancels it.','ती मंजूर आहे, पण पैसे अजून दिले नाहीत. सदस्य ॲपमध्ये ती रद्द करेल, किंवा ॲडमिन रद्द करेल.'],
+ lvWx:['He says no or takes back his yes in the app, or an admin asks for another guarantor.','ते ॲपमध्ये नकार देतील किंवा होकार मागे घेतील, किंवा ॲडमिन दुसरा जामीनदार मागेल.'],
+ lvPx:['Unpaid months and penalties do not stop the exit. The member pays them first, or they are taken from the deposit.','बाकी महिने आणि दंड यामुळे सदस्यत्व बंद करणे थांबत नाही. सदस्य ते आधी भरतो, किंवा ते ठेवीतून घेतले जातात.'],
+ // another guarantor for an open loan
+ cgT:['Change guarantor','जामीनदार बदला'], cgB:['Change this guarantor','हा जामीनदार बदला'], cgL:['Still to pay','अजून बाकी'], cgD:['Return by','परत करण्याची तारीख'], cgN:['Guarantor','जामीनदार'], cg0:['This loan has no guarantor.','या कर्जाला जामीनदार नाही.'], cg1:['Only admin1 can start a change of guarantor.','जामीनदार बदलणे फक्त admin1 सुरू करू शकतो.'],
+ cgStay:['Stays responsible until {n} has said yes.','{n} होकार देईपर्यंत हेच जबाबदार राहतात.'], cgW:['Waiting for {n}','{n} यांच्या उत्तराची प्रतीक्षा'], cgM:['Mobile','मोबाईल'], cgA:['He sees the question in the app. You can also ask him and record his answer.','त्यांना ॲपमध्ये प्रश्न दिसतो. तुम्ही विचारून त्यांचे उत्तरही नोंदवू शकता.'], cgA0:['He does not use the app. Ask him, then record his answer.','ते ॲप वापरत नाहीत. त्यांना विचारा आणि उत्तर नोंदवा.'], cgA0s:['does not use the app','ॲप वापरत नाहीत'], cgPr:['So a yes cannot be saved now. Stop this and choose another member.','त्यामुळे आता होकार जतन होऊ शकत नाही. हे थांबवा आणि दुसरा सदस्य निवडा.'],
+ cgH:['For a loan of {a} the new guarantor must be a member for {t} or more, and free. The amount, the return date and the payments stay as they are.','{a} च्या कर्जासाठी नवीन जामीनदार किमान {t} सदस्य असावा आणि मोकळा असावा. रक्कम, परत करण्याची तारीख आणि भरलेली रक्कम तशीच राहते.'], cgC:['Choose the new guarantor','नवीन जामीनदार निवडा'], cgNo:['No name matches.','जुळणारे नाव नाही.'], cgNone:['No member can guarantee this loan now.','या कर्जासाठी सध्या कोणीही जामीनदार होऊ शकत नाही.'],
+ cgQ:['Ask {n} to take over?','{n} यांना जामीनदार होण्यास विचारायचे?'], cgQd:['{n} becomes the guarantor of {b} for {a} only after saying yes. Until then {o} stays responsible.','होकार दिल्यावरच ते {b} यांच्या {a} च्या कर्जाचे जामीनदार होतील. तोपर्यंत {o} जबाबदार राहतात.'], cgGo:['Ask','विचारा'], cgOk:['Asked. The answer appears here.','विचारले. उत्तर इथे दिसेल.'],
+ cgX:['Stop this change','हा बदल थांबवा'], cgXq:['Stop this change?','हा बदल थांबवायचा?'], cgXd:['{n} is not asked any more. {o} stays the guarantor.','{n} यांना आता विचारले जाणार नाही. {o} जामीनदार राहतात.'], cgXok:['Stopped. Nothing has changed.','थांबवले. काहीही बदलले नाही.'],
+ cgTd:['{b} has a loan of {a}. {r} is still to be paid, by {d}. He takes over from {o}. What is not repaid can be taken from his deposit.','{b} यांचे {a} चे कर्ज चालू आहे. {d} पर्यंत अजून {r} बाकी आहे. ते {o} यांच्या जागी जामीनदार होतील. परत न झालेली रक्कम त्यांच्या ठेवीतून घेतली जाऊ शकते.'], cgNt:['Saved with your name, the date and the time.','तुमचे नाव, तारीख आणि वेळेसह जतन होते.'], cgDone:['Saved. The guarantor is changed.','जतन झाले. जामीनदार बदलला.'],
+ cgP:['Earlier changes','आधीचे बदल'], cgFor:['Instead of {n}','{n} यांच्या जागी'], cgS1:['Changed','बदलला'], cgS2:['Said no','नकार दिला'], cgS3:['Stopped','थांबवला'], cgS4:['Ended','संपला'], 'cgE-loan-closed':['the loan was repaid','कर्ज परत झाले'], 'cgE-old-gone':['the guarantor had already changed','जामीनदार आधीच बदलला होता'], 'cgE-new-left':['the new guarantor is leaving','नवीन जामीनदार संस्था सोडत आहेत'], 'cgE-expired':['no answer in 30 days','30 दिवसांत उत्तर नाही'],
+ 'x-change-waiting':['A change is already waiting for an answer. Stop it first.','एक बदल आधीच उत्तराच्या प्रतीक्षेत आहे. आधी तो थांबवा.'], 'x-loan-closed':['This loan is already repaid.','हे कर्ज आधीच परत झाले आहे.'], 'x-archive-running':['A year is being archived. Nothing else can be saved until it is finished. Wait a few minutes.','एका वर्षाचा संग्रह सुरू आहे. तो पूर्ण होईपर्यंत दुसरे काही जतन होत नाही. काही मिनिटे थांबा.'], 'x-in-archive':['This receipt is in the archive and cannot be changed.','ही पावती संग्रहात आहे आणि बदलता येत नाही.'],
+ // rules of the society
+ ruT:['Society rules','सोसायटीचे नियम'], ruAt:['Last change','शेवटचा बदल'], ruMr:['There is no English text yet, so the Marathi text is shown.','इंग्रजी मजकूर अजून नाही, म्हणून मराठी मजकूर दिसतो.'], ruOld:['Earlier versions','आधीच्या आवृत्त्या'], ruFirst:['First text','पहिला मजकूर'], ruOldD:['The old texts are kept in the Sheet, in the tab RulesVersions.','जुने मजकूर शीटमध्ये RulesVersions या टॅबमध्ये ठेवले जातात.'], ru1:['Only admin1 can change the rules.','नियम फक्त admin1 बदलू शकतो.'],
+ ruE:['Change the rules','नियम बदला'], ruH:['Headings and lists','शीर्षके आणि यादी'], ruHd:['Start a line with ## for a heading, or with - for a list. Put ** before and after words to make them bold.','शीर्षकासाठी ओळीच्या सुरुवातीला ## लिहा, यादीसाठी - लिहा. शब्द ठळक करण्यासाठी आधी आणि नंतर ** लिहा.'], ruM:['Marathi text','मराठी मजकूर'], ruN:['English text','इंग्रजी मजकूर'], ruNs:['Leave it empty to show the Marathi text in both languages.','रिकामे ठेवल्यास दोन्ही भाषांत मराठी मजकूर दिसेल.'],
+ ruTell:['Tell the members','सदस्यांना कळवा'], ruTells:['They get a notification that the rules have changed','नियम बदलल्याची सूचना त्यांना मिळेल'], ruS:['Save','जतन करा'], ruOk:['Saved. Members see the new text now.','जतन झाले. सदस्यांना आता नवीन मजकूर दिसतो.'], ruSame:['Nothing was changed.','काहीही बदलले नाही.'], 'x-rules-changed':['The rules were changed meanwhile. Look at the new text, then change it again.','दरम्यान नियम बदलले गेले. नवीन मजकूर पाहा आणि मग पुन्हा बदला.'], 'x-rules-empty':['The Marathi text is missing.','मराठी मजकूर नाही.'], 'x-rules-too-long':['The text is too long.','मजकूर खूप मोठा आहे.'],
+ // records and archive
+ arT:['Records and archive','नोंदी आणि संग्रह'], arNo:['Not needed yet','अजून गरज नाही'], arNd:['The register has {n} entries. An archive helps from about {m} entries. You do not have to do anything.','रजिस्टरमध्ये {n} नोंदी आहेत. साधारण {m} नोंदींनंतर संग्रहाचा उपयोग होतो. तुम्हाला काहीही करायची गरज नाही.'], arY:['An archive is useful now','आता संग्रह उपयोगी आहे'], arYd:['The register has {n} entries, more than {m}. Archive the oldest year, so that the app stays fast.','रजिस्टरमध्ये {n} नोंदी आहेत, {m} पेक्षा जास्त. ॲप वेगवान राहण्यासाठी सर्वात जुन्या वर्षाचा संग्रह करा.'],
+ arE:['Entries in the register','रजिस्टरमधील नोंदी'], arB:['Last backup','शेवटचा बॅकअप'], arB0:['None yet','अजून नाही'], arU:['Archived up to','इथपर्यंत संग्रह झाला'], arEa:['Entries in each tab','प्रत्येक टॅबमधील नोंदी'],
+ arW:['What an archive does','संग्रहात काय होते'], arWd:['It moves one finished year into a Sheet of its own. Everything a member owes or has stays the same.','एक पूर्ण झालेले वर्ष वेगळ्या शीटमध्ये जाते. सदस्याची देणी आणि ठेव तशीच राहते.'], arW1:['A full backup is made and checked.','पूर्ण बॅकअप घेऊन तपासला जातो.'], arW2:['The old entries are copied to a private archive Sheet in your Drive.','जुन्या नोंदी तुमच्या Drive मधील खाजगी संग्रह शीटमध्ये जातात.'], arW3:['Each balance and the fine pot are written as carried forward.','प्रत्येक शिल्लक आणि दंड निधी पुढे आणला जातो.'], arW4:['Every balance is compared with before.','प्रत्येक शिल्लक आधीच्याशी ताडून पाहिली जाते.'], arW5:['Only then the old rows are removed. If anything differs, everything stays as it was.','त्यानंतरच जुन्या ओळी काढल्या जातात. काहीही वेगळे असेल, तर सर्व पूर्वीसारखेच राहते.'],
+ arC:['What the app clears by itself','ॲप स्वतः काय साफ करते'], arC1:['Screenshots of payments, when the report is decided (after a rejection: after 30 days)','पेमेंटचे स्क्रीनशॉट, निर्णय झाल्यावर (नाकारल्यास 30 दिवसांनी)'], arC2:['Pictures of notices, 30 days after they end','सूचनांमधील चित्रे, सूचना संपल्यावर 30 दिवसांनी'], arC3:['Old sign-ins and the short memory for speed','जुनी साइन-इन आणि वेगासाठीची तात्पुरती माहिती'], arC4:['Notifications leave the app after 60 days. Their rows stay in the Sheet.','सूचना 60 दिवसांनी ॲपमधून जातात. त्यांच्या ओळी शीटमध्ये राहतात.'],
+ arD:['Never delete or change by hand in the Sheet','शीटमध्ये हाताने कधीही काढू किंवा बदलू नका'], arD1:['Rows or columns in any tab, also cancelled entries','कोणत्याही टॅबमधील ओळी किंवा रकाने, रद्द केलेल्या नोंदीही'], arD2:['The tabs Ledger, Carried, Archives and Settings','Ledger, Carried, Archives आणि Settings हे टॅब'], arD3:['The archive Sheets and the backups in your Drive','तुमच्या Drive मधील संग्रह शीट आणि बॅकअप'], arD4:['The names of the Sheet, its tabs and the folders','शीट, टॅब आणि फोल्डर यांची नावे'],
+ arA:['Archived years','संग्रह झालेली वर्षे'], arM:['{n} entries','{n} नोंदी'], arO:['Open the archive Sheet','संग्रहाची शीट उघडा'], arG:['Archive a finished year','पूर्ण झालेल्या वर्षाचा संग्रह करा'], ar1:['Only admin1 can archive a year.','वर्षाचा संग्रह फक्त admin1 करू शकतो.'], ar0:['There is no finished year yet.','अजून एकही वर्ष पूर्ण झालेले नाही.'], arFT:['{a} to {b}','{a} ते {b}'], arK:['Before it can start','सुरू करण्यापूर्वी'],
+ arN1:['All months of the year are closed','वर्षाचे सर्व महिने बंद आहेत'], arN1x:['Close these months first: {m}','आधी हे महिने बंद करा: {m}'], arN2:['The bank check of {d} agrees','{d} ची बँक तपासणी जुळते'], arN2x:['The bank check of {d} is {a} off, or older than 3 days','{d} च्या बँक तपासणीत {a} फरक आहे, किंवा ती 3 दिवसांपेक्षा जुनी आहे'], arN2n:['No bank check yet','अजून बँक तपासणी नाही'], arN2s:['Do a new bank check first','आधी नवीन बँक तपासणी करा'], arN3x:['Decide about the late payments of {m} first','आधी {m} च्या उशिरा भरलेल्या रकमांवर निर्णय घ्या'], arN4x:['Archive {y} first','आधी {y} चा संग्रह करा'],
+ arP:['See what will move: {y}','काय हलवले जाईल ते पाहा: {y}'], arPd:['Nothing is moved yet.','अजून काहीही हलवले जात नाही.'], arQ:['Archive {y}','{y} चा संग्रह'], arQd:['Entries up to the end of {m} move to the archive. Old receipts and reports for that time are then only in the archive Sheet.','{m} अखेरपर्यंतच्या नोंदी संग्रहात जातील. त्या काळातील जुन्या पावत्या आणि अहवाल मग फक्त संग्रहाच्या शीटमध्ये असतील.'], arV:['{n} entries move','{n} नोंदी हलवल्या जातील'], arX:['Carried forward','पुढे आणले जाईल'], arX1:['Deposits of all members','सर्व सदस्यांच्या ठेवी'], arX2:['Fine pot','दंड निधी'], arXd:['Months that a member has not paid stay owed.','सदस्याने न भरलेले महिने बाकीच राहतात.'], arZ:['Stays in the register','रजिस्टरमध्ये राहील'], arZ1:['Open loans','चालू कर्जे'], arZ2:['Unpaid penalties','बाकी दंड'], arZ3:['Loan bans','कर्जबंदी'], arGo:['Archive {y} now','आता {y} चा संग्रह करा'],
+ arR:['Archiving {y}','{y} चा संग्रह सुरू आहे'], arRs:['Step {n} of {m}: {s}','पायरी {m} पैकी {n}: {s}'], arRd:['Keep this page open. If you close it, open it again and it goes on by itself.','हे पान उघडे ठेवा. बंद केल्यास पुन्हा उघडा, काम आपोआप पुढे सुरू होईल.'], arR2:['Admin1 is archiving. Nobody can save anything until it is finished.','admin1 संग्रह करत आहे. तो पूर्ण होईपर्यंत कोणीही काही जतन करू शकत नाही.'], 'arS-backup':['backup','बॅकअप'], 'arS-check':['checking the backup','बॅकअप तपासणे'], 'arS-book':['creating the archive Sheet','संग्रहाची शीट तयार करणे'], 'arS-copy':['copying the entries','नोंदी कॉपी करणे'], 'arS-move':['moving the year','वर्ष हलवणे'], 'arS-compare':['comparing every balance','प्रत्येक शिल्लक तपासणे'], 'arS-finish':['finishing','पूर्ण करणे'], 'arS-back':['putting everything back','सर्व पूर्वीसारखे करणे'],
+ arDone:['{y} is archived. Every balance is as before.','{y} चा संग्रह झाला. प्रत्येक शिल्लक पूर्वीसारखीच आहे.'], arF:['The last try for {y} did not finish','{y} चा मागील प्रयत्न पूर्ण झाला नाही'],
+ 'x-archive-not-ready':['Something is still missing. Look at the list below.','अजून काहीतरी बाकी आहे. खालील यादी पाहा.'], 'x-archive-empty':['There are no old entries of this year to move.','या वर्षाच्या हलवण्यासारख्या जुन्या नोंदी नाहीत.'], 'x-archive-differs':['These balances would not be the same, so nothing was moved: {n}','या रकमा सारख्या राहिल्या नसत्या, म्हणून काहीही हलवले नाही: {n}'], 'x-archive-stopped':['It stopped before anything was moved. Nothing has changed. Try again.','काहीही हलवण्याआधीच ते थांबले. काहीही बदलले नाही. पुन्हा प्रयत्न करा.'], 'x-archive-not-private':['The archive Sheet was not private, so nothing was moved.','संग्रहाची शीट खाजगी नव्हती, म्हणून काहीही हलवले नाही.'], 'x-archive-backup-differs':['The backup was not the same as the register, so nothing was moved. Try again.','बॅकअप रजिस्टरशी जुळला नाही, म्हणून काहीही हलवले नाही. पुन्हा प्रयत्न करा.'], 'x-archive-copy-differs':['The copy was not the same as the register, so nothing was moved. Try again.','कॉपी रजिस्टरशी जुळली नाही, म्हणून काहीही हलवले नाही. पुन्हा प्रयत्न करा.'], 'x-archive-undone':['A balance was not the same, so everything was put back. Nothing has changed. {n}','एक रक्कम जुळली नाही, म्हणून सर्व पूर्वीसारखे केले. काहीही बदलले नाही. {n}'], 'x-archive-look':['Something is not right and the app could not put it back by itself. Record nothing, keep the backup, and ask for help.','काहीतरी चुकले आहे आणि ॲप ते स्वतः दुरुस्त करू शकले नाही. काहीही नोंदवू नका, बॅकअप जपून ठेवा आणि मदत मागा.'], 'x-bad-year':['This year cannot be archived.','या वर्षाचा संग्रह करता येत नाही.'],
+ 'arT-Members':['Members','सदस्य'], 'arT-Contributions':['Contributions','वर्गणी'], 'arT-Ledger':['Ledger (every movement of money)','Ledger (पैशांची प्रत्येक नोंद)'], 'arT-Loans':['Loans','कर्जे'], 'arT-Guarantors':['Guarantors','जामीनदार'], 'arT-LoanPayments':['Loan repayments','कर्ज परतफेड'], 'arT-Penalties':['Penalties','दंड'], 'arT-PenaltyPayments':['Penalty payments','दंड भरणा'], 'arT-Expenses':['Expenses','खर्च'], 'arT-Audit':['Audit log','नोंद इतिहास'], 'arT-PaymentClaims':['Reported payments','कळवलेली पेमेंट'], 'arT-Notices':['Notifications','सूचना'], 'arT-MonthClose':['Closed months','बंद महिने'], 'arT-Reconciliations':['Bank checks','बँक तपासणी'],
  // notifications of the admin
  tlT:['Notifications','ॲडमिन सूचना'], tlNew:['New','नवीन'], tlNone:['No notifications yet.','अजून सूचना नाहीत.'], tlQ:['Get messages on this phone?','या फोनवर सूचना हव्या आहेत का?'], tlQd:['When a member reports a payment, asks for a loan or asks to leave.','सदस्याने पेमेंट कळवल्यावर, कर्ज मागितल्यावर किंवा संस्था सोडण्याची विनंती केल्यावर.'], tlOn:['Turn on','सुरू करा'], tlLater:['Not now','आत्ता नको'], tlP:['Messages on this phone','या फोनवरील सूचना'], tlIs:['On','सुरू'], tlOff:['Turn off on this phone','या फोनवर बंद करा'], tlHow:['They come even when the app is closed. They never show an amount or a name.','ॲप बंद असतानाही त्या येतात. त्यात रक्कम किंवा नाव कधीच दिसत नाही.'], tlWait:['Turning on…','सुरू करत आहे…'], tlOk:['Turned on. A test message is on its way.','सुरू झाले. चाचणीची सूचना येत आहे.'], tlOkNo:['This phone is saved, but the test message could not be sent. Check the approval in Apps Script.','हा फोन जतन झाला, पण चाचणीची सूचना पाठवता आली नाही. Apps Script मधील परवानगी तपासा.'], tlOffOk:['Turned off on this phone','या फोनवर बंद केले'],
  tlNot:['Not set up yet: run setUpNotifications once in Apps Script. This list works all the same.','अजून तयार नाही: Apps Script मध्ये setUpNotifications एकदा चालवा. ही यादी मात्र चालू आहे.'], tlIos:['On an iPhone, messages come only when the app is on the Home Screen. Add it first with Share, Add to Home Screen. Then open it from its icon and turn messages on.','iPhone वर ॲप होम स्क्रीनवर असेल तरच सूचना येतात. आधी Share, Add to Home Screen वापरून ते तिथे ठेवा. मग आयकॉनवरून उघडून सूचना सुरू करा.'], tlOld:['This browser cannot show messages. The list here works all the same.','हा ब्राउझर सूचना दाखवू शकत नाही. इथली यादी मात्र चालू आहे.'], tlBlk:['Messages are blocked on this phone. Allow notifications for WITH US or Chrome in the phone’s Settings, then come back here.','या फोनवर सूचना बंद केलेल्या आहेत. फोनच्या सेटिंग्जमध्ये WITH US किंवा Chrome साठी सूचनांना परवानगी द्या, मग इथे परत या.'], tlNo:['The phone did not get your permission. Nothing was changed.','फोनला तुमची परवानगी मिळाली नाही. काहीही बदललेले नाही.'], tlPh:['This phone could not be registered. Try again when the internet is better.','या फोनची नोंद झाली नाही. इंटरनेट चांगले असताना पुन्हा प्रयत्न करा.'],
- 'n-newpay':['A member reported a payment','सदस्याने पेमेंट कळवले'], 'n-newreq':['New loan request','कर्जाची नवीन विनंती'], 'n-newleave':['A member asks to leave','सदस्याची संस्था सोडण्याची विनंती']
+ 'n-newpay':['A member reported a payment','सदस्याने पेमेंट कळवले'], 'n-newreq':['New loan request','कर्जाची नवीन विनंती'], 'n-guarans':['The new guarantor has answered','नवीन जामीनदाराने उत्तर दिले'], 'n-newleave':['A member asks to leave','सदस्याची संस्था सोडण्याची विनंती']
 };
 
 /* Member module, admin side. It opens over the admin page in #mmAdmin and has its own small stack of screens.
@@ -2038,7 +2109,17 @@ var MMAdmin = (function(){
   var has = function(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }, first1 = function(){ return X.role === 'admin1'; };
 
   /* ---------- requests ---------- */
-  function call(kind, b){ return Promise.resolve().then(function(){ return X.call(kind, b || {}); }).then(function(r){ return r || { ok:false, error:'net' }; }, function(){ return { ok:false, error:'net' }; }); }
+  // A large group of reports goes five at a time: the server works on each part for less time, and others can save in between.
+  var PART = 5;
+  function inParts(items){
+    var all = [], rest = function(e){ items.slice(all.length).forEach(function(x){ all.push({ ok:false, error:e, claimId:x.claimId }); }); };
+    return (function next(){ return call('claimConfirm', { items:items.slice(all.length, all.length + PART) }).then(function(r){
+      if(!r.ok && !all.length) return r;
+      if(r.ok) all = all.concat(r.results); if(!r.ok || r.incomplete) rest(r.ok ? 'save-incomplete' : r.error);
+      return all.length < items.length ? next() : { ok:true, results:all };
+    }); })();
+  }
+  function call(kind, b){ if(kind === 'claimConfirm' && b.items.length > PART) return inParts(b.items); return Promise.resolve().then(function(){ return X.call(kind, b || {}); }).then(function(r){ return r || { ok:false, error:'net' }; }, function(){ return { ok:false, error:'net' }; }); }
   function errText(r){
     var e = r && r.error; if(e === 'bad-password') return t('ePass', { n:r.left }); if(e === 'locked') return t('eLock', { n:r.minutes }); if(e === 'too-many-views') return r.today ? t('eManyD') : t('eMany', { n:r.minutes });
     if(has(MWA, 'x-' + e)) return t('x-' + e);
@@ -2083,7 +2164,7 @@ var MMAdmin = (function(){
     if(r.claims) h += attn('cT', 'openClaims', r.claims);
     if(r.nearLimit) h += note('', t('near', { n:r.last24 }), 'warn');
     if(r.ready) h += attn('hRq', 'openReq', r.ready); if(r.leave) h += attn('lvT', 'openLeave', r.leave);
-    if(notes && notes.key && !notes.on && notes.mode !== 'off' && MMPhone.state() !== 'old' && !tellSeen()) h += card('<h3 class="sm">' + t('tlQ') + '</h3><p class="txt">' + t('tlQd') + '</p><div class="a2">' + btn(t('tlOn'), 'openNotes') + btn(t('tlLater'), 'tellLater', 'ghost') + '</div>');
+    if(notes && notes.mode !== 'off' && MMPhone.ask('admin', notes)) h += card('<h3 class="sm">' + t('tlQ') + '</h3><p class="txt">' + t('tlQd') + '</p><div class="a2">' + btn(t('tlOn'), 'openNotes') + btn(t('tlLater'), 'tellLater', 'ghost') + '</div>');
     return h;
   }
   function noticeHtml(n){
@@ -2363,13 +2444,18 @@ var MMAdmin = (function(){
     var w = need('acc', 'reAcc'), r = S.d.acc; if(w){ w.title = t('sT'); return w; } var o = function(k, a, b){ return opt(a, b, S.mode === k, r.canEdit ? 'mode' : '', k, { round:true }); }, ids = Object.keys(r.names), q = val('sFind').toLowerCase(), n = Object.keys(S.pil).filter(function(k){ return S.pil[k]; }).length;
     var h = (r.canEdit ? '' : note('', t('eOnly1'))) + o('off', t('s0'), t('s0d')) + o('pilot', t('s1'), t('s1d')) + o('everyone', t('s2'), t('s2d')) + '<p class="mut">' + t('sPi', { n:r.withPin }) + '</p><div class="gap"></div>';
     if(S.mode === 'pilot') h += '<div class="top"><div class="sec">' + t('sP') + '</div>' + pill(t('sPn', { n:n })) + '</div>' + fld(t('sF'), 'sFind') + '<div id="pilots">' + pilots(ids, q, r) + '</div>';
-    var m = r.mob, x = m.none.length + m.twice.length; h += '<div class="gap"></div>' + (x ? U.row(t('sMo'), 'mobiles', t('sMoN', { n:m.none.length, m:m.twice.length })) : note('', t('sMo0')));
+    var m = r.mob, x = m.none.length + m.twice.length; h += '<div class="gap"></div>' + (x ? U.row(t('sMo'), 'mobiles', t('sMoN', { n:m.none.length, m:m.twice.length })) : note('', t('sMo0'))) + (r.canEdit ? U.row(t('aswT'), 'swPick', r.sw ? esc(nm(r.sw.name)) + ' · ' + esc(r.sw.id) : t('aswNo')) : '');
     return { title:t('sT'), main:h, foot:r.canEdit ? btn(t('sSv'), 'accSave', 'solid block') : '' };
   };
   function pilots(ids, q, r){ return ids.filter(function(id){ return S.pil[id] || !q ? true : (id + ' ' + r.names[id]).toLowerCase().indexOf(q) >= 0; }).sort(function(a, b){ return (S.pil[b] ? 1 : 0) - (S.pil[a] ? 1 : 0) || String(r.names[a]).localeCompare(r.names[b]); }).slice(0, 30).map(function(id){ return opt(esc(nm(r.names[id])), esc(id), !!S.pil[id], r.canEdit ? 'pil' : '', id); }).join(''); }
   A.reAcc = function(){ S.d.acc = null; draw(); loadAcc(); }; A.mode = function(k){ S.mode = k; S.err = ''; draw(); }; A.pil = function(id){ S.pil[id] = S.pil[id] ? 0 : 1; draw(); };
   A.accSave = function(){ if(S.mode === 'off' && S.d.acc.mode !== 'off') return sheet(function(){ return '<h3>' + t('sQ') + '</h3><p class="txt">' + t('sQd') + '</p>' + stack(btn(t('sQy'), 'accGo', 'danger-ghost block') + no()); }); A.accGo(); };
   A.accGo = function(){ S.sheet = ''; var p = Object.keys(S.pil).filter(function(k){ return S.pil[k]; }); if(S.mode === 'pilot' && !p.length){ S.err = t('sNp'); draw(); return; } send('mmAccessSet', { mode:S.mode, pilots:p }, function(){ loadAcc().then(function(){ toast(t('saved')); }); }); };
+  A.swPick = function(){ S.swId = S.d.acc.sw ? S.d.acc.sw.id : ''; delete S.f.wFind; go('swPick'); };
+  function swList(){ var r = S.d.acc, q = val('wFind').toLowerCase(); return Object.keys(r.names).filter(function(id){ return id === S.swId || (id + ' ' + r.names[id]).toLowerCase().indexOf(q) >= 0; }).sort(function(a, b){ return (b === S.swId) - (a === S.swId) || String(r.names[a]).localeCompare(r.names[b]); }).slice(0, 30).map(function(id){ return opt(esc(nm(r.names[id])), esc(id), id === S.swId, 'swSel', id, { round:true }); }).join(''); }
+  V.swPick = function(){ return { title:t('aswT'), main:note('', t('aswD')) + opt(t('aswNo'), t('aswNoD'), !S.swId, 'swSel', '', { round:true }) + fld(t('sF'), 'wFind') + '<div id="swl">' + swList() + '</div>', foot:btn(t('sSv'), 'swSave', 'solid block') }; };
+  A.swSel = function(id){ S.swId = id || ''; draw(); };
+  A.swSave = function(){ send('mmSwitchSet', { id:S.swId }, function(r){ S.d.acc.sw = r.sw; S.stack.pop(); draw(); toast(t('saved')); }); };
   A.mobiles = function(){ go('mobiles'); };
   V.mobiles = function(){ var m = S.d.acc.mob, row = function(x){ return kv(esc(nm(x.name)), esc(x.id)); }; return { title:t('sMo'), main:note('', t('sMd')) + (m.none.length ? '<div class="sec">' + t('sMn') + '</div>' + card(m.none.map(row).join('')) : '') + (m.twice.length ? '<div class="sec">' + t('sMt') + '</div>' + m.twice.map(function(x){ return card('<h3 class="sm">' + U.mob(x.mobile) + '</h3>' + x.members.map(row).join('')); }).join('') : '') }; };
 
@@ -2386,21 +2472,107 @@ var MMAdmin = (function(){
   /* ---------- requests to leave ---------- */
   function loadLeave(){ return read('leaveList', {}, 'leave'); }
   A.openLeave = function(){ open('leave'); }; A.reLeave = loadLeave;
+  function next(k, b, a, v){ return '<div class="nx"><p>' + t(k) + '</p>' + btn(b, a, 'outline', v) + '</div>'; }
   function leaveCard(r){
-    var p = r.plan, h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + pill(t({ Open:'lvPo', Cancelled:'lvPc', Declined:'lvPd', Done:'lvPx' }[r.state]), { Open:'due', Declined:'bad', Done:'ok' }[r.state] || '') + '</div><p class="mut">' + esc(r.memberId) + ' · ' + U.when(r.at) + '</p>' + (r.reason ? kv(t('reason'), esc(r.reason)) : ''); if(r.state !== 'Open' || !p) return card(h + (r.decidedAt ? kv(t('dDec'), esc(at(r.by, r.decidedAt))) : '') + (r.answer ? U.typed(r.answer) : ''));
+    var p = r.plan, h = '<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + pill(t({ Open:'lvPo', Cancelled:'lvPc', Declined:'lvPd', Done:'lvPx' }[r.state]), { Open:'due', Declined:'bad', Done:'ok' }[r.state] || '') + '</div><p class="mut">' + esc(r.memberId) + ' · ' + U.when(r.at) + '</p>' + (r.reason ? kv(t('reason'), esc(r.reason)) : '') + (r.state === 'Open' && r.from ? kv(t('lvF') + '<small>' + t('lvFs') + '</small>', d(r.from)) : ''); if(r.state !== 'Open' || !p) return card(h + (r.decidedAt ? kv(t('dDec'), esc(at(r.by, r.decidedAt))) : '') + (r.answer ? U.typed(r.answer) : ''));
     var b = function(k, own){ return p.blocks.filter(function(x){ return x.type === k && (own === undefined || x.own === own); }); }, li = function(l, ok, f){ return l.length ? l.map(f).join('') : ck(true, t(ok)); }, cl = b('claims-waiting');
-    h += '<div class="gap"></div>' + li(b('open-loan'), 'lvL', function(x){ return ck(false, t('lvLn', { l:esc(x.loanId), a:rs(x.amount) })); }) + li(b('guarantor'), 'lvG', function(x){ return ck(false, t('lvGn', { l:esc(x.loanId), n:esc(nm(x.borrower)) })); })
-      + li(cl, 'lvC', function(x){ return ck(false, t('lvCn', { n:x.count, a:rs(x.amount) })); }) + li(b('request-waiting', true), 'lvQ', function(x){ return ck(false, t('lvQn', { a:rs(x.amount) })); }) + li(b('request-waiting', false), 'lvW', function(x){ return ck(false, t('lvWn', { n:esc(nm(x.borrower)) })); })
+    h += '<div class="gap"></div>' + li(b('open-loan'), 'lvL', function(x){ return ck(false, t('lvLn', { l:x.loanId, a:rs(x.amount) })) + next('lvLx', t('lvLb'), 'leaveLoan', x.loanId); }) + li(b('guarantor'), 'lvG', function(x){ return ck(false, t('lvGn', { l:x.loanId, n:nm(x.borrower) }), x.asked ? t('lvGa', { n:nm(x.asked) }) : '') + next('lvGx', t(S.d.leave.canExit && !x.asked ? 'cgB' : 'lvGo2'), 'change', x.loanId); })
+      + li(cl, 'lvC', function(x){ return ck(false, t('lvCn', { n:x.count, a:rs(x.amount) })) + next('lvCx', t('lvCb'), 'toClaims'); }) + li(b('request-waiting', true), 'lvQ', function(x){ return ck(false, t('lvQn', { a:rs(x.amount) })) + next(x.accepted ? 'lvQy' : 'lvQx', t('qO'), 'leaveReq', x.id); }) + li(b('request-waiting', false), 'lvW', function(x){ return ck(false, t('lvWn', { n:nm(x.borrower) })) + next('lvWx', t('qO'), 'leaveReq', x.id); })
       + ck(p.penaltyDue ? null : true, p.penaltyDue ? t('lvPn', { a:rs(p.penaltyDue) }) : t('lvP')) + ck(p.arrearsMonths.length ? null : true, p.arrearsMonths.length ? t('lvMn', { m:U.months(p.arrearsMonths), a:rs(p.arrearsAmount) }) : t('lvM'));
     h += '<div class="gap"></div>' + kv(t('lvD'), rs(p.gross)) + (p.penTake ? kv(t('lvDp'), '− ' + rs(p.penTake)) : '') + (p.arrTake ? kv(t('lvDm'), '− ' + rs(p.arrTake)) : '') + kv('<b>' + t('lvDr') + '</b>', rs(p.refund)) + (p.shortfall > 0 ? note('', t('lvSh', { a:rs(p.shortfall) }), 'warn') : '') + '<div class="gap"></div>';
-    if(cl.length) h += btn(t('hClaimsB'), 'toClaims', 'outline block') + '<div class="gap"></div>'; if(b('request-waiting').length) h += b('request-waiting').map(function(x){ return btn(t('qO'), 'leaveReq', 'outline block', x.id); }).join('') + '<div class="gap"></div>';
+    if(p.penaltyDue || p.arrearsMonths.length) h += '<p class="mut">' + t('lvPx') + '</p><div class="gap"></div>';
     return card(h + (p.blocks.length ? note('', t('lvBl'), 'warn') : S.d.leave.canExit ? '' : note('', t('lv1'))) + '<div class="a2">' + (S.d.leave.canExit ? btn(t('lvGo'), 'leaveExit', 'solid', r.memberId, p.blocks.length ? 'disabled' : '') : '') + btn(t('lvDn'), 'leaveNo', 'danger-ghost', r.id) + '</div>');
   }
   V.leave = function(){ var w = need('leave', 'reLeave'); if(w){ w.title = t('lvT'); return w; } var L = S.d.leave.requests, f = function(o){ return L.filter(function(r){ return (r.state === 'Open') === o; }); }, old = f(false); return { title:t('lvT'), main:(f(true).map(leaveCard).join('') || note('', t('lvNone'))) + (old.length ? '<div class="sec">' + t('lvOld') + '</div>' + old.map(leaveCard).join('') : '') }; };
   A.leaveReq = function(id){ go('request', id); loadReq(); };
+  A.leaveLoan = function(id){ var f = X.loan; if(!f) return; shut(); f(id); };                 // the loan in the admin page: a repayment is recorded there
   A.leaveExit = function(id){ var f = X.exit; if(!f) return; shut(); f(id); };          // the exit settlement of the admin page, with its own confirmation
   A.leaveNo = function(id){ delete S.f.lvX; var r = S.d.leave.requests.filter(function(x){ return x.id === id; })[0]; sheet(function(){ return '<h3>' + t('lvNq') + '</h3><p class="mut" style="margin-bottom:10px">' + esc(nm(r.name)) + '</p>' + U.area(t('jX'), 'lvX', val('lvX'), { max:200 }) + stack(btn(t('lvDn'), 'leaveNoGo', 'danger-ghost block', id) + no()); }); };
   A.leaveNoGo = function(id){ if(val('lvX').length < 5){ S.err = t('eReason'); draw(); return; } send('leaveDecline', { id:id, text:val('lvX') }, function(){ S.sheet = ''; loadLeave().then(function(){ toast(t('lvNok')); }); }, function(r){ if(r.error !== 'not-waiting') return false; S.sheet = ''; loadLeave().then(function(){ toast(t('eDone')); }); return true; }); };
+
+  /* ---------- another guarantor for an open loan ---------- */
+  function loadChg(id){ return read('chgView', { loanId:id }, 'chg'); }
+  A.change = function(id){ go('change', id); loadChg(id); }; A.reChg = function(){ for(var i = S.stack.length; i--;) if(S.stack[i].v === 'change') return loadChg(S.stack[i].a); };
+  function backTo(v){ S.sheet = ''; while(top() && top().v !== v) S.stack.pop(); }
+  function chgErr(r){ var f = r.error !== 'changed' && r.error !== 'not-waiting' && flat(r)[0]; return f && has(MWA, 'l-' + f.k) ? lText(f) : errText(r); }
+  var chgFail = function(r){ if(r.error === 'net' || r.error === 'busy') return false; var m = chgErr(r); backTo('change'); A.reChg().then(function(){ S.err = m; draw(); }); return true; };
+  V.change = function(){
+    var w = need('chg', 'reChg'), r = S.d.chg; if(w){ w.title = t('cgT'); return w; } var l = r.loan, c = r.wait, open = l.status !== 'Closed', p = c ? flat(c.problem) : [];
+    var h = card('<h3>' + esc(nm(l.name)) + '</h3><p class="mut">' + esc(l.id) + '</p>' + kv(t('qL'), rs(l.amount)) + kv(t('cgL'), rs(l.left)) + kv(t('cgD'), d(l.due)));
+    if(!open) h += note('', t('x-loan-closed'));
+    h += r.g.map(function(g){ return card(kv(t('cgN'), esc(nm(g.name)) + (g.id ? ', ' + esc(g.id) : '')) + (c && c.oldName === g.name ? '<p class="mut">' + t('cgStay', { n:nm(c.newName) }) + '</p>' : r.canEdit && open && !c ? '<div class="gap"></div>' + btn(t('cgB'), 'cgPick', 'outline block', g.i) : '')); }).join('') || note('', t('cg0'));
+    if(c) h += card('<h3 class="sm">' + t('cgW', { n:nm(c.newName) }) + '</h3><p class="mut">' + esc(c.newId) + ' · ' + esc(at(c.by, c.at)) + '</p>' + (c.mobile ? kv(t('cgM'), U.mob(c.mobile)) : '') + ck(null, t(c.app ? 'cgA' : 'cgA0')) + p.map(function(x){ return ck(false, lText(x), t('cgPr')); }).join('') + '<div class="gap"></div>' + btn(t('rec'), 'cgAns', 'solid block') + '<div class="gap"></div>' + (r.canEdit ? btn(t('cgX'), 'cgStop', 'danger-ghost block') : ''));
+    if(!r.canEdit) h += note('', t('cg1')); if(open) h += note('', t('cgH', { a:rs(r.rule), t:span(r.need) }));
+    if(r.past.length) h += '<div class="sec">' + t('cgP') + '</div>' + r.past.map(function(x){ return card('<div class="top"><h3 class="sm">' + esc(nm(x.newName)) + '</h3>' + pill(t({ Done:'cgS1', No:'cgS2', Stopped:'cgS3' }[x.state] || 'cgS4'), { Done:'ok', No:'bad' }[x.state] || '') + '</div><p class="mut">' + t('cgFor', { n:nm(x.oldName) }) + ' · ' + U.when(x.ansAt || x.at) + (x.how && x.how !== 'self' ? ' · ' + t('kRe', { n:x.ansBy, h:t(x.how === 'person' ? 'kPe' : 'kPh') }) : '') + (has(MWA, 'cgE-' + x.why) ? ' · ' + t('cgE-' + x.why) : '') + '</p>' + (x.pinHow && x.state === 'Done' ? note('', t(x.pinHow === 'seen' ? 'kPinS' : 'kPin', { n:nm(x.newName), b:x.pinBy }), 'warn') : '')); }).join('');
+    return { title:t('cgT'), main:h };
+  };
+  function cgList(){ var q = val('cgFind').toLowerCase(), l = S.d.chg.list.filter(function(m){ return !q || (m.id + ' ' + m.name).toLowerCase().indexOf(q) >= 0; }); return l.length ? l.map(function(m){ return U.row(esc(nm(m.name)), 'cgAsk', esc(m.id) + (m.app ? '' : ' · ' + t('cgA0s')), m.id); }).join('') : note('', t(S.d.chg.list.length ? 'cgNo' : 'cgNone')); }
+  A.cgPick = function(i){ delete S.f.cgFind; S.cg = { i:+i, rid:U.rid() }; go('cgPick'); };
+  V.cgPick = function(){ var r = S.d.chg; return { title:t('cgC'), main:note('', t('cgH', { a:rs(r.rule), t:span(r.need) })) + fld(t('sF'), 'cgFind') + '<div id="cgList">' + cgList() + '</div>' }; };
+  A.cgAsk = function(id){ var r = S.d.chg, m = r.list.filter(function(x){ return x.id === id; })[0], g = r.g[S.cg.i]; sheet(function(){ return '<h3>' + t('cgQ', { n:nm(m.name) }) + '</h3><p class="txt">' + t('cgQd', { n:nm(m.name), o:nm(g.name), b:nm(r.loan.name), a:rs(r.loan.amount) }) + '</p>' + stack(btn(t('cgGo'), 'cgGo', 'solid block', id) + no()); }); };
+  A.cgGo = function(id){ var r = S.d.chg; send('chgStart', { loanId:r.loan.id, i:S.cg.i, oldName:r.g[S.cg.i].name, newId:id, rid:S.cg.rid }, function(){ backTo('change'); loadChg(r.loan.id).then(function(){ toast(t('cgOk')); }); }, chgFail); };
+  A.cgStop = function(){ var c = S.d.chg.wait; sheet(function(){ return '<h3>' + t('cgXq') + '</h3><p class="txt">' + t('cgXd', { n:nm(c.newName), o:nm(c.oldName) }) + '</p>' + stack(btn(t('cgX'), 'cgStopGo', 'danger-ghost block') + no()); }); };
+  A.cgStopGo = function(){ send('chgStop', { id:S.d.chg.wait.id }, function(){ S.sheet = ''; A.reChg().then(function(){ toast(t('cgXok')); }); }, chgFail); };
+  A.cgAns = function(){ S.an = ''; S.how = ''; go('cgAns'); };
+  V.cgAns = function(){
+    var r = S.d.chg, c = r && r.wait; if(!c) return { title:t('aT'), main:note('', t('eGone')) }; var l = r.loan;
+    return { title:t('aT'), main:card('<h3 class="sm">' + esc(nm(c.newName)) + ', ' + esc(c.newId) + '</h3>' + (c.mobile ? '<p class="mut">' + t('aS', { m:U.mob(c.mobile) }) + '</p>' : '')) + note(t('aTell'), t('cgTd', { b:nm(l.name), a:rs(l.amount), r:rs(l.left), d:d(l.due), o:nm(c.oldName) })) + '<div class="sec">' + t('aQ') + '</div>' + opt(t('aY'), '', S.an === 'y', 'anPick', 'y', { round:true }) + opt(t('no'), '', S.an === 'n', 'anPick', 'n', { round:true }) + '<div class="sec">' + t('aHow') + '</div>' + opt(t('aPh'), '', S.how === 'phone', 'howPick', 'phone', { round:true }) + opt(t('aPe'), '', S.how === 'person', 'howPick', 'person', { round:true }) + '<p class="mut">' + t('cgNt') + '</p>', foot:btn(t('aSv'), 'cgAnsGo', 'solid block') };
+  };
+  A.cgAnsGo = function(){ if(!S.an || !S.how){ S.err = t('aNeed'); draw(); return; } var y = S.an === 'y'; send('chgAnswer', { id:S.d.chg.wait.id, yes:y, how:S.how }, function(){ backTo('change'); A.reChg().then(function(){ toast(t(y ? 'cgDone' : 'saved')); }); }, chgFail); };
+
+  /* ---------- rules of the society ---------- */
+  function loadRules(){ return read('rulesGet', {}, 'rules'); }
+  A.openRules = function(){ open('rules'); }; A.reRules = loadRules;
+  V.rules = function(){
+    var w = need('rules', 'reRules'), r = S.d.rules; if(w){ w.title = t('ruT'); return w; } var n = r.now, en = U.lang !== 'mr' && n.en;
+    return { title:t('ruT'), main:card(kv(t('ruAt'), n.by ? esc(at(n.by, n.at)) : d(n.at)) + (U.lang !== 'mr' && !n.en ? '<p class="mut">' + t('ruMr') + '</p>' : '')) + card(U.rules(en || n.mr)) + (r.old.length ? '<div class="sec">' + t('ruOld') + '</div>' + card(r.old.map(function(o){ return kv(U.when(o.at), esc(o.by || t('ruFirst'))); }).join('') + '<p class="mut">' + t('ruOldD') + '</p>') : ''), foot:r.canEdit ? btn(t('ruE'), 'rulesEdit', 'solid block') : '<p class="mut">' + t('ru1') + '</p>' };
+  };
+  A.rulesEdit = function(){ var n = S.d.rules.now; if(S.ruSeen !== n.v || S.f.ruM === undefined){ S.ruSeen = n.v; S.f.ruM = n.mr; S.f.ruN = n.en; S.ruTell = false; } go('rulesEdit'); };
+  V.rulesEdit = function(){ var m = S.d.rules.max; return { title:t('ruE'), main:note(t('ruH'), t('ruHd')) + U.area(t('ruM'), 'ruM', S.f.ruM, { rows:16, max:m }) + U.area(t('ruN') + ' (' + t('optional') + ')', 'ruN', S.f.ruN, { rows:10, max:m, small:t('ruNs') }), foot:btn(t('poSee'), 'rulesSee', 'solid block') }; };
+  A.rulesSee = function(){ if(val('ruM').length < 20){ S.err = t('x-rules-empty'); draw(); root.querySelector('.main').scrollTop = 0; return; } go('rulesSee'); };
+  V.rulesSee = function(){ return { title:t('poSee'), main:card(U.rules(val('ruM'))) + (val('ruN') ? '<div class="sec">English</div>' + card(U.rules(val('ruN'))) : '') + opt(t('ruTell'), t('ruTells'), S.ruTell, 'ruTell'), foot:'<div class="a2">' + btn(t('ruS'), 'rulesGo', 'solid') + btn(t('change'), 'back', 'outline') + '</div>' }; };
+  A.ruTell = function(){ S.ruTell = !S.ruTell; draw(); };
+  A.rulesGo = function(){ send('rulesSave', { mr:val('ruM'), en:val('ruN'), notify:S.ruTell, seen:S.ruSeen }, function(r){ delete S.f.ruM; backTo('rules'); loadRules().then(function(){ toast(t(r.same ? 'ruSame' : 'ruOk')); }); }, function(r){ if(r.error !== 'rules-changed') return false; var m = errText(r); delete S.f.ruM; backTo('rules'); loadRules().then(function(){ S.err = m; draw(); }); return true; }); };
+
+  /* ---------- records and archive ---------- */
+  function loadArch(){ return read('archView', {}, 'arch', function(r){ if(r.run && r.can) archRun(); }); }
+  A.openRecords = function(){ open('records'); }; A.reArch = loadArch;
+  // While a year is being archived the page calls again and again; each call does a part. Closing it is safe: the next call goes on, or puts everything back.
+  function archRun(){
+    if(archRun.on === seq) return; var n = archRun.on = seq, bad = 0;
+    (function part(){
+      call('archGo').then(function(r){
+        if(n !== seq || !S.d.arch){ if(archRun.on === n) archRun.on = 0; return; }
+        if(r.ok && r.running){ bad = 0; S.d.arch.run = r.run; if(top().v === 'records' && !S.busy) draw(); return setTimeout(part, 700); }
+        if((r.error === 'net' || r.error === 'busy') && bad++ < 20) return setTimeout(part, 6000);
+        archRun.on = 0; if(X.changed) X.changed('archive'); if(top().v === 'records') loadArch().then(function(){ if(r.ok) toast(t('arDone', { y:r.done && r.done.year || '' })); else { S.err = archErr(r); draw(); } });
+      });
+    })();
+  }
+  function archErr(r){ return has(MWA, 'x-' + r.error) ? t('x-' + r.error, { n:(r.names || []).join(', ') }) : errText(r); }
+  function arNeed(x){ return x.k === 'months' ? ck(x.ok, x.ok ? t('arN1') : t('arN1x', { m:U.months(x.months) })) : x.k === 'bank' ? ck(x.ok, x.ok ? t('arN2', { d:d(x.date) }) : x.date ? t('arN2x', { d:d(x.date), a:rs(x.diff) }) : t('arN2n'), x.ok ? '' : t('arN2s')) : x.k === 'late' ? ck(false, t('arN3x', { m:U.months(x.months) })) : ck(false, t('arN4x', { y:x.year })); }
+  var arTab = function(k){ return has(MWA, 'arT-' + k) ? t('arT-' + k) : esc(k); };
+  V.records = function(){
+    var w = need('arch', 'reArch'), r = S.d.arch; if(w){ w.title = t('arT'); return w; } var h = '';
+    if(r.run) h += card('<div class="spin"></div><h3 class="sm" style="text-align:center">' + t('arR', { y:r.run.year }) + '</h3><p class="txt" style="text-align:center">' + t('arRs', { n:r.run.step, m:r.run.of, s:t('arS-' + r.run.name) }) + '</p><p class="mut" style="text-align:center">' + t(r.can ? 'arRd' : 'arR2') + '</p>');
+    else if(r.last && r.last.error) h += note(t('arF', { y:r.last.year || '' }), archErr(r.last), 'bad');
+    h += note(t(r.needed ? 'arY' : 'arNo'), t(r.needed ? 'arYd' : 'arNd', { n:r.total.toLocaleString('en-IN'), m:r.big.toLocaleString('en-IN') }), r.needed ? 'warn' : '');
+    h += card(kv(t('arE'), r.total.toLocaleString('en-IN')) + kv(t('arB'), r.lastBackup ? U.when(r.lastBackup) : t('arB0')) + (r.through ? kv(t('arU'), U.month(r.through)) : '') + '<details><summary>' + t('arEa') + '</summary>' + Object.keys(r.entries).filter(function(k){ return r.entries[k]; }).sort(function(a, b){ return r.entries[b] - r.entries[a]; }).map(function(k){ return kv(arTab(k), r.entries[k].toLocaleString('en-IN')); }).join('') + '</details>');
+    var ol = function(k, n){ var s = ''; for(var i = 1; i <= n; i++) s += '<li>' + t(k + i) + '</li>'; return s; };
+    h += card('<h3 class="sm">' + t('arW') + '</h3><p class="txt">' + t('arWd') + '</p><ol class="steps">' + ol('arW', 5) + '</ol>') + card('<h3 class="sm">' + t('arC') + '</h3><ul class="pl">' + ol('arC', 4) + '</ul>') + card('<h3 class="sm">' + t('arD') + '</h3><ul class="pl">' + ol('arD', 4) + '</ul>', 'warn');
+    if(r.archives.length) h += '<div class="sec">' + t('arA') + '</div>' + r.archives.map(function(a){ return card('<h3 class="sm">' + esc(a.year) + '</h3><p class="mut">' + esc(at(a.by, a.at)) + ' · ' + t('arM', { n:a.moved.toLocaleString('en-IN') }) + '</p>' + (a.url ? '<a class="btn outline block" target="_blank" rel="noopener" href="' + esc(a.url) + '">' + t('arO') + '</a>' : '')); }).join('');
+    if(!r.run){
+      h += '<div class="sec">' + t('arG') + '</div>'; if(!r.can) h += note('', t('ar1')); else if(!r.years.length) h += note('', t('ar0'));
+      else { var y = r.years.filter(function(x){ return x.year === S.ary; })[0] || r.years[0]; h += r.years.map(function(x){ return opt(esc(x.year), t('arFT', { a:U.month(x.from), b:U.month(x.through) }), x === y, 'arYear', x.year, { round:true }); }).join('') + card('<h3 class="sm">' + t('arK') + '</h3>' + y.needs.map(arNeed).join('')) + btn(t('arP', { y:y.year }), 'arPlan', 'solid block', y.year, y.ready ? '' : 'disabled') + '<p class="mut">' + t('arPd') + '</p>'; }
+    }
+    return { title:t('arT'), main:h };
+  };
+  A.arYear = function(y){ S.ary = y; draw(); }; A.arPlan = function(y){ clearPw(); S.ary = y; go('arPlan'); read('archPlan', { year:y }, 'arPlan'); }; A.reArPlan = function(){ read('archPlan', { year:S.ary }, 'arPlan'); };
+  V.arPlan = function(){
+    var w = need('arPlan', 'reArPlan'), r = S.d.arPlan, ti = t('arQ', { y:S.ary }); if(w){ w.title = ti; return w; }
+    return { title:ti, main:note('', t('arQd', { m:U.month(r.through) })) + card('<h3 class="sm">' + t('arV', { n:r.total.toLocaleString('en-IN') }) + '</h3>' + Object.keys(r.count).filter(function(k){ return r.count[k]; }).map(function(k){ return kv(arTab(k), r.count[k].toLocaleString('en-IN')); }).join('')) + card('<h3 class="sm">' + t('arX') + '</h3>' + kv(t('arX1'), rs(r.deposit)) + kv(t('arX2'), rs(r.fine)) + '<p class="mut">' + t('arXd') + '</p>') + card('<h3 class="sm">' + t('arZ') + '</h3>' + kv(t('arT-Members'), r.members) + kv(t('arZ1'), r.openLoans) + kv(t('arZ2'), r.unpaidPens) + kv(t('arZ3'), r.bans)) + card(pw()), foot:btn(t('arGo', { y:r.year }), 'arStart', 'solid block') };
+  };
+  A.arStart = function(){ var p = String(S.f.aPass || ''), y = S.d.arPlan.year; if(!p){ S.err = t('ePassN'); draw(); root.querySelector('.main').scrollTop = 0; return; } clearPw(); send('archStart', { year:y, pass:p }, function(r){ backTo('records'); if(r.running){ S.d.arch.run = r.run; S.d.arch.last = null; draw(); archRun(); } else loadArch().then(function(){ toast(t('arDone', { y:y })); }); }, function(r){ if(r.error === 'bad-password' || r.error === 'locked') return false; if(r.error === 'net'){ backTo('records'); loadArch(); return true; } var m = archErr(r); backTo('records'); loadArch().then(function(){ S.err = m; draw(); }); return true; }); };
 
   /* ---------- notices to all members ---------- */
   var P = null, pics = {};                                            // the notice being written stays while the app is open, with its number, so it cannot be sent twice
@@ -2443,28 +2615,28 @@ var MMAdmin = (function(){
   A.postDelGo = function(id){ send('postDelete', { id:id }, function(){ S.sheet = ''; S.stack.pop(); loadPosts().then(function(){ toast(t('poDok')); }); }); };
 
   /* ---------- notifications of the admin, and the switch for this phone ---------- */
-  var notes = null, pushCall = function(b){ return call('mmPushOn', b); }, KEY = function(){ return String(X.token || ''); }, tellSeen = function(){ try{ return localStorage.getItem('mmTellLater') === '1'; }catch(e){ return false; } }, newest = function(v){ try{ if(v) localStorage.setItem('mmNotesSeen', v); return localStorage.getItem('mmNotesSeen') || ''; }catch(e){ return ''; } };
-  function loadNotes(){ return call('mmNotices').then(function(r){ if(!r.ok) return r; notes = r; if(r.run && X.tick) X.tick(); MMPhone.sync('admin', r.key, pushCall, KEY() + (r.on ? '' : '|new')); if(top() && top().v === 'notes') draw(); return r; }); }
+  var notes = null, pushCall = function(b){ return call('mmPushOn', b); }, KEY = function(){ return String(X.token || ''); }, renew = false, newest = function(v){ try{ if(v) localStorage.setItem('mmNotesSeen', v); return localStorage.getItem('mmNotesSeen') || ''; }catch(e){ return ''; } };
+  function loadNotes(){ return call('mmNotices').then(function(r){ if(!r.ok) return r; notes = r; if(r.run && X.tick) X.tick(); renew = MMPhone.lost('admin', r); MMPhone.sync('admin', r, pushCall, KEY()).then(function(ok){ renew = false; if(ok) r.on = true; if(top() && top().v === 'notes' && !S.busy) draw(); }); if(top() && top().v === 'notes') draw(); return r; }); }
   function openedNotes(){ S.seen = newest(); draw(); loadNotes().then(function(){ if(notes && notes.list.length) newest(notes.list[0].at); }); }
-  A.openNotes = function(){ open('notes'); }; A.reNotes = openedNotes; A.tellLater = function(){ try{ localStorage.setItem('mmTellLater', '1'); }catch(e){} refresh(); };
+  A.openNotes = function(){ open('notes'); }; A.reNotes = openedNotes; A.tellLater = function(){ MMPhone.later('admin'); refresh(); };
   A.toClaims2 = function(){ go('claims'); loadClaims(); };
   V.notes = function(){
     if(!notes) return { title:t('tlT'), main:U.load(t('loading')) }; var s = MMPhone.state(), on = MMPhone.isOn('admin') && notes.on, h;
-    if(!notes.key) h = note(t('tlP'), t('tlNot'), 'warn'); else if(on) h = card('<div class="top"><h3 class="sm">' + t('tlP') + '</h3>' + pill(t('tlIs'), 'ok') + '</div><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOff'), 'tellOff', 'ghost block')); else if(s === 'ios') h = note(t('tlP'), t('tlIos'), 'warn'); else if(s !== 'ready') h = note(t('tlP'), t(s === 'old' ? 'tlOld' : 'tlBlk'), 'warn'); else h = card('<h3 class="sm">' + t('tlP') + '</h3><p class="txt">' + t('tlQd') + '</p><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOn'), 'tellOn', 'solid block'));
-    return { title:t('tlT'), main:h + (notes.list.length ? notes.list.map(function(n){ return '<button type="button" class="hist" data-a="' + ({ newpay:'toClaims2', newreq:'noteReq', newleave:'noteLeave' }[n.kind] || 'toClaims2') + '"><span><b>' + t('n-' + n.kind) + '</b><small>' + U.when(n.at) + '</small></span>' + (n.at > (S.seen || '') ? pill(t('tlNew'), 'due') : U.svg('go', 'go')) + '</button>'; }).join('') : note('', t('tlNone'))) };
+    if(!notes.key) h = note(t('tlP'), t('tlNot'), 'warn'); else if(on) h = card('<div class="top"><h3 class="sm">' + t('tlP') + '</h3>' + pill(t('tlIs'), 'ok') + '</div><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOff'), 'tellOff', 'ghost block')); else if(renew) h = note(t('tlP'), t('tlWait')); else if(s === 'ios') h = note(t('tlP'), t('tlIos'), 'warn'); else if(s !== 'ready') h = note(t('tlP'), t(s === 'old' ? 'tlOld' : 'tlBlk'), 'warn'); else h = card('<h3 class="sm">' + t('tlP') + '</h3><p class="txt">' + t('tlQd') + '</p><p class="mut" style="margin-bottom:10px">' + t('tlHow') + '</p>' + btn(t('tlOn'), 'tellOn', 'solid block'));
+    return { title:t('tlT'), main:h + (notes.list.length ? notes.list.map(function(n){ return '<button type="button" class="hist" data-a="' + ({ newpay:'toClaims2', newreq:'noteReq', newleave:'noteLeave', guarans:'noteChg' }[n.kind] || 'toClaims2') + '" data-v="' + esc(n.ref || '') + '"><span><b>' + t('n-' + n.kind) + '</b><small>' + U.when(n.at) + '</small></span>' + (n.at > (S.seen || '') ? pill(t('tlNew'), 'due') : U.svg('go', 'go')) + '</button>'; }).join('') : note('', t('tlNone'))) };
   };
-  A.noteReq = function(){ go('requests'); loadReq(); }; A.noteLeave = function(){ go('leave'); loadLeave(); };
+  A.noteReq = function(){ go('requests'); loadReq(); }; A.noteLeave = function(){ go('leave'); loadLeave(); }; A.noteChg = function(id){ A.change(id); };
   A.tellOn = function(){ var p = MMPhone.on('admin', notes.key, pushCall, KEY()); S.busy = t('tlWait'); draw(); p.then(function(r){ S.busy = ''; if(!top()) return; if(!r.ok) return fail(r); notes.on = true; draw(); toast(t(r.test === 'ok' ? 'tlOk' : 'tlOkNo')); }); };
-  A.tellOff = function(){ S.busy = t('saving'); draw(); call('mmPushOff').then(function(r){ S.busy = ''; if(!r.ok) return fail(r); MMPhone.leave('admin', true); notes.on = false; draw(); toast(t('tlOffOk')); }); };
+  A.tellOff = function(){ S.busy = t('saving'); draw(); call('mmPushOff').then(function(r){ S.busy = ''; if(!r.ok) return fail(r); MMPhone.off('admin'); notes.on = false; draw(); toast(t('tlOffOk')); }); };
 
   /* ---------- opening, taps and typing ---------- */
   function start(){ if(S.stack.length) return; var f = S.filter; seq++; S = fresh(); S.filter = f; U.setLook(); }
-  function open(v, a){ if(top() && top().v === 'postEdit') kept(); start(); S.stack = []; go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); else if(v === 'leave') loadLeave(); else if(v === 'posts') loadPosts(); else if(v === 'notes') openedNotes(); }
+  function open(v, a){ if(top() && top().v === 'postEdit') kept(); start(); S.stack = []; go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); else if(v === 'leave') loadLeave(); else if(v === 'posts') loadPosts(); else if(v === 'notes') openedNotes(); else if(v === 'change') loadChg(a); else if(v === 'rules') loadRules(); else if(v === 'records') loadArch(); }
   A.openClaims = function(){ open('claims'); }; A.openReq = function(){ open('requests'); };
   A.back = back; A.noSheet = function(){ clearPw(); S.sheet = ''; S.err = ''; draw(); }; A.scrim = function(){ A.noSheet(); };
   A.theme = function(){ if(X.flip) X.flip('theme'); else { U.flip('theme'); draw(); } }; A.lang = function(){ if(X.flip) X.flip('lang'); else { U.flip('lang'); draw(); } };
   function tap(e){ var b = e.target.closest('[data-a]'); if(!b || !e.currentTarget.contains(b) || b.disabled) return; var a = b.getAttribute('data-a'); if(a === 'scrim' && e.target !== b) return; if(!has(A, a)) return; e.preventDefault(); e.stopPropagation(); A[a](b.getAttribute('data-v') || '', b); }
-  function typed(e){ var x = e.target; if(x.type === 'file' || !x.id) return; S.f[x.id] = x.value; if(x.id === 'rjX'){ var s = root.querySelector('#rjSee'); if(s) s.innerHTML = rjText(S.rj, val('rjX')); } if(x.id === 'sFind'){ var p = root.querySelector('#pilots'), r = S.d.acc; if(p) p.innerHTML = pilots(Object.keys(r.names), val('sFind').toLowerCase(), r); } if(/^mA_/.test(x.id)){ var b = root.querySelector('[data-a=okOne][data-v="' + x.id.slice(3) + '"]'); if(b && Number(x.value) > 0) b.textContent = t('cOk', { a:rs(x.value) }); } }
+  function typed(e){ var x = e.target; if(x.type === 'file' || !x.id) return; S.f[x.id] = x.value; if(x.id === 'rjX'){ var s = root.querySelector('#rjSee'); if(s) s.innerHTML = rjText(S.rj, val('rjX')); } if(x.id === 'sFind'){ var p = root.querySelector('#pilots'), r = S.d.acc; if(p) p.innerHTML = pilots(Object.keys(r.names), val('sFind').toLowerCase(), r); } if(x.id === 'wFind'){ var sl = root.querySelector('#swl'); if(sl) sl.innerHTML = swList(); } if(x.id === 'cgFind'){ var g = root.querySelector('#cgList'); if(g) g.innerHTML = cgList(); } if(/^mA_/.test(x.id)){ var b = root.querySelector('[data-a=okOne][data-v="' + x.id.slice(3) + '"]'); if(b && Number(x.value) > 0) b.textContent = t('cOk', { a:rs(x.value) }); } }
   function bind(el){ if(el.mmBound) return; el.mmBound = true; el.classList.add('mm'); if(el !== root) el.classList.add('mm-in'); el.addEventListener('click', tap); }
   function init(o){
     X = o; root = document.getElementById('mmAdmin'); U.setLook(); if(root.mmBound) return; bind(root); root.addEventListener('input', typed);
@@ -2497,6 +2669,12 @@ var MMAdmin = (function(){
     setTheme(current); MMAdmin.look();
   });
 
+  // To the member side, or to its sign-in page. It gives no rights there: the member signs in with his own number and PIN.
+  function toMember(){
+    var has = false; try{ has = !!(JSON.parse(localStorage.getItem('mmSession') || 'null') || {}).token; localStorage.setItem('withusLast', '"member"'); }catch(e){}
+    location.href = has ? 'app.html' : './?as=member';
+  }
+
   /* the three-dot menu: everything that is not one of the four tabs */
   function menuOpen(){
     var p = document.getElementById('headerMenuPanel');
@@ -2520,6 +2698,7 @@ var MMAdmin = (function(){
     if(act === 'clear') clearData();
     else if(act === 'xl'){ showTab('xl'); window.scrollTo(0, 0); }
     else if(act === 'admins') admOpen();
+    else if(act === 'switch') toMember();
     else if(act === 'logout'){ if(window.confirm(t('lgAsk'))) doLogout(); }
     else { s6.fromMenu = true; memAct({ getAttribute:function(k){ return k === 'data-mem' ? act : null; } }); }
   });
@@ -2735,11 +2914,11 @@ var MMAdmin = (function(){
     fpNoteLbl:["Note (optional)", "टीप (ऐच्छिक)"],
     fpSave:["Save expense", "खर्च जतन करा"],
     fpSaved:["Expense saved.", "खर्च जतन झाला."],
-    fpRemoveTitle:["Remove expense", "खर्च काढा"],
-    fpRemoveSub:["Removes {a} ({c}) from the fine pot statement. The balance goes up by that amount.", "{a} ({c}) दंड निधी विवरणातून काढले जाईल. शिल्लक तेवढी वाढेल."],
-    fpRemoveSave:["Remove expense", "खर्च काढा"],
-    fpRemoved:["Expense removed.", "खर्च काढला."],
-    fpRemove:["Remove", "काढा"],
+    fpRemoveTitle:["Cancel this entry?", "ही नोंद रद्द करायची?"],
+    fpRemoveSub:["The expense of {a} ({c}) leaves the fine pot statement. The balance goes up by that amount.", "{a} ({c}) हा खर्च दंड निधी विवरणातून जाईल. शिल्लक तेवढी वाढेल."],
+    fpRemoveSave:["Cancel entry", "नोंद रद्द करा"],
+    fpRemoved:["Entry cancelled.", "नोंद रद्द केली."],
+    fpRemove:["Cancel entry", "नोंद रद्द करा"],
     fpEAmount:["Enter an amount.", "रक्कम लिहा."],
     fpEExceeds:["That is more than the fine pot balance ({a}).", "ही रक्कम दंड निधीच्या शिल्लक ({a}) पेक्षा जास्त आहे."],
     fpECat:["Choose a category.", "प्रकार निवडा."],
@@ -2919,7 +3098,7 @@ var MMAdmin = (function(){
     memCash:["Cash", "रोख"],
     memBank:["Bank", "बँक"],
     memUpi:["UPI", "UPI"],
-    memRemoved:["Entry removed.", "नोंद काढली."],
+    memRemoved:["Entry cancelled.", "नोंद रद्द केली."],
     memDeposits:["Deposits", "ठेव"],
     memOwed:["Owed", "थकबाकी"],
     memNoDues:["No contributions or penalties owed", "वर्गणी किंवा दंड बाकी नाही"],
@@ -2934,8 +3113,10 @@ var MMAdmin = (function(){
     memJoined:["Joined", "सामील झाले"],
     memNoDob:["not added", "जोडलेली नाही"],
     memReceipts:["Recent contributions", "अलीकडील वर्गण्या"],
-    memVoid:["Void", "रद्द"],
-    memTapVoid:["Tap again to void", "रद्द करण्यासाठी पुन्हा दाबा"],
+    memVoid:["Cancel entry", "नोंद रद्द करा"],
+    ceWhat:["{r}: {a} for {m}. This will be unpaid again.", "{r}: {m} साठी {a}. हे पुन्हा बाकी होईल."],
+    ceQ:["Cancel this entry?", "ही नोंद रद्द करायची?"],
+    ceKeep:["Keep entry", "नोंद राहू द्या"],
     memNoReceipts:["No contributions yet.", "अजून वर्गणी नाही."],
     memStatusSusp:["Suspended", "निलंबित"],
     memStatusExit:["Exited", "बाहेर पडले"],
@@ -2968,7 +3149,7 @@ var MMAdmin = (function(){
     memEPaid:["Already paid: {m}.", "आधीच भरले आहे: {m}."],
     memEClosed:["That month is closed.", "तो महिना बंद आहे."],
     memEBefore:["That is before the joining month.", "हे सामील होण्याच्या महिन्यापूर्वीचे आहे."],
-    memEForbid:["Not allowed for this login, or the undo time is over.", "या खात्याला परवानगी नाही, किंवा रद्द करण्याची वेळ संपली."],
+    memEForbid:["Not allowed for this login, or the time to cancel the entry is over.", "या खात्याला परवानगी नाही, किंवा नोंद रद्द करण्याची वेळ संपली."],
     memEExited:["This member has exited.", "हा सदस्य बाहेर पडला आहे."],
     memEMode:["Choose how it was paid.", "कसे भरले ते निवडा."],
     memEDate:["Check the date.", "तारीख तपासा."],
@@ -3058,7 +3239,7 @@ var MMAdmin = (function(){
     pwSame:["Choose a different password.", "वेगळा पासवर्ड ठेवा."],
     pwSavedMine:["Password changed.", "पासवर्ड बदलला."],
     pwSavedNew:["Password for withusadmin2 saved. Tell them yourself.", "withusadmin2 चा पासवर्ड जतन झाला. त्यांना स्वतः सांगा."],
-    rpRemove:["Remove", "काढा"],
+    rpRemove:["Cancel entry", "नोंद रद्द करा"],
     rpRecOn:["Received on {d}", "मिळाले {d}"],
     apLblAmt:["Loan amount", "कर्ज रक्कम"],
     apUnTitle:["Remove this loan?", "हे कर्ज काढून टाकायचे?"],
@@ -3125,7 +3306,7 @@ var MMAdmin = (function(){
     depCollTitle:["Collected in {y}: {amt}", "{y} मध्ये जमा: {amt}"],
     depClose:["Close", "बंद करा"],
     depNone:["No records.", "नोंदी नाहीत."],
-    brandTitle:["WITH US Society", "WITH US सोसायटी"],
+    brandTitle:["WITH US Foundation", "WITH US फाउंडेशन"],
     themeTitle:["Toggle light/dark theme", "लाईट/डार्क थीम बदला"],
     langTitle:["Switch language", "भाषा बदला"],
     clearData:["Clear data", "डेटा हटवा"],
@@ -3281,7 +3462,7 @@ var MMAdmin = (function(){
     monGenUnpaid:["Unpaid list", "बाकी सदस्य यादी"],
     monUndo:["Undo", "मागे घ्या"],
     monMarkedMsg:["Marked paid: {name}", "भरल्याची नोंद: {name}"],
-    monClearedMsg:["Cleared: {name}", "नोंद काढली: {name}"],
+    monClearedMsg:["Entry cancelled: {name}", "नोंद रद्द केली: {name}"],
     monSaving:["Saving…", "जतन होत आहे…"],
     monSaved:["Saved for everyone.", "सर्वांसाठी जतन झाले."],
     monShareWa:["Share to WhatsApp", "WhatsApp वर शेअर करा"],
@@ -3344,16 +3525,16 @@ var MMAdmin = (function(){
     admSignOutOwn:["Sign out my other phones", "माझे इतर फोन साइन आउट करा"],
     admSignOutOwnDone:["Signed out on {n} other phone(s).", "{n} इतर फोनवरून साइन आउट केले."],
     memRcStillOwed:["Still owed", "अजून बाकी"],
-    monDbLocked:["This payment came from the Excel register and cannot be removed here.", "ही नोंद एक्सेल रजिस्टरमधून आली आहे, येथून काढता येत नाही."],
-    monDbRemoveQ:["Remove the payment of {name}?", "{name} यांची नोंद काढायची?"],
+    monDbLocked:["This payment came from the Excel register and cannot be cancelled here.", "ही नोंद एक्सेल रजिस्टरमधून आली आहे, येथे रद्द करता येत नाही."],
+    monDbRemoveQ:["Payment of {name}. The month will be unpaid again.", "{name} यांचे पेमेंट. हा महिना पुन्हा बाकी होईल."],
     rpDbPart:["Part payment", "अंशतः भरणा"],
     rpDbMarkAll:["Mark received {a}", "मिळाले {a}"],
     rpDbPartPill:["Part paid", "अंशतः भरले"],
     rpDbOverdue:["Overdue", "थकीत"],
     rpDbPaidBal:["Paid {p} · Balance {b}", "भरले {p} · शिल्लक {b}"],
     rpDbEarly:["Closed early on {d}", "{d} रोजी लवकर बंद"],
-    rpDbRemQ:["Remove the payment of {a} made on {d}?", "{d} रोजीचा {a} चा भरणा काढायचा?"],
-    rpDbRemoved:["Payment removed", "भरणा काढला"],
+    rpDbRemQ:["Repayment of {a} made on {d}. The loan goes up by that amount again.", "{d} रोजीची {a} ची परतफेड. कर्ज पुन्हा तेवढ्या रकमेने वाढेल."],
+    rpDbRemoved:["Entry cancelled", "नोंद रद्द केली"],
     rpDbSaved:["Saved. Receipt {no}", "जतन केले. पावती {no}"],
     moGMoney:["Money", "पैसे"],
     moGCheck:["Checks", "तपासणी"],
@@ -3407,7 +3588,7 @@ var MMAdmin = (function(){
     admAuditWarn:["Saved, but the audit log entry could not be written. Tell withusadmin1.", "जतन झाले, पण नोंद इतिहासात लिहिता आले नाही. withusadmin1 ला सांगा."],
     fpPhotoBackup:["Photo saved, but the backup copy failed. Tell withusadmin1.", "फोटो जतन झाला, पण बॅकअप प्रत अयशस्वी. withusadmin1 ला सांगा."],
     reqReused:["Your first try was already saved with other details. Check the list first. Press Save again only if this one must be saved too.", "तुमचा पहिला प्रयत्न वेगळ्या तपशीलांसह आधीच जतन झाला आहे. आधी यादी तपासा. हीसुद्धा नोंद हवी असेल तरच पुन्हा जतन करा."],
-    reqVoided:["That entry was saved and then voided. Press Save again to enter it as a new one.", "ती नोंद जतन होऊन नंतर रद्द झाली होती. नवीन नोंद म्हणून जतन करण्यासाठी पुन्हा दाबा."],
+    reqVoided:["That entry was saved and then cancelled. Press Save again to enter it as a new one.", "ती नोंद जतन होऊन नंतर रद्द झाली होती. नवीन नोंद म्हणून जतन करण्यासाठी पुन्हा दाबा."],
     reqIncomplete:["The save could not be confirmed. Press the same button again. It will not be saved twice.", "जतन झाल्याची खात्री झाली नाही. तेच बटण पुन्हा दाबा. दोनदा जतन होणार नाही."],
     reqBadId:["The save number must be 8 to 64 letters, digits, hyphens or underscores. Nothing was saved.", "जतन क्रमांक ८ ते ६४ अक्षरे, अंक, - किंवा _ असावा. काहीही जतन झाले नाही."],
     fpEPhotoType:["That file is not a JPEG, PNG or WebP photo.", "ही फाईल JPEG, PNG किंवा WebP फोटो नाही."],
@@ -3421,7 +3602,7 @@ var MMAdmin = (function(){
     errSetup:["The database is not set up yet.", "डेटाबेस अजून तयार नाही."],
     errUseSheet:["This is now kept in the database. Use the buttons in Monthly.", "हे आता डेटाबेसमध्ये आहे. मासिक मधील बटणे वापरा."],
     errMustChange:["Choose your own password first.", "आधी स्वतःचा पासवर्ड ठेवा."],
-    errNotFound:["That entry was not found, or it was already voided.", "ती नोंद सापडली नाही किंवा आधीच रद्द झाली आहे."],
+    errNotFound:["That entry was not found, or it was already cancelled.", "ती नोंद सापडली नाही किंवा आधीच रद्द झाली आहे."],
     errNoMember:["That member was not found.", "तो सदस्य सापडला नाही."],
     errBankDate:["Check the date the money reached the bank.", "पैसे बँकेत पोहोचल्याची तारीख तपासा."],
     errTooFar:["{m} is too far ahead. At most 12 months in advance.", "{m} खूप पुढचा महिना आहे. जास्तीत जास्त 12 महिने आगाऊ."],
@@ -3432,7 +3613,7 @@ var MMAdmin = (function(){
     errRefundReason:["Write the reason for changing the refund.", "परतावा बदलल्यास कारण लिहा."],
     errRefundMax:["The refund can be at most {a}.", "परतावा जास्तीत जास्त {a} असू शकतो."],
     errClosed1:["{m} is already closed, so nothing can be entered or changed in it.", "{m} महिना बंद झाला आहे, त्यामुळे त्यात नोंद किंवा बदल करता येत नाही."],
-    errVoided:["This expense was removed.", "हा खर्च काढून टाकला आहे."],
+    errVoided:["This entry was cancelled.", "ही नोंद रद्द केली आहे."],
     errNoPhoto:["There is no photo for this expense.", "या खर्चासाठी फोटो नाही."],
     errLive:["The app is live, so importing from Excel is locked.", "ॲप सुरू झाले आहे, त्यामुळे एक्सेलमधून आयात बंद आहे."],
     errBackup:["Download a fresh backup first.", "आधी नवीन बॅकअप डाउनलोड करा."],
@@ -3443,6 +3624,7 @@ var MMAdmin = (function(){
     moGRecords:["Records", "नोंदी"],
     moGFile:["Excel file", "एक्सेल फाईल"],
     moGAccount:["Account", "खाते"],
+    moSwitch:["Switch account", "खाते बदला"],
     moVersion:["Version", "आवृत्ती"],
     xlTitle:["Old Excel records", "जुन्या एक्सेल नोंदी"],
     xlFrom:["From the Excel file {f}. These figures do not change with entries made in the app.", "{f} या एक्सेल फाईलमधून. ॲपमधील नोंदींमुळे हे आकडे बदलत नाहीत."],
@@ -3463,12 +3645,12 @@ var MMAdmin = (function(){
     au_bank_check:["Bank check", "बँक तपासणी"],
     au_cleanup_import:["Clean-up import", "स्वच्छता आयात"],
     au_contribution:["Contribution", "वर्गणी"],
-    au_contribution_voided:["Contribution voided", "वर्गणी रद्द"],
+    au_contribution_voided:["Contribution entry cancelled", "वर्गणीची नोंद रद्द केली"],
     au_contribution_whatsapp_list:["Contributions from WhatsApp list", "WhatsApp यादीतून वर्गणी"],
     au_excel_check:["Checked against Excel", "Excel शी तपासणी"],
     au_excel_dataset_upload:["Excel file uploaded", "एक्सेल फाईल अपलोड"],
     au_expense_added:["Expense added", "खर्च नोंदवला"],
-    au_expense_voided:["Expense removed", "खर्च काढला"],
+    au_expense_voided:["Expense entry cancelled", "खर्चाची नोंद रद्द केली"],
     au_expense_photo_added:["Bill photo added", "बिलाचा फोटो जोडला"],
     au_expense_photo_replaced:["Bill photo replaced", "बिलाचा फोटो बदलला"],
     au_expense_photo_removed:["Bill photo removed", "बिलाचा फोटो काढला"],
@@ -3484,7 +3666,7 @@ var MMAdmin = (function(){
     au_loan_marked_overdue:["Loan marked overdue", "कर्ज थकीत नोंदवले"],
     au_loan_overdue_removed:["Overdue mark removed", "थकीत नोंद काढली"],
     au_loan_payment:["Loan payment", "कर्ज परतफेड"],
-    au_loan_payment_voided:["Loan payment voided", "कर्ज परतफेड रद्द"],
+    au_loan_payment_voided:["Loan payment entry cancelled", "कर्ज परतफेडीची नोंद रद्द केली"],
     au_loan_settled:["Loan settled from deposit", "ठेवीतून कर्ज मिटवले"],
     au_member_added:["Member added", "सदस्य जोडला"],
     au_member_edited:["Member details changed", "सदस्य माहिती बदलली"],
@@ -3492,7 +3674,7 @@ var MMAdmin = (function(){
     au_month_closed:["Month closed", "महिना बंद"],
     au_penalties_posted:["Penalties posted", "दंड नोंदवले"],
     au_penalty_paid:["Penalty paid", "दंड भरला"],
-    au_penalty_payment_voided:["Penalty payment voided", "दंड भरणा रद्द"],
+    au_penalty_payment_voided:["Penalty payment entry cancelled", "दंड भरल्याची नोंद रद्द केली"],
     au_penalty_waived:["Penalty waived", "दंड माफ"],
     au_refused:["Not allowed for this login", "या खात्याला परवानगी नाही"],
     au_setting_changed:["Setting changed", "सेटिंग बदलली"],
@@ -3504,7 +3686,7 @@ var MMAdmin = (function(){
     ariaNextMonth:["Next month", "पुढील महिना"],
     noName:["(no name)", "(नाव नाही)"],
     monLoadFail:["Could not load this month. Check the connection.", "हा महिना लोड झाला नाही. इंटरनेट तपासा."],
-    monRemoved:["Payment removed", "भरणा काढला"],
+    monRemoved:["Entry cancelled", "नोंद रद्द केली"],
     monAllPaid:["Everyone has paid for this month.", "या महिन्याची वर्गणी सर्वांनी भरली आहे."],
     monRemoveMany:["Receipt {no} also covers: {m}. All these months will be unpaid again.", "पावती {no} मध्ये हे महिनेही आहेत: {m}. हे सर्व महिने पुन्हा बाकी होतील."],
     memReceiptBtn:["Receipt", "पावती"],
@@ -3634,6 +3816,25 @@ var MMAdmin = (function(){
     s6BlkReqOwn:["Has a loan request that is still waiting. Reject or cancel it first.", "कर्जाची विनंती अजून प्रतीक्षेत आहे. आधी ती नाकारा किंवा रद्द करा."],
     s6BlkReqG:["Is named as guarantor in the waiting loan request of {b}. Ask for another guarantor first.", "{b} यांच्या प्रतीक्षेतील कर्ज विनंतीत जामीनदार आहे. आधी दुसरा जामीनदार मागा."],
     s6LeaveGone:["The request to leave was taken back or declined. Nothing was saved.", "संस्था सोडण्याची विनंती मागे घेतली किंवा नाकारली गेली. काहीही जतन केले नाही."],
+    s6LeaveFrom:["Two months’ notice: earliest leaving date {d}", "दोन महिन्यांची सूचना: सोडण्याची सर्वात लवकरची तारीख {d}"],
+    moRules:["Society rules", "सोसायटीचे नियम"],
+    moRecords:["Records and archive", "नोंदी आणि संग्रह"],
+    lnChgG:["Change guarantor", "जामीनदार बदला"],
+    arNote:["Entries up to {m} are in the archive. Admin1 can open the archive Sheet under Records and archive.", "{m} पर्यंतच्या नोंदी संग्रहात आहेत. admin1 “नोंदी आणि संग्रह” मधून संग्रहाची शीट उघडू शकतो."],
+    arRun:["A year is being archived. Nothing else can be saved until it is finished. Please wait a few minutes.", "एका वर्षाचा संग्रह सुरू आहे. तो पूर्ण होईपर्यंत दुसरे काही जतन होणार नाही. काही मिनिटे थांबा."],
+    arIn:["This entry is in the archive and cannot be changed.", "ही नोंद संग्रहात आहे आणि बदलता येत नाही."],
+    arExcel:["A year has been archived, so the Excel import, its check and the clean-up are no longer possible.", "एका वर्षाचा संग्रह झाला आहे, त्यामुळे एक्सेल आयात, तपासणी आणि स्वच्छता आता शक्य नाही."],
+    tCarried:["Carried forward from the archive", "संग्रहातून पुढे आणलेली शिल्लक"],
+    au_archive_started:["Archiving a year started", "वर्षाचा संग्रह सुरू केला"],
+    au_archive_done:["Year archived", "वर्षाचा संग्रह पूर्ण"],
+    au_archive_stopped:["Archiving stopped, nothing changed", "संग्रह थांबवला, काहीही बदलले नाही"],
+    au_archive_undone:["Archive put back, nothing changed", "संग्रह मागे घेतला, काहीही बदलले नाही"],
+    au_archive_look:["Archive needs a look", "संग्रह तपासणे आवश्यक"],
+    au_guarantor_change_asked:["New guarantor asked", "नवीन जामीनदाराला विचारले"],
+    au_guarantor_change_refused:["New guarantor said no", "नवीन जामीनदाराने नकार दिला"],
+    au_guarantor_change_stopped:["Change of guarantor stopped", "जामीनदार बदलणे थांबवले"],
+    au_guarantor_changed:["Guarantor changed", "जामीनदार बदलला"],
+    au_rules_changed:["Society rules changed", "सोसायटीचे नियम बदलले"],
     s6LeaveBy:["Asked to leave on {d}", "{d} रोजी संस्था सोडण्याची विनंती केली"],
     au_payment_reported:["Payment reported", "पेमेंट कळवले"],
     au_payments_paused:["Payments paused", "पेमेंट थांबवली"],
@@ -5152,9 +5353,19 @@ var MMAdmin = (function(){
       delete r.busy; monSay('');
       if(!(res && res.ok)){ monSay(errText(res), 'bad'); return; }
       var rc = res.receipts.filter(function(x){ return x.receipt === no; })[0] || { months:[month], date:r.date, mode:r.mode, ref:'', amount:r.amount };
-      if(!window.confirm(t('monDbRemoveQ', { name:r.name }) + (rc.months.length > 1 ? '\n' + t('monRemoveMany', { no:no, m:rc.months.map(memMlabel).join(', ') }) : ''))) return;
-      monVoid(id, r.name, no, month, { month:month, months:rc.months, date:rc.date, mode:rc.mode, ref:rc.ref });
+      askCancel(rc.months.length > 1 ? r.name + '\n' + t('monRemoveMany', { no:no, m:rc.months.map(memMlabel).join(', ') }) : t('monDbRemoveQ', { name:r.name })).then(function(y){ if(y) monVoid(id, r.name, no, month, { month:month, months:rc.months, date:rc.date, mode:rc.mode, ref:rc.ref }); });
     }).catch(function(){ delete r.busy; monSay(t('errNet'), 'bad'); });
+  }
+  /* The question before an entry is cancelled. The closing button says "Keep entry", because "Cancel" would mean two things here. */
+  function askCancel(txt){
+    return new Promise(function(done){
+      var el = document.getElementById('askSheet');
+      el.innerHTML = '<div class="ap-sheet" role="alertdialog" aria-modal="true"><span class="ap-grab"></span><h3>' + esc(t('ceQ')) + '</h3>' + txt.split('\n').filter(Boolean).map(function(x){ return '<p class="adm-sub">' + esc(x) + '</p>'; }).join('') +
+        '<div class="ap-btns1"><button type="button" class="ap-btn ap-danger" data-ask="cancel">' + esc(t('memVoid')) + '</button><button type="button" class="ap-btn ghost" data-ask="">' + esc(t('ceKeep')) + '</button></div></div>';
+      el.style.display = '';
+      el.onclick = function(ev){ var b = ev.target === el ? el : ev.target.closest('[data-ask]'); if(!b) return; ev.stopPropagation(); el.onclick = null; el.style.display = 'none'; el.innerHTML = ''; done(b !== el && b.getAttribute('data-ask') === 'cancel'); };
+      el.querySelector('[data-ask=""]').focus({ preventScroll:true });
+    });
   }
   function monVoid(id, name, no, month, back){
     monSay(t('monSaving')); monState.last = null; renderMonthly();
@@ -5176,7 +5387,7 @@ var MMAdmin = (function(){
       var sub = r.paid ? (r.date ? memD(r.date) : t('monPaid')) + (r.mode ? ' · ' + memModeName(r.mode) : '') : t('monUnpaid') + ' · ' + inr(r.amount);
       html += '<div class="mc-row">' + (r.paid && r.receipt ? '<button type="button" class="mc-who" data-rcid="' + esc(r.id) + '" data-rc="' + esc(r.receipt) + '"><b>' + esc(r.name) + '</b><span>' + esc(sub) + ' · <u>' + esc(t('memReceipt', { no:r.receipt })) + '</u></span></button>'
         : '<div class="mc-who"><b>' + esc(r.name) + '</b><span>' + esc(r.id + ' · ' + sub) + '</span></div>') +
-        (r.paid ? (r.receipt ? '<button type="button" class="mc-btn paid" data-act="off" data-id="' + esc(r.id) + '" aria-label="' + esc(t('monDbRemoveQ', { name:r.name })) + '">' : '<span class="mc-btn paid"' + (r.busy ? '' : ' data-act="locked"') + '>') + CHECK_SVG + esc(t('monPaidBtn', { a:inr(r.amount) })) + (r.receipt ? '</button>' : '</span>')
+        (r.paid ? (r.receipt ? '<button type="button" class="mc-btn paid" data-act="off" data-id="' + esc(r.id) + '" aria-label="' + esc(t('memVoid') + ': ' + r.name) + '">' : '<span class="mc-btn paid"' + (r.busy ? '' : ' data-act="locked"') + '>') + CHECK_SVG + esc(t('monPaidBtn', { a:inr(r.amount) })) + (r.receipt ? '</button>' : '</span>')
           : '<button type="button" class="mc-btn" data-act="on" data-id="' + esc(r.id) + '">' + esc(t('monMarkBtn', { a:inr(r.amount) })) + '</button>') + '</div>';
     });
     html = n ? html : '<p class="member-empty">' + esc(t('monNoMatch')) + '</p>';
@@ -5472,7 +5683,9 @@ var MMAdmin = (function(){
   }
   function rpDbRemove(b){
     var a = Number(b.getAttribute('data-a')), d = b.getAttribute('data-d');
-    if(!window.confirm(t('rpDbRemQ', { a:memMoney(a), d:memD(d) }))) return;
+    askCancel(t('rpDbRemQ', { a:memMoney(a), d:memD(d) })).then(function(y){ if(y) rpDbRemoveGo(b, a, d); });
+  }
+  function rpDbRemoveGo(b, a, d){
     var mo = currentRepayMonth(), rcp = b.getAttribute('data-r'), redo = { loanId:b.getAttribute('data-l'), amount:a, date:d, mode:(b.getAttribute('data-m') && b.getAttribute('data-m') !== 'Cash' ? b.getAttribute('data-m') : mem.mode), paidBy:b.getAttribute('data-pb') || 'borrower' };
     rpSay(t('monSaving'));
     admCall({ kind:'loanPayVoid', receipt:rcp, reason:'removed from Monthly' }).then(function(res){
@@ -6761,6 +6974,7 @@ var MMAdmin = (function(){
         '<button type="button" class="adm-ob" data-mem="recopen" data-i="' + i + '">' + esc(t('memOpenRc')) + '</button>' +
         (memCanVoid(r) && !gone ? '<button type="button" class="adm-ob danger mem-void" data-mem="void" data-rc="' + esc(r.receipt) + '" data-cid="' + esc(r.contribId) + '" data-k="' + esc(key) + '">' + esc(t('memVoid')) + '</button>' : '') + '</span></div>';
     });
+    if(p.archived) h += '<p class="mem-note">' + esc(t('arNote', { m:memMlabel(p.archived) })) + '</p>';
     if(n > 3) h += '<button type="button" class="mc-foldbtn" data-mem="recfold" aria-expanded="' + !!mem.recOpen + '"><span>' + esc(t(mem.recOpen ? 'memFewer' : 'memAllRc', { n:n })) + '</span><span class="chev">\u25BE</span></button>';
     h += '</div>' + (hasPen ? memPenCard(p, isOwner) : '') + (hasLoan ? lnProfileHtml(p) : '');
     if(!gone){
@@ -6906,7 +7120,7 @@ var MMAdmin = (function(){
   }
   function memReceiptText(){
     var r = mem.rc.r;
-    return [waB('WITH US Society'), waB(rcTitle(r)), '', t('memMember') + ': ' + waSafe(r.name) + ' (' + r.memberId + ')'].concat(rcRows().map(function(x){ return x[0] + ': ' + waSafe(x[1]); }), ['', t('rcThanks')]).join('\n');
+    return [waB('WITH US Foundation'), waB(rcTitle(r)), '', t('memMember') + ': ' + waSafe(r.name) + ' (' + r.memberId + ')'].concat(rcRows().map(function(x){ return x[0] + ': ' + waSafe(x[1]); }), ['', t('rcThanks')]).join('\n');
   }
   function memReceiptView(r, mobile, o){
     o = o || {}; mem.kind = 'receipt';
@@ -7167,6 +7381,7 @@ var MMAdmin = (function(){
     if(open && l.pastDue) btns.push('<button type="button" class="ap-btn ghost" data-mem="lnmarkod" data-lid="' + esc(l.id) + '">' + esc(t('lnMarkOd')) + '</button>');
     if(open && isOwner && l.status === 'Overdue') btns.push('<button type="button" class="ap-btn ghost" data-mem="lnunmarkod" data-lid="' + esc(l.id) + '">' + esc(t('lnUnmarkOd')) + '</button>');
     if(open && isOwner && l.late > 0 && !l.lateWaived) btns.push('<button type="button" class="ap-btn ghost" data-mem="lnwaive" data-lid="' + esc(l.id) + '" data-a="' + l.late + '">' + esc(t('lnWaiveLate')) + '</button>');
+    if(open && d.guarantors.length) btns.push('<button type="button" class="ap-btn ghost" data-mem="mmopen" data-v="change" data-a="' + esc(l.id) + '">' + esc(t('lnChgG')) + '</button>');
     if(l.memberId) btns.push('<button type="button" class="ap-btn ghost" data-mem="open" data-id="' + esc(l.memberId) + '">' + esc(t('memMember')) + '</button>');
     btns.push('<button type="button" class="ap-btn ghost" data-mem="close">' + esc(t('memClose')) + '</button>');
     memSheetShow(h + '<div class="ap-btnrow">' + btns.join('') + '</div>');
@@ -7335,9 +7550,11 @@ var MMAdmin = (function(){
     if(act === 'lnpaysave'){ lnPaySave(tg); return true; }
     if(act === 'lnvoid'){
       var key = tg.getAttribute('data-rc');
-      if(mem.armed !== 'lv:' + key){ mem.armed = 'lv:' + key; tg.textContent = t('memTapVoid'); tg.classList.add('arm'); return true; }
-      mem.armed = ''; tg.disabled = true;
-      admCall({ kind:'loanPayVoid', receipt:key }).then(function(res){ if(res && res.ok){ admSay(t('memRemoved')); memLoad(true); lnBookLoad(); lnOpen(ln.ctx); } else { tg.disabled = false; admSay(lnErr(res)); } }).catch(function(){ tg.disabled = false; admSay(t('errNet')); });
+      var pr = (ln.det.payments || []).filter(function(x){ return x.receipt === key; })[0] || {};
+      askCancel(key + ' · ' + t('rpDbRemQ', { a:memMoney(pr.amount), d:memD(pr.date) })).then(function(y){
+        if(!y) return; tg.disabled = true;
+        admCall({ kind:'loanPayVoid', receipt:key }).then(function(res){ if(res && res.ok){ admSay(t('memRemoved')); memLoad(true); lnBookLoad(); lnOpen(ln.ctx); } else { tg.disabled = false; admSay(lnErr(res)); } }).catch(function(){ tg.disabled = false; admSay(t('errNet')); });
+      });
       return true;
     }
     if(act === 'lnmarkod'){ lnMarkOverdue(lid, tg); return true; }
@@ -7374,8 +7591,8 @@ var MMAdmin = (function(){
     }).catch(function(){ fp.loading = false; });
   }
   function fpCat(c){ var k = 'fpC' + c, v = t(k); return v === k ? c : v; }
-  function fpTypeName(r){ if(r.type === 'expense' && r.category === 'Imported' && r.note) return r.note; return r.type === 'expense' ? fpCat(r.category) : t({ loan_extra:'fpTLoanExtra', loan_late_extra:'fpTLate', penalty_paid:'fpTPenalty', joining_fee:'fpTJoin', opening:'fpTOpening' }[r.type] || 'fpTExpense'); }
-  function fpSrcName(k){ return { loan_extra:t('fpTLoanExtra'), loan_late_extra:t('fpTLate'), penalty_paid:t('fpTPenalty'), joining_fee:t('fpTJoin'), opening:t('fpTOpening') }[k] || fpCat(k); }
+  function fpTypeName(r){ if(r.type === 'expense' && r.category === 'Imported' && r.note) return r.note; return r.type === 'expense' ? fpCat(r.category) : t({ loan_extra:'fpTLoanExtra', loan_late_extra:'fpTLate', penalty_paid:'fpTPenalty', joining_fee:'fpTJoin', opening:'fpTOpening', carried:'tCarried' }[r.type] || 'fpTExpense'); }
+  function fpSrcName(k){ return { loan_extra:t('fpTLoanExtra'), loan_late_extra:t('fpTLate'), penalty_paid:t('fpTPenalty'), joining_fee:t('fpTJoin'), opening:t('fpTOpening'), carried:t('tCarried') }[k] || fpCat(k); }
   function fpStats(d){
     function s(cls, k, v){ return '<div class="mc-stat ' + cls + '"><span>' + esc(t(k)) + '</span><small class="fp-fy">' + esc(d.fy.label) + '</small><b>' + esc(memMoney(v)) + '</b></div>'; }
     return '<div class="mc-stats two">' + s('paid', 'fpIn', d.thisFy.totalIn) + s('pend', 'fpOut', d.thisFy.totalOut) + '</div>';
@@ -7472,7 +7689,7 @@ var MMAdmin = (function(){
   }
   function fpRemoveOpen(id, amount, cat){
     fp.form = { id:id, reason:'' }; mem.kind = 'fpremove';
-    memSheetShow('<h3>' + esc(t('fpRemoveTitle')) + '</h3><div class="ap-note" id="memMsg" style="display:none;"></div><p class="adm-sub">' + esc(t('fpRemoveSub', { a:memMoney(amount), c:fpCat(cat) })) + '</p>' + memFld(t('penReason'), '<input class="adm-in" data-f="fpreason" type="text" maxlength="120" autocomplete="off">') + '<div class="ap-btnrow"><button type="button" class="ap-btn ap-danger" data-mem="fpremovesave">' + esc(t('fpRemoveSave')) + '</button><button type="button" class="ap-btn ghost" data-mem="fpback">' + esc(t('memCancel')) + '</button></div>');
+    memSheetShow('<h3>' + esc(t('fpRemoveTitle')) + '</h3><div class="ap-note" id="memMsg" style="display:none;"></div><p class="adm-sub">' + esc(t('fpRemoveSub', { a:memMoney(amount), c:fpCat(cat) })) + '</p>' + memFld(t('penReason'), '<input class="adm-in" data-f="fpreason" type="text" maxlength="120" autocomplete="off">') + '<div class="ap-btnrow"><button type="button" class="ap-btn ap-danger" data-mem="fpremovesave">' + esc(t('fpRemoveSave')) + '</button><button type="button" class="ap-btn ghost" data-mem="fpback">' + esc(t('ceKeep')) + '</button></div>');
   }
   function fpRemoveSave(btn){
     var f = fp.form, say = function(m){ var e = document.getElementById('memMsg'); if(e){ e.textContent = m; e.style.display = 'block'; } };
@@ -7584,7 +7801,7 @@ var MMAdmin = (function(){
     'Contribution due per member for the month':'महिन्याची प्रत्येक सदस्याची वर्गणी', 'Members with unpaid past months':'मागील महिने बाकी असलेले सदस्य', 'All months':'सर्व महिने', 'All dates':'सर्व तारखा', 'Deposit and fine-pot movements':'ठेव आणि दंड निधीतील नोंदी', 'Open loans and their guarantors':'चालू कर्जे आणि त्यांचे जामीनदार',
     'Member exits and defaulted-loan deductions':'सदस्य बाहेर पडणे आणि बुडीत कर्जाची वसुली', 'Latest entries':'अलीकडील नोंदी',
     'Contributions collected':'जमा वर्गणी', 'Opening deposits':'सुरुवातीच्या ठेवी', 'Exit refunds paid':'दिलेले परतावे', 'Deducted for defaulted loans':'बुडीत कर्जासाठी कपात', 'Joining fees':'प्रवेश शुल्क', 'Penalties paid':'भरलेले दंड', 'Loan extra':'कर्जावरील जादा आकार', 'Expenses':'खर्च', 'Loans given (principal)':'दिलेली कर्जे (मुद्दल)', 'Principal returned':'परत आलेली मुद्दल', 'Deposit pot now':'ठेव खाते आज', 'Fine pot now':'दंड निधी आज', 'Loan principal out now':'बाहेर असलेली मुद्दल आज' };
-  var RP_CODE = { contribution:['Contribution', 'वर्गणी'], opening:['Opening balance', 'सुरुवातीची शिल्लक'], exit_refund:['Exit refund', 'बाहेर पडताना परतावा'], settlement:['Loan settlement', 'कर्ज वसुली'], joining_fee:['Joining fee', 'प्रवेश शुल्क'], penalty_paid:['Penalty', 'दंड'], loan_extra:['Loan extra', 'कर्जावरील जादा आकार'], loan_late_extra:['Late extra', 'उशिराचे अतिरिक्त'], expense:['Expense', 'खर्च'] };
+  var RP_CODE = { contribution:['Contribution', 'वर्गणी'], opening:['Opening balance', 'सुरुवातीची शिल्लक'], exit_refund:['Exit refund', 'बाहेर पडताना परतावा'], settlement:['Loan settlement', 'कर्ज वसुली'], joining_fee:['Joining fee', 'प्रवेश शुल्क'], penalty_paid:['Penalty', 'दंड'], loan_extra:['Loan extra', 'कर्जावरील जादा आकार'], loan_late_extra:['Late extra', 'उशिराचे अतिरिक्त'], expense:['Expense', 'खर्च'], carried:['Carried forward', 'पुढे आणलेली शिल्लक'] };
   /* The server sends 2026-12-15. People read 15/12/2026, and a month as Dec 2026. A financial year such as 2026-27 stays. */
   function dateText(v){
     return typeof v !== 'string' ? v : v.replace(/(^|[^\w-])(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}:\d{2})(?::\d{2})?(?:\.\d+)?(?:Z|[+]\d{2}:\d{2})?)?(?![\w-])/g, function(m, a, y, mo, d, tm){ return a + d + '/' + mo + '/' + y + (tm ? ' ' + tm : ''); })
@@ -7658,7 +7875,7 @@ var MMAdmin = (function(){
   }
   function s6ExitRender(msg){
     var d = s6.exit.data, h = '<h3>' + esc(t('s6ExitTitle')) + '</h3><p class="adm-sub">' + esc(d.member.name + ' · ' + d.member.id) + '</p><div class="ap-note" id="memMsg" style="' + (msg ? '' : 'display:none;') + '">' + esc(msg || '') + '</div>';
-    if(d.leave) h += '<p class="adm-sub"><b>' + esc(t('s6LeaveBy', { d:memD(String(d.leave.at).slice(0, 10)) })) + '</b>' + (d.leave.reason ? '<br>' + esc(d.leave.reason) : '') + '</p>';
+    if(d.leave) h += '<p class="adm-sub"><b>' + esc(t('s6LeaveBy', { d:memD(String(d.leave.at).slice(0, 10)) })) + '</b><br>' + esc(t('s6LeaveFrom', { d:memD(d.leave.from) })) + (d.leave.reason ? '<br>' + esc(d.leave.reason) : '') + '</p>';
     if(d.blocks.length){
       h += '<div class="ap-warn">' + esc(t('s6ExitBlocked')) + '</div><div class="adm-card">' + d.blocks.map(function(b){
         return '<div class="adm-sub">' + esc(b.type === 'open-loan' ? t('s6BlkLoan', { l:b.loanId, a:memMoney(b.amount) }) : b.type === 'guarantor' ? t('s6BlkG', { l:b.loanId, b:b.borrower }) : b.type === 'claims-waiting' ? t('s6BlkClaims', { n:b.count }) : b.type === 'request-waiting' ? t(b.own ? 's6BlkReqOwn' : 's6BlkReqG', { b:b.borrower || '' }) : t('s6BlkExited')) + '</div>';
@@ -7835,7 +8052,7 @@ var MMAdmin = (function(){
   }
   function s6RepShow(){
     var r = s6.rep.res = s6Local(s6.rep.src), cap = s6.rep.cap || 60;
-    var h = '<h3>' + esc(r.title) + '</h3><p class="adm-sub">' + esc((r.sub ? r.sub + ' · ' : '') + t('s6Rows', { n:r.total })) + '</p>';
+    var h = '<h3>' + esc(r.title) + '</h3><p class="adm-sub">' + esc((r.sub ? r.sub + ' · ' : '') + t('s6Rows', { n:r.total })) + '</p>' + (r.archived ? '<div class="ap-warn">' + esc(t('arNote', { m:memMlabel(r.archived) })) + '</div>' : '');
     var view = s6.rep.view || (window.innerWidth < 640 ? 'cards' : 'table');
     if(r.rows.length) h += '<div class="mc-chips" style="margin:0 0 8px;"><button type="button" class="mc-chip' + (view === 'cards' ? ' active' : '') + '" data-mem="s6view" data-v="cards">' + esc(t('viewCards')) + '</button><button type="button" class="mc-chip' + (view === 'table' ? ' active' : '') + '" data-mem="s6view" data-v="table">' + esc(t('viewTable')) + '</button></div>';
     h += r.rows.length ? (view === 'cards' ? '<div class="s6wrap cards" id="s6tbl">' + s6Cards(r, cap) + '</div>' : '<div class="s6wrap" id="s6tbl">' + s6Table(r, cap, false) + '</div>') : '<p class="adm-sub">' + esc(t('s6Empty')) + '</p>';
@@ -7867,7 +8084,7 @@ var MMAdmin = (function(){
   function s6Xlsx(){
     var r = s6.rep.res; if(!r) return;
     if(typeof XLSX === 'undefined'){ loadXlsx(s6Xlsx, function(){ admSay(t('admNoXlsx')); }); return; }
-    var aoa = [['WITH US Society'], [r.title], [r.sub || ''], [t('s6Generated', { d:memD(mem.today) })], []].concat([r.cols]).concat(r.rows), bold = [1, 2, 6];
+    var aoa = [['WITH US Foundation'], [r.title], [r.sub || ''], [t('s6Generated', { d:memD(mem.today) })], []].concat([r.cols]).concat(r.rows), bold = [1, 2, 6];
     if(r.foot){ aoa.push(r.foot); bold.push(aoa.length); }
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     s6.rep.src.rows.forEach(function(row, i){ row.forEach(function(v, k){                  // real dates, so that Excel can sort and filter them
@@ -7883,7 +8100,7 @@ var MMAdmin = (function(){
   function s6Pdf(){
     var r = s6.rep.res; if(!r) return;
     var wide = r.cols.length > 6, css = '@page{ size:A4 ' + (wide ? 'landscape' : 'portrait') + '; margin:12mm; } body{ font-family:Mukta,"Noto Sans Devanagari",Arial,Helvetica,sans-serif; color:#111; font-size:11px; } h1{ font-size:16px; margin:0 0 2px; font-weight:700; } h2{ font-size:14px; font-weight:700; margin:0 0 2px; color:#222; } p{ margin:0 0 10px; color:#666; font-size:10px; } table{ border-collapse:collapse; width:100%; } th,td{ border-bottom:1px solid #ccc; padding:3px 5px; text-align:left; vertical-align:top; } th{ background:#eee; font-weight:700; } td.n,th.n{ text-align:right; } tfoot td{ font-weight:700; border-top:2px solid #333; } thead{ display:table-header-group; } tr{ page-break-inside:avoid; }';
-    var doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc('WITH US ' + r.title) + '</title><style>' + css + '</style></head><body><h1>WITH US Society</h1><h2>' + esc(r.title) + '</h2><p>' + esc((r.sub ? r.sub + ' · ' : '') + t('s6Generated', { d:memD(mem.today) }) + ' · ' + t('s6Rows', { n:r.total })) + '</p>' + s6Table(r, 5000, true) + '</body></html>';
+    var doc = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc('WITH US ' + r.title) + '</title><style>' + css + '</style></head><body><h1>WITH US Foundation</h1><h2>' + esc(r.title) + '</h2><p>' + esc((r.sub ? r.sub + ' · ' : '') + t('s6Generated', { d:memD(mem.today) }) + ' · ' + t('s6Rows', { n:r.total })) + '</p>' + s6Table(r, 5000, true) + '</body></html>';
     var old = document.getElementById('s6frame'); if(old) old.remove();
     var f = document.createElement('iframe'); f.id = 's6frame'; f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed; right:0; bottom:0; width:1px; height:1px; border:0; opacity:0;';
     document.body.appendChild(f);
@@ -7901,11 +8118,11 @@ var MMAdmin = (function(){
     document.getElementById('headerMenuPanel').innerHTML = '<div class="menu-who">' + esc(t('menuSigned')) + '<b>' + esc(w ? w.u : '-') + '</b></div>' +
       grp(t('moGMoney'), [li('s6wa', t('waMenu')), li('s6reports', t('s6BtnReports')), li('s6close', t('s6BtnClose'))]) +
       grp(t('moGCheck'), [li('s6xc', t('xcMenu')), li('s6audit', t('moAudit'))]) +
-      grp(t('moGMembers'), [li('mmposts', t('moPosts')), li('mmleave', t('moLeave')), li('mmnotes', t('moNotes'))]) +
+      grp(t('moGMembers'), [li('mmposts', t('moPosts')), li('mmleave', t('moLeave')), li('mmnotes', t('moNotes')), li('mmrules', t('moRules'))]) +
       grp(t('moGAdmin'), [li('s6settings', t('moSettings'))].concat(owner ? [li('admins', t('moAdmins'))] : [], [li('s6version', t('moVersion'))])) +
-      grp(t('moGRecords'), [li('xl', t('xlOld'))]) +
+      grp(t('moGRecords'), [li('mmrecords', t('moRecords')), li('xl', t('xlOld'))]) +
       grp(t('moGFile'), [li('clear', t('clearData')), li('choose', t('chooseFile')), li('process', t('processFile'), '', !ready)]) + '<p class="menu-status" id="fileStatus" role="status"' + (fs ? '' : ' hidden') + '>' + esc(fs) + '</p>' +
-      grp(t('moGAccount'), [li('logout', t('logout'), ' danger')]);
+      grp(t('moGAccount'), [li('switch', t('moSwitch')), li('logout', t('logout'), ' danger')]);
   }
   function xlNote(){
     var n = document.getElementById('xlNote'), has = allRows.length || allMembers.members.length; if(!n) return;
@@ -8077,7 +8294,7 @@ var MMAdmin = (function(){
     memSheetShow(h + '<div class="s6-btns" style="margin-top:12px;"><button type="button" class="ap-btn" data-mem="s6xc">' + esc(t('xcAgain')) + '</button><button type="button" class="ap-btn ghost" data-mem="s6more">' + esc(t('s6Back')) + '</button></div>');
   }
   var st6 = { data:null, key:'' };
-  var BUILD_INFO = { app:'V40.1', date:'29/12/2026' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
+  var BUILD_INFO = { app:'V40.3', date:'01/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
   function s6VerOpen(){
     mem.kind = 's6form'; var w = getWho() || {}, v = { cache:'', sc:'', gl:null };
     function row(l, x){ return '<div class="adm-act"><span>' + esc(t(l)) + '</span><b>' + esc(x) + '</b></div>'; }
@@ -8221,9 +8438,11 @@ var MMAdmin = (function(){
     if(act === 'penwaivesave'){ penWaiveSave(tg); return; }
     if(act === 'penvoid'){
       var pk = tg.getAttribute('data-rc');
-      if(mem.armed !== 'pv:' + pk){ mem.armed = 'pv:' + pk; tg.textContent = t('memTapVoid'); tg.classList.add('arm'); return; }
-      mem.armed = ''; tg.disabled = true; var ppid = mem.prof && mem.prof.member.id;
-      admCall({ kind:'penaltyPayVoid', receipt:pk }).then(function(res){ if(res && res.ok){ admSay(t('memRemoved')); memLoad(true); memOpenProfile(ppid); } else { tg.disabled = false; admSay(memErr(res)); } }).catch(function(){ tg.disabled = false; admSay(t('errNet')); });
+      var ppid = mem.prof && mem.prof.member.id, pp = mem.prof && mem.prof.penaltyPayments.filter(function(x){ return x.receipt === pk; })[0] || {};
+      askCancel(t('ceWhat', { r:pk, a:memMoney(pp.amount), m:(pp.months || []).map(memMlabel).join(', ') })).then(function(y){
+        if(!y) return; tg.disabled = true;
+        admCall({ kind:'penaltyPayVoid', receipt:pk }).then(function(res){ if(res && res.ok){ admSay(t('memRemoved')); memLoad(true); memOpenProfile(ppid); } else { tg.disabled = false; admSay(memErr(res)); } }).catch(function(){ tg.disabled = false; admSay(t('errNet')); });
+      });
       return;
     }
     if(act === 'rcopy'){ if(mem.rc) memCopy(memReceiptText()); return; }
@@ -8234,12 +8453,13 @@ var MMAdmin = (function(){
       return;
     }
     if(act === 'void'){
-      var key = tg.getAttribute('data-k');
-      if(mem.armed !== 'void:' + key){ mem.armed = 'void:' + key; tg.textContent = t('memTapVoid'); tg.classList.add('arm'); return; }
-      mem.armed = ''; tg.disabled = true;
+      var key = tg.getAttribute('data-k'), cr = mem.prof.receipts.filter(function(x){ return (x.receipt || x.contribId) === key; })[0] || {};
       var rc = tg.getAttribute('data-rc'), req = rc ? { kind:'contribVoid', receipt:rc } : { kind:'contribVoid', contribId:tg.getAttribute('data-cid') };
       var vid = mem.prof && mem.prof.member.id;
-      admCall(req).then(function(res){ if(res && res.ok){ admSay(t('memRemoved')); memLoad(true); memOpenProfile(vid); } else { tg.disabled = false; admSay(memErr(res)); } }).catch(function(){ tg.disabled = false; admSay(t('errNet')); });
+      askCancel(t('ceWhat', { r:rc || mem.prof.member.name, a:memMoney(cr.amount), m:(cr.months || []).map(memMlabel).join(', ') })).then(function(y){
+        if(!y) return; tg.disabled = true;
+        admCall(req).then(function(res){ if(res && res.ok){ admSay(t('memRemoved')); memLoad(true); memOpenProfile(vid); } else { tg.disabled = false; admSay(memErr(res)); } }).catch(function(){ tg.disabled = false; admSay(t('errNet')); });
+      });
       return;
     }
   }
@@ -8483,6 +8703,9 @@ var MMAdmin = (function(){
       case 'no-recent-backup': return t('errBackup');
       case 'no-dataset': return t('admNoData');
       case 'claim-waiting': return t('mmEClaim');
+      case 'archive-running': return t('arRun');
+      case 'in-archive': return t('arIn');
+      case 'archive-exists': return t('arExcel');
       case 'claims-waiting': return t('mmQWaits', { n:r.count || '' });
       case 'use-request': return t('mmQReqU');
       case 'request-waiting': return t('mmQReqW');
@@ -8652,7 +8875,7 @@ var MMAdmin = (function(){
       flip:function(what){ document.getElementById(what === 'lang' ? 'langToggle' : 'themeToggle').click(); },
       counts:function(r){ mm.counts = r; mmButtons(); },
       get token(){ return getToken(); }, tick:function(){ if(getToken()) MMPhone.tick(SYNC_URL, { kind:'mmTick', token:getToken() }); },
-      exit:function(id){ s6ExitOpen(id); },
+      exit:function(id){ s6ExitOpen(id); }, loan:function(id){ lnOpen(id); },
       changed:mmChanged
     });
   }
@@ -8676,10 +8899,10 @@ var MMAdmin = (function(){
   /* Something was saved in the member module: every figure on this page may be different now. */
   function mmChanged(kind){
     admMemo = {}; admGen++; mm.homeAt = 0; s6.dashAt = 0;
-    if(/^(mm|post)/.test(kind)) return;
+    if(/^(mm|post|rules)/.test(kind)) return;
     mem.mvCache = {}; mem.msum = null; s6.close = null; memLoad(true); lnBookLoad(); fpLoad(true); pullApps();
     if(dbMon()){ monDbLoad(currentMonthObj().key, true); monDbSummary(); rpDbRefresh(); }
-    if(mem.kind === 'profile' && mem.prof) memOpenProfile(mem.prof.member.id);
+    if(mem.kind === 'profile' && mem.prof) memOpenProfile(mem.prof.member.id); else if(mem.kind === 'ln' && ln.ctx) lnOpen(ln.ctx);
     if(document.getElementById('s6months')) s6CloseOpen('');
   }
 

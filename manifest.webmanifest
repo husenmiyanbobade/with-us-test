@@ -1,8 +1,8 @@
 {
-  "id": "/with-us-society/",
-  "name": "WITH US Society",
+  "id": "/with-us-foundation/",
+  "name": "WITH US Foundation",
   "short_name": "WITH US",
-  "description": "Savings, loans and payments of WITH US Society",
+  "description": "Savings, loans and payments of WITH US Foundation",
   "lang": "en",
   "dir": "ltr",
   "categories": ["finance"],
