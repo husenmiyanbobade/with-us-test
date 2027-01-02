@@ -791,6 +791,8 @@ function loadXlsx(cb, fail){
   .hd-acts{ margin-left:auto; display:flex; gap:6px; }
   .hd-btn, #langToggle.hd-btn{ min-width:44px; height:44px; min-height:44px; padding:0; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; cursor:pointer; }
   #langToggle.hd-btn{ padding:0 12px; }
+  #notesBtn{ position:relative; }
+  #notesBtn i{ position:absolute; top:8px; right:9px; width:11px; height:11px; border-radius:50%; background:#E5383B; border:2px solid #fff; }
   .hd-btn[aria-expanded="true"]{ background:rgba(255,255,255,.18); }
   .hd-btn svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   #headerMenuBtn svg{ fill:currentColor; stroke:none; }
@@ -872,7 +874,7 @@ function loadXlsx(cb, fail){
   .adm-pill, .mem-pill, .ap-pill, .rp-pill, .status-pill, .member-tag{ font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; border:0; background:var(--gold-soft); color:var(--ink); }
   .adm-pill.on, html[data-theme="dark"] .adm-pill.on, .mem-pill.green, .rp-pill.ok, .ap-pill{ background:var(--green-soft); color:var(--green); }
   .adm-pill.off, .mem-pill.red, .rp-pill.bad, .ap-pill.bad{ background:var(--rust-soft); color:var(--rust); }
-  .mem-pill.gold, .mem-pill.soft, .rp-pill.due{ background:var(--amber-soft); color:var(--amber); }
+  .mem-pill.gold, .mem-pill.soft{ background:var(--amber-soft); color:var(--amber); }
   .mem-pill.dot::before, .rp-pill::before{ content:''; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:currentColor; }
   .ap-warn, .rp-effect{ background:var(--warn); color:var(--amber); border:1.5px solid var(--warn-b); border-radius:12px; padding:8px 10px; font-size:13px; line-height:1.45; }
   .ap-note{ background:var(--bad); color:var(--rust); border:1.5px solid var(--bad-b); border-radius:12px; padding:8px 10px; font-size:13.5px; }
@@ -924,7 +926,7 @@ function loadXlsx(cb, fail){
   .mc-msg{ font-size:13.5px; margin:4px 2px; min-height:0; }
   .mc-msg:empty{ display:none; }
   .rp-sum{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; margin:0 2px; font-size:13px; color:var(--ink-soft); }
-  .rp-sum b{ color:var(--ink); } .rp-sum b.g{ color:var(--green); } .rp-sum b.a{ color:var(--amber); } .rp-sum b.r{ color:var(--rust); }
+  .rp-sum b{ color:var(--ink); } .rp-sum b.g{ color:var(--green); } .rp-sum b.r{ color:var(--rust); }
   .mode-row{ margin:8px 0; }
   .mode-lbl{ font-size:13px; font-weight:600; color:var(--ink-soft); margin:0 4px 0 0; }
   .mc-actions, #monthlySection .mc-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
@@ -1160,8 +1162,6 @@ function loadXlsx(cb, fail){
 .mm .kv small{display:block;font-size:13px}
 .mm .kv b.ok{color:var(--paid)}
 .mm .kv b.no{color:var(--od)}
-.mm .total-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;margin-top:4px;border-top:1px solid var(--line)}
-.mm .total-row b{font-size:22px}
 .mm .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .mm .tile{background:var(--tile_main);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px}
 .mm .tile span{display:block;font-size:13px;color:var(--mute);font-weight:600}
@@ -1254,6 +1254,7 @@ function loadXlsx(cb, fail){
 .mm .sign{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 14px}
 .mm .sign::before{content:'';flex:2 0 0;min-height:calc(54px + env(safe-area-inset-top))}
 .mm .sign::after{content:'';flex:3 0 0;min-height:calc(12px + env(safe-area-inset-bottom))}
+.mm .slink{display:flex;align-items:center;justify-content:center;min-height:44px;margin:4px auto -8px;padding:0 16px;border:0;background:transparent;color:var(--outline);font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mm .sbox{flex:none;width:100%;max-width:400px}
 .mm .sbox .note{margin-bottom:8px}
 .mm .sbox>:last-child,.mm .sbox>:last-child>.note{margin-bottom:0}
@@ -1272,6 +1273,7 @@ function loadXlsx(cb, fail){
 .mm .ph b{font-size:18px;display:block;line-height:1.3}
 .mm .ph small{color:var(--mute);font-size:13.5px}
 .mm .bday{background:var(--due_bg);border-color:var(--accent);color:var(--due)}
+.mm .steps .alt{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .mm .shot{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin:6px 0 4px}
 .mm .shot div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14.5px;gap:8px}
 .mm .shot div:last-child{border-bottom:0}
@@ -1286,12 +1288,6 @@ function loadXlsx(cb, fail){
 .mm .ck.wa i{background:var(--due_bg);color:var(--due)}
 .mm .ck i svg{width:13px;height:13px;stroke-width:3}
 .mm .ck small{display:block;color:var(--mute);font-size:13px}
-.mm .pc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;color:var(--ink);text-align:left;font-size:15px;line-height:1.35}
-.mm .pc.on{border-color:var(--btn)}
-.mm .pc .mid{flex:1;min-width:0;overflow-wrap:anywhere}
-.mm .pc b{display:block}
-.mm .pc small{display:block;font-size:13px;color:var(--mute)}
-.mm .pc .r{font-size:17px;font-weight:700;flex:none}
 .mm .load{padding:40px 16px;text-align:center;color:var(--mute);font-size:15px}
 .mm .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--btn);margin:0 auto 12px;animation:mmspin .9s linear infinite}
 .mm .toast{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;text-align:center;z-index:20}
@@ -1341,6 +1337,83 @@ html.mm-open{overflow:hidden}
 .sx-b{position:absolute;right:0;top:0;bottom:0;width:44px;min-height:0;padding:0;border:0;background:transparent;color:var(--mute,var(--ink-soft));display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .sx input:placeholder-shown + .sx-b{display:none}
+/* Member app, V40.6: soft colours on Home, Payments, Loans and Profile. Teal is the only strong one. */
+.mm .h-dep,.mm .t-n{--sf:#EEF7F6;--ic:#2F757B;--sfd:#173739;--icd:#86BDBB}
+.mm .h-mon,.mm .q-mon,.mm .t-p{--sf:#F0F4FA;--ic:#4A6B99;--sfd:#18333D;--icd:#96B0D0}
+.mm .h-loan,.mm .q-loan,.mm .t-i{--sf:#F4F1F9;--ic:#6E5F98;--sfd:#1D313B;--icd:#B1A6D0}
+.mm .t-k{--sf:#FAF7EA;--ic:#7D6A2C;--sfd:#1E3430;--icd:#CBBA84}
+.mm .t-r{--sf:#F3F7EA;--ic:#5F7040;--sfd:#193530;--icd:#AEBF90}
+.mm .t-l{--sf:#F9F2F4;--ic:#875C6B;--sfd:#21313A;--icd:#C9A6B2}
+.mm .t-s{--sf:#F0F4F5;--ic:#587079;--sfd:#183135;--icd:#9FB4BC}
+.mm .h-can{--sf:#F8FAFA;--ic:#587079;--sfd:#122C2F;--icd:#9FB4BC}
+.mm .hc,.mm .tl2,.mm .q-mon,.mm .q-loan,.mm .h-can{background:var(--sf)}
+.dark .mm .hc,.dark .mm .tl2,.dark .mm .q-mon,.dark .mm .q-loan,.dark .mm .h-can,.mm.dark .hc,.mm.dark .tl2,.mm.dark .q-mon,.mm.dark .q-loan,.mm.dark .h-can{background:var(--sfd);--ic:var(--icd)}
+.mm .hc .pill.due,.mm .q-loan .pill.due{background:#F7EEDD;color:#7A5A22}.dark .mm .hc .pill.due,.dark .mm .q-loan .pill.due,.mm.dark .hc .pill.due,.mm.dark .q-loan .pill.due{background:#37321F;color:#D9BE8A}
+.mm .hc .pill.ok,.mm .q-loan .pill.ok{background:#DDEFE5;color:#2B634B}.dark .mm .hc .pill.ok,.dark .mm .q-loan .pill.ok,.mm.dark .hc .pill.ok,.mm.dark .q-loan .pill.ok{background:#1E4438;color:#9CD4BA}
+.mm .hc .pill.bad,.mm .q-loan .pill.bad{background:#F8E6E3;color:#923F3D}.dark .mm .hc .pill.bad,.dark .mm .q-loan .pill.bad,.mm.dark .hc .pill.bad,.mm.dark .q-loan .pill.bad{background:#452E2E;color:#E7B8B0}
+.mm .hc .pill,.mm .q-loan .pill{font-weight:600}
+.mm svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--ic,var(--mute))}
+.mm .hdr .hi{margin:4px 0 0;font-size:14px;line-height:1.2}
+.mm .hdr .hi + .b-title{margin:0 0 3px}
+.mm .hdr .yr{display:block;margin:2px 0 4px}
+.mm .stt{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;padding:1px 10px;border-radius:999px;background:#E3F5EE;color:#1F5C42}
+.mm .stt.bad{background:#F8E6E3;color:#8A2F2D}
+.mm .hc{display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);border-radius:14px;padding:9px 12px 11px;min-width:0}
+.mm .hc.w{grid-column:1/-1}
+.mm .hc .hh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}
+.mm .hc .hh svg{width:19px;height:19px}
+.mm .hc>b{font-size:22px;line-height:1.3;overflow-wrap:anywhere}
+.mm .hc>small{font-size:13px;line-height:1.35;color:var(--mute)}
+.mm .hc .pill{align-self:flex-start;margin:3px 0 2px}
+.mm .hc .err{margin:4px 0 0}
+.mm .hc .btn{width:100%;margin-top:auto;padding:8px 6px}
+.mm .qh{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.mm .qh .ic{width:20px;height:20px}
+.mm .q-bar{display:block;height:9px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--ic);overflow:hidden;margin:8px 0 6px}
+.mm .q-bar i{display:block;height:100%;background:var(--ic)}
+.mm .q-mon .opt,.mm .q-loan .opt{background:var(--card)}
+.mm .q-mon .opt.on,.mm .q-loan .opt.on{border-color:var(--btn)}
+.mm .q-mon .btn{margin-top:4px}
+.mm .q-open{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.mm .q-open .h3{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.mm .q-open .pill{margin-left:auto}
+.mm .q-open .z{width:18px;height:18px;color:var(--mute);flex:none}
+.mm .q-open .mut{display:block;margin:0}
+.mm .q-t{font-size:18px;line-height:1.3;margin:18px 2px 8px;scroll-margin-top:8px}
+.mm .card.q-y{padding:0 14px 4px}
+.mm .q-yh{display:flex;align-items:center;width:100%;min-height:52px;border:0;background:none;padding:8px 0;text-align:left;color:var(--ink);font:inherit;font-size:17px;font-weight:700}
+.mm .q-yh small{display:block;font-size:13px;font-weight:500;line-height:1.35;color:var(--mute)}
+.mm .q-yh .go{transform:rotate(90deg)}
+.mm .q-r{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;text-align:left;color:var(--ink);font:inherit;font-size:15px;line-height:1.35}
+.mm .q-r .ic{width:20px;height:20px}
+.mm .q-r span{min-width:0}
+.mm .q-r span b,.mm .q-r small{display:block}
+.mm .q-r small{font-size:13px;color:var(--mute)}
+.mm .q-r .e{margin-left:auto;white-space:nowrap;flex:none}
+.mm .k-contribution{--ic:#4A6B99;--icd:#96B0D0}
+.mm .k-loan{--ic:#6E5F98;--icd:#B1A6D0}
+.dark .mm .q-r .ic,.mm.dark .q-r .ic{color:var(--icd,var(--mute))}
+.mm .prc{background:#0F5C63;color:#fff;border-radius:16px;padding:14px 14px 12px;margin-bottom:9px}
+.dark .mm .prc,.mm.dark .prc{background:#124A50}
+.mm .who{display:flex;gap:12px;align-items:center}
+.mm .prc .av{background:rgba(255,255,255,.16);color:#fff}
+.mm .who .nm{display:block;font-size:20px;line-height:1.25;overflow-wrap:anywhere;margin-bottom:3px}
+.mm .mo{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25)}
+.mm .mo div + div{border-left:1px solid rgba(255,255,255,.25);padding-left:14px}
+.mm .mo span{display:block;font-size:13px;line-height:1.3}
+.mm .mo b{font-size:22px;line-height:1.3}
+.mm .card.dc{padding:4px 14px}
+.mm .dr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14.5px;line-height:1.35}
+.mm .dr + .dr{border-top:1px solid var(--line)}
+.mm .dr .ic{width:19px;height:19px}
+.mm .dr span{flex:1;color:var(--mute)}
+.mm .dr b{white-space:nowrap}
+.mm .tl2{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:88px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;font-size:15px;font-weight:600;line-height:1.3}
+.mm .tl2 .ic{width:24px;height:24px}
+.mm .tl2 em{position:absolute;right:12px;top:11px;font-style:normal;font-size:13px;color:var(--mute)}
+.mm .tl2.w{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:52px}
+.mm .tl2.w em{position:static;margin-left:auto}
+.mm .btn.so{background:var(--card);border-color:var(--mute);color:var(--od)}
 </style>
 </head>
 <body>
@@ -1350,6 +1423,7 @@ html.mm-open{overflow:hidden}
   <div class="brand-mark"><img src="logo-128.png" alt=""></div>
   <span class="hd-name" data-i18n="brandTop">WITH&nbsp;US Foundation</span>
   <div class="hd-acts">
+    <button class="hd-btn" id="notesBtn" type="button" data-i18n-title="moNotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><i id="notesDot" hidden></i></button>
     <button class="hd-btn" id="themeToggle" type="button" data-i18n-title="themeTitle"></button>
     <button class="hd-btn hd-lang" id="langToggle" type="button" data-i18n-title="langTitle">मराठी</button>
     <button class="hd-btn" id="headerMenuBtn" type="button" data-i18n-title="menuTitle" aria-haspopup="true" aria-expanded="false" aria-controls="headerMenuPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
@@ -1877,126 +1951,6 @@ var MMQR = (function(){
 })();
 if(typeof module !== 'undefined') module.exports = MMQR;
 
-/* Reads a bank statement on the admin's phone and compares it with the reports. Nothing of the statement is sent or saved.
-   Order: reference and amount first, the note as a second check. A note alone never confirms anything. */
-var MMMatch = (function(){
-  var MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-  var HEAD = {
-    date:[/^(tran(saction)?|txn|trans|posting|post|book(ing)?|entry)?\s*(date|dt)(\s*and\s*time|\s*time)?$/, /^date\s*(of)?\s*(transaction|txn|posting)?$/, /^(तारीख|दिनांक)$/],
-    value:[/^value\s*(date|dt)$/],
-    desc:[/particular/, /narration/, /description/, /remark/, /details/, /^transaction$/, /तपशील/],
-    credit:[/^(cr|credit|credits|deposit|deposits|money in|received|paid in)$/, /^(credit|deposit|cr)\s*\(?(amt|amount|inr|rs)?\)?$/, /^(amount|amt)\s*(credited|deposited|received)$/, /^(credit|deposit)/, /जमा/],
-    debit:[/^(dr|debit|debits|withdrawal|withdrawals|money out|paid out)$/, /^(debit|withdrawal|dr)\s*\(?(amt|amount|inr|rs)?\)?$/, /^(amount|amt)\s*(debited|withdrawn)$/, /^(debit|withdrawal)/],
-    amount:[/^(transaction |txn |tran )?(amount|amt)\s*(\(?(inr|rs)\)?)?$/, /रक्कम/],
-    type:[/^(dr\s*\/?\s*cr|cr\s*\/?\s*dr|debit\s*\/\s*credit|credit\s*\/\s*debit|dc|type|cr dr|dr cr|transaction type|txn type)$/],
-    ref:[/^(utr|rrn)/, /(utr|rrn)\s*(no|number)?$/, /ref(erence)?\s*(no|number|id)?$/, /(chq|cheque).*ref|ref.*(chq|cheque)/, /^(transaction|txn|tran)\s*(id|no|number)$/, /^(chq|cheque)\s*(no|number)?$/]
-  };
-  var clean = function(s){ return String(s === undefined || s === null ? '' : s).replace(/[\u00a0\s]+/g, ' ').trim(); };
-  var head = function(s){ return clean(s).toLowerCase().replace(/[.:*#_]/g, ' ').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim(); };
-  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
-  function iso(y, m, d){ y = +y; m = +m; d = +d; if(y < 100) y += 2000; if(m > 12 && d <= 12){ var t = m; m = d; d = t; } var x = new Date(Date.UTC(y, m - 1, d)); return y > 1999 && y < 2100 && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? y + '-' + pad(m) + '-' + pad(d) : ''; }
-  function day(v){
-    if(v instanceof Date) return isNaN(v) ? '' : iso(v.getFullYear(), v.getMonth() + 1, v.getDate());
-    if(typeof v === 'number' || /^\d{5}(\.\d+)?$/.test(clean(v))){ var n = Math.floor(+v); if(n < 36526 || n > 73050) return ''; var x = new Date(Date.UTC(1899, 11, 30) + n * 864e5); return iso(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()); }
-    var s = clean(v), m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s); if(m) return iso(m[1], m[2], m[3]);
-    m = /^(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{4}|\d{2})(?!\d)/.exec(s); if(m) return iso(m[3], m[2], m[1]);
-    m = /^(\d{1,2})[-\/. ]?([A-Za-z]{3})[A-Za-z]*[-\/. ,]*(\d{4}|\d{2})(?!\d)/.exec(s); if(m && MON.indexOf(m[2].toLowerCase()) >= 0) return iso(m[3], MON.indexOf(m[2].toLowerCase()) + 1, m[1]);
-    return '';
-  }
-  function money(v){
-    if(typeof v === 'number') return Math.round(v * 100) / 100;
-    var s = clean(v); if(!s || !/\d/.test(s)) return 0; var neg = /^\(.*\)$/.test(s) || /^-/.test(s) || /\bdr\.?$/i.test(s); s = s.replace(/(rs\.?|inr|₹|cr\.?|dr\.?)/gi, '').replace(/[(),\s+\-]/g, '');
-    return /^\d*\.?\d+$/.test(s) ? Math.round((neg ? -1 : 1) * parseFloat(s) * 100) / 100 : 0;
-  }
-  // text of a CSV file, or lines copied from the bank's page
-  function table(text){
-    text = String(text || '').replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); var tot = {}, first = text.split('\n').slice(0, 60);
-    ['\t', ',', ';', '|'].forEach(function(s){ var c = {}, best = 0; first.forEach(function(l){ var n = l.split(s).length; if(n > 2){ c[n] = (c[n] || 0) + 1; if(c[n] > best) best = c[n]; } }); tot[s] = best * (s === '\t' ? 1.5 : 1); });
-    var sep = Object.keys(tot).sort(function(a, b){ return tot[b] - tot[a]; })[0]; if(!tot[sep]) return text.split('\n').filter(function(l){ return l.trim(); }).map(function(l){ return l.trim().split(/ {2,}/); });
-    var rows = [], row = [], cell = '', q = false; for(var i = 0; i < text.length; i++){ var ch = text[i]; if(q){ if(ch === '"'){ if(text[i + 1] === '"'){ cell += '"'; i++; } else q = false; } else cell += ch; } else if(ch === '"' && !cell.trim()){ q = true; cell = ''; } else if(ch === sep){ row.push(cell); cell = ''; } else if(ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; } else cell += ch; }
-    if(cell || row.length){ row.push(cell); rows.push(row); } return rows.filter(function(r){ return r.some(function(c){ return clean(c); }); });
-  }
-  // Finds the heading row and its columns by the usual names. ok:false when the admin must choose them.
-  function columns(rows){
-    var best = null; rows.slice(0, 60).forEach(function(r, i){
-      var c = { row:i }, n = 0; Object.keys(HEAD).forEach(function(k){ for(var p = 0; p < HEAD[k].length && c[k] === undefined; p++) for(var j = 0; j < r.length; j++){ if(HEAD[k][p].test(head(r[j])) && !Object.keys(c).some(function(x){ return x !== 'row' && c[x] === j; })){ c[k] = j; n++; break; } } });
-      if(c.date === undefined && c.value !== undefined) c.date = c.value;
-      if(n > 1 && (!best || n > best.n)){ c.n = n; best = c; }
-    });
-    if(!best) return { ok:false, row:-1 };
-    best.ok = best.date !== undefined && best.desc !== undefined && (best.credit !== undefined || best.amount !== undefined); return best;
-  }
-  var key = function(rows, c){ return c.row < 0 ? '' : (rows[c.row] || []).map(head).join('|').slice(0, 300); };       // to remember the choice for this bank
-  function refs(refCell, desc){
-    var out = [], bad = false, add = function(x){ if(x && out.indexOf(x) < 0) out.push(x); }, r = typeof refCell === 'number' ? String(Math.round(refCell)) : clean(refCell).replace(/^'/, '');
-    if(/^\d(\.\d+)?e\+?\d+$/i.test(r)) bad = true;                                        // 6.29E+11: the spreadsheet has cut the number
-    else { r = r.replace(/\.0+$/, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); if(/^\d{7,11}$/.test(r) && /upi/i.test(desc)) add(('000000000000' + r).slice(-12)); if(r.length > 5 && !/^0+$/.test(r)) add(r); }
-    if(/\d\.\d+e\+\d+/i.test(desc)) bad = true;
-    String(desc || '').toUpperCase().split(/[^A-Z0-9]+/).forEach(function(w){ if(/^\d{12}$/.test(w) || (w.length > 7 && /\d{4}/.test(w))) add(w); }); return { list:out, bad:bad };
-  }
-  function lines(rows, c){
-    var out = [], start = c.row + 1; for(var i = start; i < rows.length; i++){
-      var r = rows[i], d = day(r[c.date]); if(!d){                                        // a long note that goes on in the next row
-        if(out.length && out[out.length - 1].row === i - 1 && c.desc !== undefined && clean(r[c.desc]) && !r.some(function(x, j){ return j !== c.desc && clean(x); })){ var l = out[out.length - 1]; l.desc += ' ' + clean(r[c.desc]); l.row = i; var q = refs(l.refCell, l.desc); l.refs = q.list; l.bad = q.bad; } continue; }
-      var cr = 0, dr = 0; if(c.credit !== undefined){ cr = money(r[c.credit]); dr = c.debit !== undefined ? Math.abs(money(r[c.debit])) : 0; }
-      else { var a = money(r[c.amount]), ty = c.type !== undefined ? clean(r[c.type]).toLowerCase() : (/\bcr\.?$/i.test(clean(r[c.amount])) ? 'cr' : ''); if(/^(d|dr|debit|withdraw)/.test(ty) || a < 0) dr = Math.abs(a); else cr = a; }
-      if(!(cr > 0) && !(dr > 0)) continue; var ds = clean(r[c.desc]), rf = refs(c.ref !== undefined ? r[c.ref] : '', ds);
-      out.push({ i:out.length, row:i, date:d, desc:ds, amount:cr > 0 ? cr : 0, out:dr > 0 ? dr : 0, refs:rf.list, bad:rf.bad, refCell:c.ref !== undefined ? r[c.ref] : '' });
-    } return out;
-  }
-  // everything about one statement: incoming lines, the dates it covers, and the end of an account number if the file has one
-  function statement(rows, c, today){
-    var ls = lines(rows, c), to = '', from = '', acc = ''; ls.forEach(function(l){ if(l.date > to) to = l.date; if(!from || l.date < from) from = l.date; });
-    rows.slice(0, Math.max(0, c.row)).forEach(function(r){ var s = r.map(clean).join(' '); (s.match(/\d{1,2}[-\/ ](\d{1,2}|[A-Za-z]{3,9})[-\/ ]\d{2,4}|\d{4}-\d{2}-\d{2}/g) || []).forEach(function(x){ var d = day(x); if(d && d <= today && d > to) to = d; }); if(!acc && /a\/?c|acc(oun)?t/i.test(s)){ var m = s.replace(/\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4}/g, ' ').match(/[\dX*]{5,}\d{4}(?!\d)|\d{9,18}/i); if(m) acc = m[0].slice(-4); } });
-    return { lines:ls, from:from, to:to, last4:acc, total:ls.filter(function(l){ return l.amount; }).length };
-  }
-  // What the note says. A note that the bank has cut short counts as unreadable, not as wrong.
-  function note(text, names){
-    var s = clean(text), o = { member:'', months:[], loan:'' }, m, re = /(^|[^A-Za-z0-9])M[\s\-]*(\d{4,6})(?!\d)/gi; while((m = re.exec(s))){ var id = 'M-' + m[2]; if(!names || names[id]){ o.member = id; break; } }
-    re = /(^|[^A-Za-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s\-]*(20\d\d)(?!\d)/gi; while((m = re.exec(s))) o.months.push(m[3] + '-' + pad(MON.indexOf(m[2].toLowerCase()) + 1));
-    if(!o.months.length && o.member){ m = /M[\s\-]*\d{4,6}[\s\-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s\-]*(20\d\d)(?!\d)/i.exec(s); if(m) o.months.push(m[2] + '-' + pad(MON.indexOf(m[1].toLowerCase()) + 1)); }
-    m = /(^|[^A-Za-z]|loan)[\s\-]*L[\s\-]*(\d{4,6})(?!\d)/i.exec(s); if(m) o.loan = 'L-' + m[2]; return o;
-  }
-  function says(c, line, names){
-    var n = note(line.desc, names); if(n.member && n.member !== c.memberId) return { v:'other', member:n.member };
-    if(c.purpose === 'loan'){ if(n.loan) return n.loan === c.loanId ? { v:'agrees' } : { v:'other', loan:n.loan }; if(n.months.length) return { v:'other', month:n.months[0] }; }
-    else { if(n.loan) return { v:'other', loan:n.loan }; if(n.months.length) return c.months.indexOf(n.months[n.months.length - 1]) >= 0 ? { v:'agrees' } : { v:'other', month:n.months[0] }; }
-    return { v:n.member ? 'member' : 'none' };
-  }
-  var norm = function(r){ return String(r || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); };
-  var gap = function(a, b){ return Math.abs(Date.parse(a) - Date.parse(b)) / 864e5; };
-  // The last day of a statement may be the day it was downloaded, and money can still arrive on that day. Only the days before it are complete.
-  function complete(s, d){ return !!(s && s.to && d < s.to); }
-  /* o: claims, statements { accountKey: statement }, accounts [{ key, kinds, nos, use }], used [refs already recorded], names, today
-     Result for each report: state ready | check | missing, line, account, note, why [remarks], options [lines that fit without a reference] */
-  function run(o){
-    var acc = o.accounts && o.accounts.length ? o.accounts : [{ key:'', kinds:['upi', 'bank'], nos:[] }], used = {}, st = o.statements || {}, all = [], taken = {}, res = []; (o.used || []).forEach(function(r){ used[norm(r)] = 1; });
-    acc.forEach(function(a){ if(st[a.key]) st[a.key].lines.forEach(function(l){ if(l.amount > 0) all.push({ key:a.key, l:l }); }); });
-    var outs = {}; acc.forEach(function(a){ if(st[a.key]) st[a.key].lines.forEach(function(l){ if(l.out > 0) l.refs.forEach(function(r){ (outs[r] = outs[r] || []).push(a.key + '|' + l.out); }); }); });
-    var home = function(c){ var a = acc.filter(function(x){ return c.payToNo && x.nos.indexOf(c.payToNo) >= 0; })[0]; if(a) return a.key; var k = c.app === 'Bank' ? 'bank' : 'upi', b = acc.filter(function(x){ return x.kinds.indexOf(k) >= 0; }); return (b.filter(function(x){ return x.use; })[0] || b[0] || acc[0]).key; };
-    var byRef = {}; o.claims.forEach(function(c){ var r = norm(c.ref); if(r) byRef[r] = (byRef[r] || 0) + 1; });
-    o.claims.forEach(function(c){
-      var r = norm(c.ref), h = home(c), x = { id:c.id, claim:c, state:'check', account:h, line:null, note:null, why:(c.flags || []).slice(), options:[] }, s = st[h], hits = r ? all.filter(function(a){ return a.l.refs.indexOf(r) >= 0; }) : [];
-      if(hits.length === 1){
-        var hit = hits[0]; x.line = hit.l; x.account = hit.key; taken[hit.key + '|' + hit.l.i] = 1; x.note = says(c, hit.l, o.names); if(Math.abs(hit.l.amount - c.amount) > 0.001) x.why.push('bank-amount');
-        if(hit.key !== h) x.why.push('other-account'); if(x.note.v === 'other') x.why.push('note-other'); if(used[r]) x.why.push('ref-recorded'); if(byRef[r] > 1) x.why.push('ref-twice'); if((outs[r] || []).indexOf(hit.key + '|' + hit.l.amount) >= 0) x.why.push('sent-back');
-        if(c.purpose === 'loan') x.loan = true; else if(!x.why.length) x.state = 'ready';
-      } else if(hits.length > 1){ x.why.push('several'); x.options = hits.map(function(a){ return { key:a.key, l:a.l, note:says(c, a.l, o.names) }; }); }
-      else if(!complete(s, c.paidOn)){ x.state = 'missing'; x.why.push(s ? 'statement-old' : 'statement-none'); }
-      else if(r) x.why.push(s.from > c.paidOn ? 'statement-starts-later' : 'not-found');
-      res.push(x);
-    });
-    res.forEach(function(x){ if(x.line || x.options.length || x.state === 'ready') return; var c = x.claim; x.options = all.filter(function(a){ return !taken[a.key + '|' + a.l.i] && Math.abs(a.l.amount - c.amount) < 0.001 && gap(a.l.date, c.paidOn) <= 4 && !a.l.refs.some(function(r){ return used[r]; }); }).map(function(a){ return { key:a.key, l:a.l, note:says(c, a.l, o.names) }; }).filter(function(a){ return !(a.note.v === 'other' && a.note.member); }).sort(function(a, b){ var w = { agrees:0, member:1, none:2, other:3 }; return w[a.note.v] - w[b.note.v] || gap(a.l.date, c.paidOn) - gap(b.l.date, c.paidOn); }).slice(0, 4); if(x.options.length && x.state === 'missing') x.state = 'check'; });
-    var sugg = {}; res.forEach(function(x){ x.options.forEach(function(a){ sugg[a.key + '|' + a.l.i] = 1; }); });
-    var extra = all.filter(function(a){ var k = a.key + '|' + a.l.i; return !taken[k] && !sugg[k] && !a.l.refs.some(function(r){ return used[r]; }) && gap(a.l.date, o.today) <= 60; }).map(function(a){ var own = a.l.refs.some(function(r){ return (outs[r] || []).some(function(q){ return q.split('|')[0] !== a.key; }); }); return { key:a.key, l:a.l, own:own, note:note(a.l.desc, o.names) }; });
-    return { rows:res, extra:extra };
-  }
-  // the file seems to belong to another account
-  function wrongFile(s, key, accounts){ if(!s.last4) return ''; var me = accounts.filter(function(a){ return a.key === key; })[0], other = accounts.filter(function(a){ return a.key !== key && a.last4 === s.last4; })[0]; if(other) return 'swapped'; return me && me.last4 && me.last4 !== s.last4 ? 'unknown' : ''; }
-  return { table:table, columns:columns, key:key, statement:statement, run:run, note:note, day:day, money:money, wrongFile:wrongFile, complete:complete };
-})();
-if(typeof module !== 'undefined') module.exports = MMMatch;
-
 /* Messages to this phone, and making a picture smaller. Used by the member's app and by the admin page. */
 var MMPhone = (function(){
   var U = MMUI, P = {}, LS = window.localStorage, flag = function(role, v){ try{ if(v === undefined) return LS.getItem('mmTell_' + role) || ''; if(v) LS.setItem('mmTell_' + role, v); else LS.removeItem('mmTell_' + role); }catch(e){} return ''; };
@@ -2073,25 +2027,22 @@ var MWA = {
  near:['{n} payments reported in the last 24 hours. The daily limit of the account may be near. Ask the group to wait a day.','गेल्या 24 तासांत {n} पेमेंट कळवली. खात्याची दिवसाची मर्यादा जवळ आली असेल. ग्रुपला एक दिवस थांबायला सांगा.'],
  ntU:['The UPI ID for payments was changed','पैसे भरण्याचा UPI आयडी बदलला'], ntB:['The bank account for payments was changed','पैसे भरण्याचे बँक खाते बदलले'], ntR:['Payments were started again','पेमेंट पुन्हा सुरू केली'], ntO:['Old','जुने'], ntN:['New','नवीन'], ntNm:['Name members see','सदस्यांना दिसणारे नाव'], ntBy:['Changed by','कोणी बदलले'], ntH:['Call admin1 if you did not expect this. You cannot change the details, but you can pause payments. Only admin1 can start them again.','हे अपेक्षित नसेल, तर admin1 ला फोन करा. तुम्ही तपशील बदलू शकत नाही, पण पेमेंट थांबवू शकता. ती पुन्हा फक्त admin1 सुरू करू शकतो.'], ntOk:['I knew about it','मला माहीत होते'], ntRd:['Pause again if something is still wrong.','अजून काही चुकीचे असेल, तर पुन्हा थांबवा.'], pause:['Pause payments','पेमेंट थांबवा'], paused:['Payments are paused','पेमेंट थांबवली आहेत'],
  // payments to confirm
- cT:['Payments to confirm','तपासायची पेमेंट'], sN:['Bank statement','बँक स्टेटमेंट'], sU:['UPI account','UPI खाते'], sB:['Bank transfer account','बँक ट्रान्सफरचे खाते'], sL:['Statement loaded','स्टेटमेंट घेतले'], sLd:['Up to {d} · {n} lines · kept only on this phone','{d} पर्यंत · {n} नोंदी · फक्त या फोनवर'], sNo:['Not loaded. Load it, and the app compares each report with the bank.','अजून घेतले नाही. ते घ्या, म्हणजे ॲप प्रत्येक पेमेंट बँकेशी ताडून पाहील.'], sLoad:['Load','घ्या'], sH:['Load the statement','स्टेटमेंट घ्या'], sHd:['Download it from the bank as Excel or CSV, for example the last 30 days. The app reads it on this phone only. Nothing of it is sent or saved.','बँकेतून ते Excel किंवा CSV मध्ये डाउनलोड करा, उदाहरणार्थ गेले 30 दिवस. ॲप ते फक्त या फोनवर वाचते. त्यातील काहीही पाठवले किंवा जतन केले जात नाही.'], sFile:['Choose the file','फाइल निवडा'], sPaste:['Or paste the lines here','किंवा नोंदी इथे पेस्ट करा'], sUse:['Use these lines','या नोंदी वापरा'], sEmpty:['The app found no payment lines in this. Choose the Excel or CSV file from the bank, not a PDF.','यात पेमेंटच्या नोंदी सापडल्या नाहीत. बँकेची Excel किंवा CSV फाइल निवडा, PDF नको.'], sRead:['This file could not be read. A file with a password must first be opened and saved without one.','ही फाइल वाचता आली नाही. पासवर्ड असलेली फाइल आधी उघडून पासवर्डशिवाय जतन करा.'], sSwap:['This file seems to belong to the other account. Check that the two statements are not swapped.','ही फाइल दुसऱ्या खात्याची वाटते. दोन स्टेटमेंट अदलाबदल झाली नाहीत ना, ते पहा.'], sOther:['The account number in this file ends in {n}. That is not the account in Settings. Is it the right file?','या फाइलमधील खाते क्रमांकाचा शेवट {n} आहे. ते सेटिंग्जमधील खाते नाही. फाइल बरोबर आहे का?'], sRm:['Remove this statement','हे स्टेटमेंट काढा'],
- kT:['Which column is which?','कोणत्या रकान्यात काय आहे?'], kD:['The app does not know the headings of this bank. Choose once. This phone remembers it.','या बँकेची शीर्षके ॲपला माहीत नाहीत. एकदा निवडा. हा फोन ते लक्षात ठेवतो.'], kdate:['Date','तारीख'], kdesc:['Details or note','तपशील किंवा टीप'], kcredit:['Money in','जमा रक्कम'], kdebit:['Money out','नावे रक्कम'], kamount:['Amount (one column for both)','रक्कम (एकच रकाना)'], ktype:['Credit or debit sign (Cr/Dr)','जमा किंवा नावे खूण (Cr/Dr)'], kref:['Reference number','संदर्भ क्रमांक'], kNo:['Not in the file','फाइलमध्ये नाही'], kUse:['Use these columns','हे रकाने वापरा'], kEx:['First line: {x}','पहिली नोंद: {x}'], kNeed:['Choose the date, the details, and the money in.','तारीख, तपशील आणि जमा रक्कम निवडा.'],
- fR:['Ready {n}','तयार {n}'], fC:['Check {n}','तपासा {n}'], fA:['All {n}','सर्व {n}'], rdT:['These {n} match the bank','ही {n} बँकेशी जुळतात'], rd1:['This one matches the bank','हे बँकेशी जुळते'], rdD:['Same reference and amount, one bank line each. No note says otherwise.','संदर्भ क्रमांक आणि रक्कम तीच, प्रत्येकी एक बँक नोंद. कोणतीही टीप वेगळे सांगत नाही.'], rdNo:['Nothing is ready. Look under Check.','काहीही तयार नाही. “तपासा” मध्ये पहा.'], rdSt:['Load the statement first. Then the app finds the payments that match.','आधी स्टेटमेंट घ्या. मग जुळणारी पेमेंट ॲप शोधते.'], cAll:['Reports waiting: {n}, {a} in all.','प्रतीक्षेत असलेली पेमेंट: {n}, एकूण {a}.'], cNone:['No payment is waiting.','कोणतेही पेमेंट प्रतीक्षेत नाही.'], cOkN:['Confirm {n} payments · {a}','{n} पेमेंट मंजूर करा · {a}'], cOk1:['Confirm 1 payment · {a}','1 पेमेंट मंजूर करा · {a}'], cOk:['Confirm {a}','{a} मंजूर करा'], rej:['Reject','नाकारा'], bank:['Bank','बँक'], loanP:['Loan','कर्ज'], full:['{l}, full return','{l}, पूर्ण परतफेड'], part:['{l}, part','{l}, काही रक्कम'], pen:['penalty','दंड'], pens:['Penalties','दंड'], rep:['Reported','कळवले'], repV:['{a} · paid {d}','{a} · {d} रोजी भरले'], refK:['Reference','संदर्भ क्रमांक'], match:['Match','जुळणी'], mAll:['Reference, amount and note','संदर्भ, रक्कम आणि टीप'], mRef:['Reference and amount','संदर्भ आणि रक्कम'], after:['After confirming','मंजूर केल्यावर'], aCl:['Loan closed','कर्ज पूर्ण'], aLeft:['{a} left','{a} बाकी'],
- 'w-no-ref':['No reference','संदर्भ नाही'], 'w-bank-amount':['The bank shows {a}, not the reported amount. The bank’s amount will be recorded.','बँकेत {a} दिसते, कळवलेली रक्कम नाही. बँकेची रक्कम नोंदवली जाईल.'], 'w-other-account':['The money arrived in the other account.','पैसे दुसऱ्या खात्यात आले.'], 'w-note-other':['The note in the bank names something else: {n}. Please check.','बँकेतील टीप वेगळे सांगते: {n}. कृपया तपासा.'], 'w-ref-recorded':['This reference is already used by another entry.','हा संदर्भ क्रमांक आधीच दुसऱ्या नोंदीत आहे.'], 'w-ref-twice':['Two reports have the same reference.','दोन पेमेंटमध्ये एकच संदर्भ क्रमांक आहे.'], 'w-sent-back':['The same amount went out again with this reference. The payment may have been returned.','याच संदर्भाने तेवढीच रक्कम परत गेली आहे. पेमेंट परत झाले असू शकते.'], 'w-several':['More than one bank line has this reference. Choose the right one.','एकापेक्षा जास्त बँक नोंदींत हा संदर्भ आहे. योग्य नोंद निवडा.'], 'w-not-found':['This reference is not in the statement.','हा संदर्भ क्रमांक स्टेटमेंटमध्ये नाही.'], 'w-statement-old':['The statement is not complete for {d} yet. Load one downloaded after that day.','स्टेटमेंटमध्ये {d} चा पूर्ण दिवस अजून नाही. त्या दिवसानंतर घेतलेले स्टेटमेंट घ्या.'], 'w-statement-none':['No statement is loaded. Compare it with the bank yourself.','स्टेटमेंट घेतलेले नाही. बँकेशी स्वतः तुलना करा.'], 'w-statement-starts-later':['The statement starts after {d}. Load an earlier one.','स्टेटमेंट {d} नंतर सुरू होते. आधीचे घ्या.'], 'w-loan-same':['This loan already has a payment of this amount on this date: {r}. Is it the same one?','या कर्जात याच रकमेचा आणि तारखेचा भरणा आधीच आहे: {r}. तो हाच आहे का?'], 'w-loan-closed':['This loan is already closed.','हे कर्ज आधीच बंद आहे.'], 'w-too-much':['This is more than what is left of the loan.','ही रक्कम बाकी कर्जापेक्षा जास्त आहे.'], 'w-amount-differs':['Reported {a}, but these months and penalties come to {b}.','{a} कळवले, पण या महिन्यांची आणि दंडाची रक्कम {b} होते.'], 'w-already-paid':['A month in this report is already recorded: {r}.','यातील महिना आधीच नोंदवला आहे: {r}.'], 'w-penalty-changed':['The penalty is no longer the same.','दंडाची रक्कम आता बदलली आहे.'], 'w-duplicate':['Another report has the same member, amount and date.','याच सदस्याचे, रकमेचे आणि तारखेचे दुसरे पेमेंट कळवले आहे.'], 'w-month-closed':['The month of this payment is closed.','या पेमेंटचा महिना बंद आहे.'],
- pMiss:['Statement missing','स्टेटमेंट नाही'], pMissB:['Load that statement','ते स्टेटमेंट घ्या'], pChk:['Check','तपासा'], opt:['These bank lines have the same amount. Choose one, or none.','या बँक नोंदींची रक्कम तीच आहे. एक निवडा, किंवा काहीही नको.'], seen:['I found it in the bank myself','मी स्वतः बँकेत पाहिले'], seenD:['Then type what the bank shows','मग बँकेत दिसते ते टाका'], bkD:['Date in the bank','बँकेतील तारीख'], bkA:['Amount in the bank','बँकेतील रक्कम'], bkR:['Reference in the bank','बँकेतील संदर्भ क्रमांक'], eDate:['Type the date that the bank shows, not later than today.','बँकेतील तारीख टाका, आजच्या नंतरची नको.'], eAmt:['Type the amount that the bank shows.','बँकेतील रक्कम टाका.'], pick:['Choose the bank line first, or tap “I found it in the bank myself”.','आधी बँक नोंद निवडा, किंवा “मी स्वतः बँकेत पाहिले” दाबा.'],
- xT:['Money nobody reported','कोणीही न कळवलेले पैसे'], xS:['Lines in the bank: {n}, {a}','बँकेतील नोंदी: {n}, {a}'], xD:['These payments are in the bank, but no member has reported them. Ask the member, or record them by hand under Monthly or Loans.','ही पेमेंट बँकेत आहेत, पण कोणत्याही सदस्याने कळवलेली नाहीत. सदस्याला विचारा, किंवा “मासिक” किंवा “कर्ज” मध्ये स्वतः नोंदवा.'], xM:['The note names {n}','टीपेत {n} आहे'], xOwn:['Between own accounts','स्वतःच्या खात्यांमध्ये'],
+ cT:['Payments to confirm','तपासायची पेमेंट'], 
+ cAll:['Reports waiting: {n}, {a} in all.','प्रतीक्षेत असलेली पेमेंट: {n}, एकूण {a}.'], cNone:['No payment is waiting.','कोणतेही पेमेंट प्रतीक्षेत नाही.'], cOk:['Confirm {a}','{a} मंजूर करा'], rej:['Reject','नाकारा'], bank:['Bank','बँक'], loanP:['Loan','कर्ज'], full:['{l}, full return','{l}, पूर्ण परतफेड'], part:['{l}, part','{l}, काही रक्कम'], pen:['penalty','दंड'], pens:['Penalties','दंड'], rep:['Reported','कळवले'], repV:['{a} · paid {d}','{a} · {d} रोजी भरले'], refK:['UTR number','UTR क्रमांक'], after:['After confirming','मंजूर केल्यावर'], aCl:['Loan closed','कर्ज पूर्ण'], aLeft:['{a} left','{a} बाकी'],
+ 'w-ref-recorded':['This reference is already used by another entry.','हा संदर्भ क्रमांक आधीच दुसऱ्या नोंदीत आहे.'], 'w-ref-twice':['Two reports have the same reference.','दोन पेमेंटमध्ये एकच संदर्भ क्रमांक आहे.'], 'w-loan-same':['This loan already has a payment of this amount on this date: {r}. Is it the same one?','या कर्जात याच रकमेचा आणि तारखेचा भरणा आधीच आहे: {r}. तो हाच आहे का?'], 'w-loan-closed':['This loan is already closed.','हे कर्ज आधीच बंद आहे.'], 'w-too-much':['This is more than what is left of the loan.','ही रक्कम बाकी कर्जापेक्षा जास्त आहे.'], 'w-amount-differs':['Reported {a}, but these months and penalties come to {b}.','{a} कळवले, पण या महिन्यांची आणि दंडाची रक्कम {b} होते.'], 'w-already-paid':['A month in this report is already recorded: {r}.','यातील महिना आधीच नोंदवला आहे: {r}.'], 'w-penalty-changed':['The penalty is no longer the same.','दंडाची रक्कम आता बदलली आहे.'], 'w-duplicate':['Another report has the same member, amount and date.','याच सदस्याचे, रकमेचे आणि तारखेचे दुसरे पेमेंट कळवले आहे.'], 'w-month-closed':['The month of this payment is closed.','या पेमेंटचा महिना बंद आहे.'],
+ pChk:['Check','तपासा'], seen:['I found it in the bank myself','मी स्वतः बँकेत पाहिले'], eDate:['Type the date that the bank shows, not later than today.','बँकेतील तारीख टाका, आजच्या नंतरची नको.'], eAmt:['Type the amount that the bank shows.','बँकेतील रक्कम टाका.'], 
  dDec:['Decided by','निर्णय'], dT:['Last decisions','शेवटचे निर्णय'], dC:['Confirmed','मंजूर'], dR:['Rejected','नाकारले'], undo:['Undo','मागे घ्या'], undoQ:['Undo this confirmation?','ही मंजुरी मागे घ्यायची?'], undoD:['The receipts {r} are cancelled, and the report waits again.','पावत्या {r} रद्द होतील आणि पेमेंट पुन्हा प्रतीक्षेत जाईल.'], undone:['Undone. The report waits again.','मागे घेतले. पेमेंट पुन्हा प्रतीक्षेत आहे.'], eUndo:['Only the admin who confirmed it can undo it, within 2 minutes. After that only admin1 can.','मंजूर करणारा ॲडमिनच 2 मिनिटांत ते मागे घेऊ शकतो. त्यानंतर फक्त admin1.'],
- nT:['Payments confirmed','पेमेंट मंजूर झाली'], nH:['{n} payments confirmed · {a}','{n} पेमेंट मंजूर · {a}'], nH1:['1 payment confirmed · {a}','1 पेमेंट मंजूर · {a}'], nD:['Receipts are ready, and each member can see his own.','पावत्या तयार आहेत, आणि प्रत्येक सदस्याला त्याची दिसते.'], nR:['Receipt','पावती'], nDep:['Deposit now','आता ठेव'], nBad:['{n} could not be confirmed','{n} मंजूर करता आले नाही'], nBadD:['Nothing was recorded for these. They stay in the list.','यांच्यासाठी काहीही नोंदवले नाही. ती यादीत राहतील.'], nLeft:['Still to check: {n}, {a}.','अजून तपासायची पेमेंट: {n}, {a}.'], nNo:['Everything is done.','सर्व झाले.'], nBack:['Back to the list','यादीकडे परत'], nRest:['{a} was left over and is not recorded. Settle it with the member.','{a} शिल्लक राहिले आणि नोंदवलेले नाही. सदस्याशी बोलून ते मिटवा.'],
+ nT:['Payments confirmed','पेमेंट मंजूर झाली'], nH1:['1 payment confirmed · {a}','1 पेमेंट मंजूर · {a}'], nD:['Receipts are ready, and each member can see his own.','पावत्या तयार आहेत, आणि प्रत्येक सदस्याला त्याची दिसते.'], nR:['Receipt','पावती'], nDep:['Deposit now','आता ठेव'], nLeft:['Still to check: {n}, {a}.','अजून तपासायची पेमेंट: {n}, {a}.'], nNo:['Everything is done.','सर्व झाले.'], nBack:['Back to the list','यादीकडे परत'], nRest:['{a} was left over and is not recorded. Settle it with the member.','{a} शिल्लक राहिले आणि नोंदवलेले नाही. सदस्याशी बोलून ते मिटवा.'],
  'e-already-paid':['The month is already recorded.','महिना आधीच नोंदवला आहे.'], 'e-left-over':['Money is left over.','रक्कम शिल्लक राहते.'], 'e-ref-used':['This reference is already used by {n}.','हा संदर्भ क्रमांक {n} मध्ये आधीच आहे.'], 'e-month-closed':['{m} is closed. Reopen the month first, or use Undo there.','{m} बंद आहे. आधी तो महिना उघडा.'], 'e-nothing-to-record':['Nothing is due for this amount.','या रकमेसाठी काहीही बाकी नाही.'], 'e-save-incomplete':['The save stopped here. Confirm it once more.','जतन इथे थांबले. पुन्हा एकदा मंजूर करा.'], 'e-member-exited':['This member has left the society.','या सदस्याने सोसायटी सोडली आहे.'], 'e-over':['This is more than what is left of the loan ({a}).','ही रक्कम बाकी कर्जापेक्षा ({a}) जास्त आहे.'], 'e-bad-date':['The date is not right.','तारीख बरोबर नाही.'], 'e-half-saved':['Part of this is already recorded. Confirm it again to complete it, then undo it.','याचा काही भाग आधीच नोंदवला आहे. तो पूर्ण करण्यासाठी पुन्हा मंजूर करा, मग मागे घ्या.'],
  paT:['This month is already recorded','हा महिना आधीच नोंदवला आहे'], paD:['Receipt {r}. Did an admin record this payment by hand?','पावती {r}. हे पेमेंट ॲडमिनने स्वतः नोंदवले आहे का?'], paL:['Yes, link the report to {r}','होय, हे {r} शी जोडा'], paS:['No, record only what is not paid','नाही, जे बाकी आहे तेच नोंदवा'], loT:['{a} is left over','{a} शिल्लक राहते'], loD:['The bank shows {b}. Only {c} is due. The rest is not recorded, and you settle it with the member.','बँकेत {b} दिसते. फक्त {c} बाकी आहे. उरलेली रक्कम नोंदवली जात नाही; ती सदस्याशी बोलून मिटवा.'], loY:['Record {c}','{c} नोंदवा'],
- jT:['Reject this report?','हे पेमेंट नाकारायचे?'], j1:['Money not found in the bank','पैसे बँकेत सापडले नाहीत'], j2:['Amount is different','रक्कम वेगळी आहे'], j2s:['You can confirm the bank’s amount instead','त्याऐवजी बँकेची रक्कम मंजूर करू शकता'], j3:['Already recorded','आधीच नोंदवले आहे'], j3s:['Write the receipt number, if you know it','माहीत असल्यास पावती क्रमांक लिहा'], j4:['Sent twice','दोनदा कळवले'], j5:['Another reason','दुसरे कारण'], jX:['What the member will read','सदस्याला काय दिसेल'], jB:['Reject and tell the member','नाकारा आणि सदस्याला कळवा'], jOk:['Rejected. The member sees the reason.','नाकारले. सदस्याला कारण दिसेल.'], jNf:['First load a statement downloaded after {d}. Until then this cannot be called “not found”.','आधी {d} नंतर घेतलेले स्टेटमेंट घ्या. तोपर्यंत “सापडले नाहीत” असे म्हणता येत नाही.'],
+ jT:['Reject this report?','हे पेमेंट नाकारायचे?'], j1:['Money not found in the bank','पैसे बँकेत सापडले नाहीत'], j2:['Amount is different','रक्कम वेगळी आहे'], j2s:['The member can correct it and send it again','सदस्य दुरुस्त करून पुन्हा पाठवू शकतो'], j3:['Already recorded','आधीच नोंदवले आहे'], j3s:['Write the receipt number, if you know it','माहीत असल्यास पावती क्रमांक लिहा'], j4:['Sent twice','दोनदा कळवले'], j5:['Another reason','दुसरे कारण'], jX:['What the member will read','सदस्याला काय दिसेल'], jB:['Reject and tell the member','नाकारा आणि सदस्याला कळवा'], jOk:['Rejected. The member sees the reason.','नाकारले. सदस्याला कारण दिसेल.'], 
  own:['If this is your own payment, let the other admin confirm it.','हे तुमचे स्वतःचे पेमेंट असेल, तर ते दुसऱ्या ॲडमिनला मंजूर करू द्या.'], 
- rjNF:['The admin did not find this money in the bank.','ॲडमिनला हे पैसे बँकेत दिसले नाहीत.'], rjAM:['The amount in the bank is different.','बँकेतील रक्कम वेगळी आहे.'], rjRE:['This payment had already been recorded.','हे पेमेंट आधीच नोंदवले होते.'], rjTW:['This report was sent twice.','ही माहिती दोनदा पाठवली होती.'], rjOT:['The admin could not confirm this payment.','ॲडमिनला या पेमेंटची खात्री करता आली नाही.'], colN:['Column {n}','रकाना {n}'], more:['Add a word for the member','सदस्यासाठी एक ओळ लिहा'], 'e-before-loan':['The date is before the loan was given.','ही तारीख कर्ज देण्याच्या आधीची आहे.'],
+ rjNF:['The admin did not find this money in the bank.','ॲडमिनला हे पैसे बँकेत दिसले नाहीत.'], rjAM:['The amount in the bank is different.','बँकेतील रक्कम वेगळी आहे.'], rjRE:['This payment had already been recorded.','हे पेमेंट आधीच नोंदवले होते.'], rjTW:['This report was sent twice.','ही माहिती दोनदा पाठवली होती.'], rjOT:['The admin could not confirm this payment.','ॲडमिनला या पेमेंटची खात्री करता आली नाही.'], more:['Add a word for the member','सदस्यासाठी एक ओळ लिहा'], 'e-before-loan':['The date is before the loan was given.','ही तारीख कर्ज देण्याच्या आधीची आहे.'],
  // loan requests
  qT:['Loan requests','कर्ज विनंत्या'], q1:['Loan request','कर्ज विनंती'], qR:['To pay','द्यायची कर्जे'], qW:['Waiting for a guarantor','जामीनदाराच्या प्रतीक्षेत'], qD:['Finished in the last 60 days','गेल्या 60 दिवसांत पूर्ण झालेल्या'], qNo:['No accepted loan is waiting to be paid.','मंजूर झालेले कोणतेही कर्ज द्यायचे बाकी नाही.'], pR:['To pay','द्यायचे'], pW:['Waiting','प्रतीक्षेत'], pG:['Given','दिले'], pJ:['Not accepted','नामंजूर'], pX:['Cancelled','रद्द'], qL:['Loan','कर्ज'], qG:['Guarantor','जामीनदार'], qS:['Sent','पाठवले'], qO:['Open request','विनंती उघडा'], gY:['agreed','सहमत'], gN:['said no','नकार'], gW:['no answer','उत्तर नाही'], gO:['another one is needed','दुसरा हवा'], gQ:['no member has this number','हा क्रमांक कोणत्याही सदस्याचा नाही'],
  qSum:['{id} · Return {t} by {d} if given in {m}','{id} · {m} मध्ये दिल्यास {d} पर्यंत {t} परत'], yM:['{y} years {m} months','{y} वर्षे {m} महिने'], yO:['{y} years','{y} वर्षे'], mO:['{m} months','{m} महिने'], kMem:['Active member for {t}','{t} सक्रिय सदस्य'], kNeed2:['Needs {t}','{t} आवश्यक'], kDue:['No unpaid months or penalties','बाकी महिने किंवा दंड नाही'], kLoan:['No open loan, and no loan ban','चालू कर्ज किंवा कर्जबंदी नाही'], kMon:['No loan returned this month','या महिन्यात कर्ज परत केलेले नाही'], kG:['Guarantor: {n}','जामीनदार: {n}'], kAg:['Agreed in the app','ॲपमध्ये सहमती दिली'], kRe:['Recorded by {n}, {h}','{n} यांनी नोंदवले, {h}'], kPh:['by phone','फोनवर'], kPe:['in person','प्रत्यक्ष भेटून'], kNoA:['No answer yet','अजून उत्तर नाही'], kSaidN:['Said no','नकार दिला'], kFree:['Not a guarantor for another loan','दुसऱ्या कर्जाचा जामीनदार नाही'], kPin:['The PIN of {n} was set by {b} shortly before this yes. Ask {n} yourself.','या होकारापूर्वी थोड्याच वेळात {n} यांचा PIN {b} यांनी सेट केला. {n} यांना स्वतः विचारा.'],
  'l-suspended':['Membership is suspended','सदस्यत्व निलंबित आहे'], 'l-exited':['Has left the society','सोसायटी सोडली आहे'], 'l-arrears':['Months are unpaid','महिने बाकी आहेत'], 'l-penalty':['Penalties are unpaid','दंड बाकी आहे'], 'l-loan-suspension':['No new loan before {d}','{d} पूर्वी नवीन कर्ज नाही'], 'l-open-loan':['Loan {l} is still open','कर्ज {l} अजून चालू आहे'], 'l-repaid-this-month':['Returned loan {l} this month','या महिन्यात कर्ज {l} परत केले'], 'l-member-too-new':['Member for only {t}','फक्त {t} सदस्य'], 'l-no-join-date':['The joining date is missing','सदस्य झाल्याची तारीख नाही'], 'l-other':['This check does not pass','ही तपासणी पूर्ण होत नाही'], 'l-guarantor-busy':['Already a guarantor for another loan','आधीच दुसऱ्या कर्जाचा जामीनदार आहे'], 'l-guarantor-too-new':['Member for only {t}','फक्त {t} सदस्य'], 'l-guarantor-blocked':['Cannot be a guarantor now','सध्या जामीनदार होऊ शकत नाही'], 'l-no-member-number':['No active member has this mobile number','हा मोबाईल क्रमांक कोणत्याही सक्रिय सदस्याचा नाही'], 'l-bad-guarantors':['Cannot be his own guarantor','स्वतःचा जामीनदार होऊ शकत नाही'],
  fOf:['{n} of {c}','{c} पैकी {n}'], fM:['Available to lend now','आता देण्यासाठी उपलब्ध'], canc:['Cancel this request','ही विनंती रद्द करा'], rec:['Record his or her answer','उत्तर नोंदवा'], recH:['For a guarantor who does not use the app. Ask him or her yourself first.','ॲप न वापरणाऱ्या जामीनदारासाठी. आधी स्वतः विचारा.'], accNo:['The app accepts it by itself when every guarantor has agreed in {m}, all checks pass and a place is free. Nothing has to be decided here.','{m} मध्ये सर्व जामीनदार सहमत झाले, सर्व तपासण्या ठीक असल्या आणि जागा मोकळी असली की ॲप स्वतः मंजूर करते. इथे काहीही ठरवायचे नाही.'], 
- 
  cxT:['Cancel this request?','ही विनंती रद्द करायची?'], cxD:['The guarantor is then free again. The member sees your reason.','मग जामीनदार पुन्हा मोकळा होतो. सदस्याला तुमचे कारण दिसते.'], cxOk:['Cancelled. The member sees the reason.','रद्द झाले. सदस्याला कारण दिसेल.'],
  aT:['Guarantor’s answer','जामीनदाराचे उत्तर'], aS:['Mobile {m}','मोबाईल {m}'], aTell:['Tell the guarantor before the answer','उत्तरापूर्वी जामीनदाराला सांगा'], aTd:['{n} asks for {a} and returns {t} by {d}, if the money is given in {m}. If it is not returned, what is missing can be taken from the guarantor’s deposit.','{n} यांना {a} हवे आहेत. {m} मध्ये पैसे दिल्यास ते {d} पर्यंत {t} परत करतील. ते परत न केल्यास, उरलेली रक्कम जामीनदाराच्या ठेवीतून घेतली जाऊ शकते.'], aQ:['The answer','उत्तर'], aY:['Yes, agrees','होय, सहमत'], aNs:['The borrower is not told why','कर्जदाराला कारण सांगितले जात नाही'], aHow:['How did the guarantor answer?','जामीनदाराने कसे उत्तर दिले?'], aPh:['By phone','फोनवर'], aPe:['In person','प्रत्यक्ष भेटून'], aSv:['Save the answer','उत्तर जतन करा'], aNt:['Saved with your name, the date and the time. The guarantor can also see this answer in the app.','तुमचे नाव, तारीख आणि वेळेसह जतन होते. जामीनदारालाही हे उत्तर ॲपमध्ये दिसते.'], aNeed:['Choose the answer, and how it was given.','उत्तर निवडा, आणि ते कसे दिले ते निवडा.'], aSelf:['The guarantor has already answered in the app.','जामीनदाराने आधीच ॲपमध्ये उत्तर दिले आहे.'], aChg:['The request has changed. Read it again.','विनंती बदलली आहे. ती पुन्हा वाचा.'],
  // member: PIN
@@ -2100,18 +2051,18 @@ var MWA = {
  shHid:['The PIN is hidden again. Use “Show PIN” if you still need it.','PIN पुन्हा लपवला आहे. गरज असल्यास “PIN दाखवा” वापरा.'], kPinS:['{b} looked up the PIN of {n} shortly before this yes. Ask {n} yourself.','या होकारापूर्वी थोड्याच वेळात {b} यांनी {n} यांचा PIN पाहिला. {n} यांना स्वतः विचारा.'], bG:['Pay with GPay','GPay ने भरा'], bP:['Pay with PhonePe','PhonePe ने भरा'],
  shQ:['Show the PIN?','PIN दाखवायचा?'], shD:['{n} · {id}. Make sure that you are speaking to the member.','{n} · {id}. तुम्ही सदस्याशीच बोलत आहात याची खात्री करा.'], shR:['The app records that you looked at this PIN, and when.','तुम्ही हा PIN कधी पाहिला, याची नोंद ॲप ठेवते.'], shT:['PIN','PIN'], shC:['Hidden again in {n} seconds','{n} सेकंदांत पुन्हा लपवला जाईल'], shN:['This has been recorded','याची नोंद झाली आहे'], shNd:['{n} looked at this PIN on {d}. The other admin can see this.','{n} यांनी हा PIN {d} रोजी पाहिला. हे दुसऱ्या ॲडमिनला दिसते.'], shO:['Does somebody else know this PIN?','हा PIN दुसऱ्या कोणाला माहीत आहे का?'], shOd:['Then set a new one. The member is signed out on all phones.','मग नवीन PIN सेट करा. सदस्य सर्व फोनवर साइन आउट होतो.'], shH:['Hide PIN','PIN लपवा'], eMany:['You looked at too many PINs. Wait {n} minutes.','तुम्ही खूप PIN पाहिले. {n} मिनिटे थांबा.'], eManyD:['You looked at 10 PINs today. Try again tomorrow.','तुम्ही आज 10 PIN पाहिले. उद्या पुन्हा प्रयत्न करा.'], eNoRead:['This PIN cannot be shown any more. It still works. Set a new one if the member has forgotten it.','हा PIN आता दाखवता येत नाही. तो अजून चालतो. सदस्य विसरला असेल, तर नवीन सेट करा.'], eNoPin:['This member has no PIN yet.','या सदस्याचा अजून PIN नाही.'],
  // receiving details
- rT:['Receiving details','पैसे घेण्याचे तपशील'], rNone:['No receiving details yet. Members cannot pay in the app until you enter them.','अजून तपशील नाहीत. तुम्ही ते टाकेपर्यंत सदस्य ॲपमधून पैसे भरू शकत नाहीत.'], rN:['Name members see','सदस्यांना दिसणारे नाव'], rNs:['For UPI and bank transfer','UPI आणि बँक ट्रान्सफरसाठी'], rS:['Both reach','दोन्ही इथे जातात'], rSs:['One statement covers both','दोन्हीसाठी एकच स्टेटमेंट'], rSv:['The same account','एकच खाते'], rDf:['Two accounts','दोन खाती'], rDs:['Load one statement for each','प्रत्येकाचे वेगळे स्टेटमेंट घ्या'], rU:['UPI','UPI'], rUi:['UPI ID','UPI आयडी'], rB:['Bank transfer','बँक ट्रान्सफर'], rBk:['Bank','बँक'], rAc:['Account number','खाते क्रमांक'], rIf:['IFSC','IFSC'], rTy:['Account type','खात्याचा प्रकार'], Savings:['Savings','बचत'], Current:['Current','चालू'], rTs:['Tested with ₹1','₹1 ची चाचणी'], rNm:['Name','नाव'], rCu:['Change UPI ID','UPI आयडी बदला'], rCb:['Change bank account','बँक खाते बदला'], rAu:['Enter the UPI ID','UPI आयडी टाका'], rAb:['Enter the bank account','बँक खाते टाका'], rBt:['Payment buttons','पेमेंट बटणे'], rBs:['Android {a} · iPhone {i}','Android {a} · iPhone {i}'], on:['on','सुरू'], off:['off','बंद'], rOnly:['Only admin1 can change these details. You can look, and pause payments.','हे तपशील फक्त admin1 बदलू शकतो. तुम्ही पाहू शकता आणि पेमेंट थांबवू शकता.'], rDr:['A change has been started and is not finished','एक बदल सुरू केला आहे आणि पूर्ण झालेला नाही'], rDrd:['Members still see the old details. It is dropped after 24 hours.','सदस्यांना अजून जुनेच तपशील दिसतात. 24 तासांनंतर तो रद्द होतो.'], rDrb:['Go on with the ₹1 test','₹1 ची चाचणी पुढे करा'], rDrx:['Drop this change','हा बदल रद्द करा'],
- fU:['New UPI ID','नवीन UPI आयडी'], fUt:['UPI ID for payments','पैसे भरण्याचा UPI आयडी'], fNow:['Members pay to','सदस्य इथे पैसे भरतात'], fNn:['Name they see','त्यांना दिसणारे नाव'], fAg:['Type it again','पुन्हा टाका'], fAs:['Both must be the same. Pasting is off in this box.','दोन्ही सारखे हवेत. या रकान्यात पेस्ट करता येत नाही.'], fWh:['Which bank account receives it?','पैसे कोणत्या बँक खात्यात जातात?'], fSb:['The account for bank transfers','बँक ट्रान्सफरचे खाते'], fSu:['The account of the UPI ID','UPI आयडीचे खाते'], fSs:['One statement and one name for both','दोन्हीसाठी एक स्टेटमेंट आणि एक नाव'], fDi:['Another bank account','दुसरे बँक खाते'], fDs:['It needs its own statement and its own name','त्यासाठी वेगळे स्टेटमेंट आणि वेगळे नाव हवे'], fGo:['Continue to the ₹1 test','₹1 च्या चाचणीकडे जा'], fBt:['New bank account','नवीन बँक खाते'], fHo:['Account holder, as the bank shows it','खातेदाराचे नाव, बँकेत दिसते तसे'], fA2:['Account number again','खाते क्रमांक पुन्हा'], fNx:['Next: send ₹1 as a test','पुढे: चाचणीसाठी ₹1 पाठवा'], fNd:['Members do not see the new details until you confirm that it arrived.','पैसे आल्याचे तुम्ही सांगेपर्यंत सदस्यांना नवीन तपशील दिसत नाहीत.'], 'x-not-same':['The two entries are not the same.','दोन्ही वेळा सारखे टाकलेले नाही.'], 'x-bad-upi':['This does not look like a UPI ID. It has the form name@bank.','हा UPI आयडी वाटत नाही. तो name@bank असा असतो.'], 'x-bad-account':['The account number must have 6 to 18 digits.','खाते क्रमांकात 6 ते 18 अंक हवेत.'], 'x-bad-ifsc':['The IFSC has 11 characters, and the fifth is a zero.','IFSC मध्ये 11 अक्षरे असतात आणि पाचवे शून्य असते.'], 'x-bad-bank':['Type the name of the bank.','बँकेचे नाव टाका.'], 'x-bad-name':['Type the name exactly as it was shown.','नाव दिसले तसेच टाका.'],
+ rT:['Receiving details','पैसे घेण्याचे तपशील'], rNone:['No receiving details yet. Members cannot pay in the app until you enter them.','अजून तपशील नाहीत. तुम्ही ते टाकेपर्यंत सदस्य ॲपमधून पैसे भरू शकत नाहीत.'], rN:['Name members see','सदस्यांना दिसणारे नाव'], rNs:['For UPI and bank transfer','UPI आणि बँक ट्रान्सफरसाठी'], rS:['Both reach','दोन्ही इथे जातात'], rSs:['All the money comes into one account','सर्व पैसे एकाच खात्यात येतात'], rSv:['The same account','एकच खाते'], rDf:['Two accounts','दोन खाती'], rDs:['Look in both accounts when you check a payment','पेमेंट तपासताना दोन्ही खाती पहा'], rU:['UPI','UPI'], rUi:['UPI ID','UPI आयडी'], rB:['Bank transfer','बँक ट्रान्सफर'], rBk:['Bank','बँक'], rAc:['Account number','खाते क्रमांक'], rIf:['IFSC','IFSC'], rTy:['Account type','खात्याचा प्रकार'], Savings:['Savings','बचत'], Current:['Current','चालू'], rTs:['Tested with ₹1','₹1 ची चाचणी'], rNm:['Name','नाव'], rCu:['Change UPI ID','UPI आयडी बदला'], rCb:['Change bank account','बँक खाते बदला'], rAu:['Enter the UPI ID','UPI आयडी टाका'], rAb:['Enter the bank account','बँक खाते टाका'], rBt:['Payment buttons','पेमेंट बटणे'], rBs:['Android {a} · iPhone {i}','Android {a} · iPhone {i}'], on:['on','सुरू'], off:['off','बंद'], rOnly:['Only admin1 can change these details. You can look, and pause payments.','हे तपशील फक्त admin1 बदलू शकतो. तुम्ही पाहू शकता आणि पेमेंट थांबवू शकता.'], rDr:['A change has been started and is not finished','एक बदल सुरू केला आहे आणि पूर्ण झालेला नाही'], rDrd:['Members still see the old details. It is dropped after 24 hours.','सदस्यांना अजून जुनेच तपशील दिसतात. 24 तासांनंतर तो रद्द होतो.'], rDrb:['Go on with the ₹1 test','₹1 ची चाचणी पुढे करा'], rDrx:['Drop this change','हा बदल रद्द करा'],
+ fU:['New UPI ID','नवीन UPI आयडी'], fUt:['UPI ID for payments','पैसे भरण्याचा UPI आयडी'], fNow:['Members pay to','सदस्य इथे पैसे भरतात'], fNn:['Name they see','त्यांना दिसणारे नाव'], fAg:['Type it again','पुन्हा टाका'], fAs:['Both must be the same. Pasting is off in this box.','दोन्ही सारखे हवेत. या रकान्यात पेस्ट करता येत नाही.'], fWh:['Which bank account receives it?','पैसे कोणत्या बँक खात्यात जातात?'], fSb:['The account for bank transfers','बँक ट्रान्सफरचे खाते'], fSu:['The account of the UPI ID','UPI आयडीचे खाते'], fSs:['One name for both','दोन्हीसाठी एकच नाव'], fDi:['Another bank account','दुसरे बँक खाते'], fDs:['It needs its own name','त्यासाठी वेगळे नाव हवे'], fGo:['Continue to the ₹1 test','₹1 च्या चाचणीकडे जा'], fBt:['New bank account','नवीन बँक खाते'], fHo:['Account holder, as the bank shows it','खातेदाराचे नाव, बँकेत दिसते तसे'], fA2:['Account number again','खाते क्रमांक पुन्हा'], fNx:['Next: send ₹1 as a test','पुढे: चाचणीसाठी ₹1 पाठवा'], fNd:['Members do not see the new details until you confirm that it arrived.','पैसे आल्याचे तुम्ही सांगेपर्यंत सदस्यांना नवीन तपशील दिसत नाहीत.'], 'x-not-same':['The two entries are not the same.','दोन्ही वेळा सारखे टाकलेले नाही.'], 'x-bad-upi':['This does not look like a UPI ID. It has the form name@bank.','हा UPI आयडी वाटत नाही. तो name@bank असा असतो.'], 'x-bad-account':['The account number must have 6 to 18 digits.','खाते क्रमांकात 6 ते 18 अंक हवेत.'], 'x-bad-ifsc':['The IFSC has 11 characters, and the fifth is a zero.','IFSC मध्ये 11 अक्षरे असतात आणि पाचवे शून्य असते.'], 'x-bad-bank':['Type the name of the bank.','बँकेचे नाव टाका.'], 'x-bad-name':['Type the name exactly as it was shown.','नाव दिसले तसेच टाका.'],
  tT:['Test the new details','नवीन तपशील तपासा'], tQ:['{u} · ₹1','{u} · ₹1'], tD:['Pay from another person’s bank account. Members cannot see this yet.','दुसऱ्या व्यक्तीच्या बँक खात्यातून पैसे भरा. सदस्यांना हे अजून दिसत नाही.'], tDb:['Send ₹1 by bank transfer from another person’s account. Members cannot see this yet.','दुसऱ्या व्यक्तीच्या खात्यातून बँक ट्रान्सफरने ₹1 पाठवा. सदस्यांना हे अजून दिसत नाही.'], tN:['Name shown in the UPI app','UPI ॲपमध्ये दिसलेले नाव'], tNb:['Name shown by the bank','बँकेने दाखवलेले नाव'], tNs:['Copy it exactly. Members will compare this name.','ते जसेच्या तसे टाका. सदस्य हे नाव ताडून पाहतील.'], tA:['₹1 has reached the right account','₹1 योग्य खात्यात आले'], tAs:['I checked it in the bank, not only in the UPI app','मी फक्त UPI ॲपमध्ये नाही, तर बँकेत पाहिले'], tR:['Reference of the ₹1','₹1 चा संदर्भ क्रमांक'], tG:['Use this for all members','हे सर्व सदस्यांसाठी वापरा'], tX:['Cancel, keep the old details','रद्द करा, जुने तपशील ठेवा'], tF:['First check in the bank that ₹1 arrived, and tick it.','आधी बँकेत ₹1 आल्याचे पहा आणि खूण करा.'], tDn:['The name is {n} for the other way of paying. One account has one name. Check which account the ₹1 reached.','पैसे भरण्याच्या दुसऱ्या मार्गाचे नाव {n} आहे. एका खात्याचे एकच नाव असते. ₹1 कोणत्या खात्यात गेला ते पहा.'], tOk:['Members see the new details from now on. Give the ₹1 back.','आतापासून सदस्यांना नवीन तपशील दिसतात. ₹1 परत द्या.'], tBtn:['On an Android phone, also try the two buttons:','Android फोनवर ही दोन बटणेही वापरून पहा:'], tKeep:['Give the ₹1 back afterwards, so that the bank check still agrees.','नंतर ₹1 परत द्या, म्हणजे बँक तपासणी जुळेल.'],
  oH:['Old details','जुने तपशील'], oK:['Keep it open','चालू ठेवा'], oW:['Reports still to check','तपासायची पेमेंट'], oL:['Last payment found','शेवटचे पेमेंट'], oN:['Some members may still pay to the old details from a saved picture or contact. Keep that account open for at least 60 days.','काही सदस्य जतन केलेल्या फोटोवरून किंवा संपर्कावरून अजून जुन्या तपशिलांवर पैसे भरू शकतात. ते खाते किमान 60 दिवस चालू ठेवा.'], oF:['Finish the changeover','बदल पूर्ण करा'], oFq:['Finish the changeover?','बदल पूर्ण करायचा?'], oFd:['Do this after 60 days without a payment to the old details. Money that arrives there later is recorded by hand.','जुन्या तपशिलांवर 60 दिवस पेमेंट आले नसेल, तेव्हाच हे करा. नंतर तिथे आलेले पैसे स्वतः नोंदवावे लागतात.'], oFw:['Reports for the old details still waiting: {n}. Decide them first.','जुन्या तपशिलांची प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या.'],
  pQ:['Pause payments?','पेमेंट थांबवायची?'], pD:['Members can no longer see the UPI ID or the bank account. Only admin1 can start payments again.','सदस्यांना UPI आयडी किंवा बँक खाते दिसणार नाही. पेमेंट पुन्हा फक्त admin1 सुरू करू शकतो.'], pWh:['Why? (for the other admin)','का? (दुसऱ्या ॲडमिनसाठी)'], pH:['By {n}, {d}. Members cannot see the UPI ID or the bank account now.','{n}, {d}. सदस्यांना सध्या UPI आयडी किंवा बँक खाते दिसत नाही.'], pN:['What to do now','आता काय करायचे'], pN1:['Call admin1. Do not only send a message.','admin1 ला फोन करा. फक्त मेसेज पाठवू नका.'], pN2:['If he did not make the change, he first changes his password and then puts back the right details.','त्याने बदल केला नसेल, तर तो आधी पासवर्ड बदलतो आणि मग योग्य तपशील परत टाकतो.'], pN3:['Tell the WhatsApp group not to pay for now.','सध्या पैसे भरू नका, असे WhatsApp ग्रुपला सांगा.'], pS:['On hold','थांबले'], pSm:['Members will pay to','सदस्य इथे पैसे भरतील'], pSc:['I have checked each detail','मी प्रत्येक तपशील तपासला आहे'], pScs:['The UPI ID and the bank account are right','UPI आयडी आणि बँक खाते बरोबर आहेत'], pSn:['Tick that you have checked each detail.','प्रत्येक तपशील तपासल्याची खूण करा.'], pK:['Keep payments paused','पेमेंट थांबवलेलीच ठेवा'], pOk:['Payments are paused.','पेमेंट थांबवली.'], pSk:['Payments have started again.','पेमेंट पुन्हा सुरू झाली.'],
- bW:['These buttons can stop working at any time','ही बटणे कधीही बंद पडू शकतात'], bWd:['UPI rules tell UPI apps to block them for an ordinary UPI ID. If members say that they do not work, switch them off here.','साध्या UPI आयडीसाठी ती अडवावीत, असे UPI चे नियम सांगतात. ती चालत नाहीत असे सदस्यांनी सांगितले, तर इथे बंद करा.'], bA:['Buttons for GPay, PhonePe and other UPI apps','GPay, PhonePe आणि इतर UPI ॲपची बटणे'], bI:['Leave this off until it is tested on an iPhone','iPhone वर चाचणी होईपर्यंत बंद ठेवा'], bH:['What members see','सदस्यांना काय दिसते'], bH1:['Buttons first, then the backups','आधी बटणे, मग पर्यायी मार्ग'], bH2:['Only the backups','फक्त पर्यायी मार्ग'], bK:['The backups cannot be switched off','पर्यायी मार्ग बंद करता येत नाहीत'], bKd:['QR picture up to ₹2,000, copying the UPI ID, and bank transfer.','₹2,000 पर्यंत QR फोटो, UPI आयडी कॉपी करणे आणि बँक ट्रान्सफर.'], bC:['Changed by {n}, {d}. A change works the next time a member opens Pay.','{n} यांनी {d} रोजी बदलले. सदस्याने “पैसे भरा” पुन्हा उघडल्यावर बदल दिसतो.'], bC0:['A change works the next time a member opens Pay.','सदस्याने “पैसे भरा” पुन्हा उघडल्यावर बदल दिसतो.'],
+ bW:['These buttons can stop working at any time','ही बटणे कधीही बंद पडू शकतात'], bWd:['UPI rules tell UPI apps to block them for an ordinary UPI ID. If members say that they do not work, switch them off here.','साध्या UPI आयडीसाठी ती अडवावीत, असे UPI चे नियम सांगतात. ती चालत नाहीत असे सदस्यांनी सांगितले, तर इथे बंद करा.'], bA:['Buttons for GPay, PhonePe and other UPI apps','GPay, PhonePe आणि इतर UPI ॲपची बटणे'], bI:['Leave this off until it is tested on an iPhone','iPhone वर चाचणी होईपर्यंत बंद ठेवा'], bH:['What members see','सदस्यांना काय दिसते'], bH1:['Buttons first, then the backups','आधी बटणे, मग पर्यायी मार्ग'], bH2:['Only the backups','फक्त पर्यायी मार्ग'], bK:['The backups cannot be switched off','पर्यायी मार्ग बंद करता येत नाहीत'], bKd:['QR picture up to ₹2,000, copying the UPI ID, and bank transfer.','₹2,000 पर्यंत QR फोटो, UPI आयडी कॉपी करणे आणि बँक ट्रान्सफर.'], bC:['Changed by {n}, {d}. A change works the next time a member opens Payments.','{n} यांनी {d} रोजी बदलले. सदस्याने “भरणा” पुन्हा उघडल्यावर बदल दिसतो.'], bC0:['A change works the next time a member opens Payments.','सदस्याने “भरणा” पुन्हा उघडल्यावर बदल दिसतो.'],
  // sign-in switch
  aswT:['“Switch account” in Profile','प्रोफाइलमधील “खाते बदला”'], aswNo:['Nobody','कोणीही नाही'], aswNoD:['No member sees the button','कोणत्याही सदस्याला बटण दिसत नाही'], aswD:['Pick the one member who is also an admin. Only he then sees “Switch account” in his member Profile. It opens the admin sign-in and gives no admin rights.','जो सदस्य ॲडमिनही आहे त्यालाच निवडा. मग फक्त त्याच्या सदस्य प्रोफाइलमध्ये “खाते बदला” दिसते. ते ॲडमिन साइन इन उघडते, ॲडमिनचे अधिकार देत नाही.'], sT:['Member sign-in','सदस्य साइन इन'], s0:['Off','बंद'], s0d:['Nobody can sign in as a member','कोणीही सदस्य म्हणून साइन इन करू शकत नाही'], s1:['Pilot','चाचणी'], s1d:['Only the members chosen below','फक्त खाली निवडलेले सदस्य'], s2:['Everyone','सर्व सदस्य'], s2d:['Every member who has a PIN','PIN असलेला प्रत्येक सदस्य'], sP:['Pilot members','चाचणीतील सदस्य'], sPn:['{n} chosen','{n} निवडले'], sF:['Find a name or number','नाव किंवा क्रमांक शोधा'], sSv:['Save','जतन करा'], sQ:['Close the member app?','सदस्य ॲप बंद करायचे?'], sQd:['Members are signed out and cannot see their figures. Their records do not change, and you can still confirm reports.','सदस्य साइन आउट होतात आणि त्यांना माहिती दिसत नाही. नोंदी बदलत नाहीत, आणि तुम्ही पेमेंट मंजूर करू शकता.'], sQy:['Switch it off','बंद करा'], sPi:['Members with a PIN: {n}','PIN असलेले सदस्य: {n}'], sNp:['Choose at least one pilot member.','किमान एक सदस्य निवडा.'], sMo:['Mobile numbers to correct','दुरुस्त करायचे मोबाईल क्रमांक'], sMoN:['Without a number: {n}. Used twice: {m}','क्रमांक नाही: {n}. दोनदा वापरलेले: {m}'], sMo0:['Every member has his own number','प्रत्येक सदस्याचा स्वतःचा क्रमांक आहे'], sMn:['Without a mobile number','मोबाईल क्रमांक नाही'], sMt:['Same number for more than one member','एकापेक्षा जास्त सदस्यांचा एकच क्रमांक'], sMd:['These members cannot sign in until the number is corrected in their profile.','प्रोफाइलमध्ये क्रमांक दुरुस्त होईपर्यंत हे सदस्य साइन इन करू शकत नाहीत.'],
  // late payers
  lT:['Paid after the due date','मुदतीनंतर पैसे भरले'], lS:['Decide before {m} can be closed','{m} बंद करण्यापूर्वी निर्णय घ्या'], lD:['These members paid for {m}, but the money reached the bank after {d}. Choose for each one.','या सदस्यांनी {m} चे पैसे भरले, पण ते {d} नंतर बँकेत आले. प्रत्येकासाठी निवडा.'], lB:['In the bank {d}','बँकेत {d}'], lC:['Charge {a}','{a} दंड'], lF:['No penalty','दंड नाही'], lSv:['Save decisions ({n})','निर्णय जतन करा ({n})'], lN:['Nobody needs a decision for {m}.','{m} साठी कोणाचाही निर्णय बाकी नाही.'], lP:['Members who have not paid at all: {n}. Charge them on the Penalties screen.','काहीच न भरलेले सदस्य: {n}. त्यांना “दंड” मध्ये दंड लावा.'], lW:['Payment reports still waiting for {m}: {n}. Decide them first.','{m} ची प्रतीक्षेत असलेली पेमेंट: {n}. आधी त्यावर निर्णय घ्या.'], lOk:['Saved: {c} charged, {f} without a penalty.','जतन झाले: {c} जणांना दंड, {f} जणांना दंड नाही.'],
  // screenshot of a payment
- pcO:['Open the screenshot','स्क्रीनशॉट उघडा'], pcT:['Screenshot from the member','सदस्याचा स्क्रीनशॉट'], pcN:['This is only a help. It can be old or changed. Confirm only from the bank statement.','हा फक्त मदतीसाठी आहे. तो जुना किंवा बदललेला असू शकतो. खात्री फक्त बँक स्टेटमेंटवरून करा.'], pcAdd:['Choose a picture','चित्र निवडा'], pcCh:['Choose another','दुसरे निवडा'], pcRm:['Remove','काढून टाका'], pcType:['This file cannot be used. Please choose a picture.','ही फाइल चालणार नाही. कृपया चित्र निवडा.'], pcFail:['The picture could not be saved, so nothing was sent. Try again, or remove the picture.','चित्र जतन झाले नाही, म्हणून काहीही पाठवले नाही. पुन्हा प्रयत्न करा किंवा चित्र काढून टाका.'],
+ pcO:['Open the screenshot','स्क्रीनशॉट उघडा'], pcT:['Screenshot from the member','सदस्याचा स्क्रीनशॉट'], pcN:['A screenshot can be old or changed. Check in the bank that the money has arrived.','स्क्रीनशॉट जुना किंवा बदललेला असू शकतो. पैसे आले का ते बँकेत तपासा.'], pcAdd:['Choose a picture','चित्र निवडा'], pcCh:['Choose another','दुसरे निवडा'], pcRm:['Remove','काढून टाका'], pcType:['This file cannot be used. Please choose a picture.','ही फाइल चालणार नाही. कृपया चित्र निवडा.'], pcFail:['The picture could not be saved, so nothing was sent. Try again, or remove the picture.','चित्र जतन झाले नाही, म्हणून काहीही पाठवले नाही. पुन्हा प्रयत्न करा किंवा चित्र काढून टाका.'],
  // requests to leave
  lvT:['Requests to leave','संस्था सोडण्याच्या विनंत्या'], lvNone:['No open requests.','चालू विनंत्या नाहीत.'], lvOld:['Decided','निर्णय झालेल्या'], lvIn:['Asked to leave on {d}','{d} रोजी संस्था सोडण्याची विनंती केली'], lvPo:['Open','चालू'], lvPc:['Taken back','मागे घेतली'], lvPd:['Declined','नाकारली'], lvPx:['Left','सोडली'],
  lvL:['No open loan','चालू कर्ज नाही'], lvLn:['Open loan {l}: {a} left','चालू कर्ज {l}: {a} बाकी'], lvG:['Not a guarantor for an open loan','चालू कर्जाला जामीनदार नाही'], lvGn:['Guarantor for loan {l} of {n}','{n} यांच्या कर्ज {l} ला जामीनदार'], lvC:['No payment report waiting','कळवलेले पेमेंट प्रतीक्षेत नाही'], lvCn:['Payment reports waiting: {n} ({a})','प्रतीक्षेत असलेली पेमेंट: {n} ({a})'], lvQ:['No own loan request waiting','स्वतःची कर्ज विनंती प्रतीक्षेत नाही'], lvQn:['Own loan request for {a} is waiting','त्यांची {a} ची कर्ज विनंती प्रतीक्षेत आहे'], lvW:['Not named in a waiting loan request','प्रतीक्षेतील कर्ज विनंतीत नाव नाही'], lvWn:['Named as guarantor in the request of {n}','{n} यांच्या विनंतीत जामीनदार म्हणून नाव आहे'],
@@ -2168,22 +2119,12 @@ var MWA = {
    Hooks: MMAdmin.home(element), MMAdmin.member(element, memberId), MMAdmin.open(screen, argument), screens: claims, requests, member, pay, access, late. */
 var MMAdmin = (function(){
   var U = MMUI, t = U.words(MWA), esc = U.esc, rs = U.rs, d = U.date, nm = U.name, btn = U.btn, kv = U.kv, pill = U.pill, note = U.note, card = U.card, opt = U.opt;
-  var root, X = {}, S = fresh(), st = {}, V = {}, A = {}, homeEl = null, memEl = null, hs = false, skip = false, seq = 0;
-  function fresh(){ return { stack:[], sheet:'', err:'', toast:'', busy:'', f:{}, d:{}, un:{}, sel:{}, man:{}, note:{}, filter:'', pin:null }; }
+  var root, X = {}, S = fresh(), V = {}, A = {}, homeEl = null, memEl = null, hs = false, skip = false, seq = 0;
+  function fresh(){ return { stack:[], sheet:'', err:'', toast:'', busy:'', f:{}, d:{}, note:{}, pin:null }; }
   var has = function(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }, first1 = function(){ return X.role === 'admin1'; };
 
   /* ---------- requests ---------- */
-  // A large group of reports goes five at a time: the server works on each part for less time, and others can save in between.
-  var PART = 5;
-  function inParts(items){
-    var all = [], rest = function(e){ items.slice(all.length).forEach(function(x){ all.push({ ok:false, error:e, claimId:x.claimId }); }); };
-    return (function next(){ return call('claimConfirm', { items:items.slice(all.length, all.length + PART) }).then(function(r){
-      if(!r.ok && !all.length) return r;
-      if(r.ok) all = all.concat(r.results); if(!r.ok || r.incomplete) rest(r.ok ? 'save-incomplete' : r.error);
-      return all.length < items.length ? next() : { ok:true, results:all };
-    }); })();
-  }
-  function call(kind, b){ if(kind === 'claimConfirm' && b.items.length > PART) return inParts(b.items); return Promise.resolve().then(function(){ return X.call(kind, b || {}); }).then(function(r){ return r || { ok:false, error:'net' }; }, function(){ return { ok:false, error:'net' }; }); }
+  function call(kind, b){ return Promise.resolve().then(function(){ return X.call(kind, b || {}); }).then(function(r){ return r || { ok:false, error:'net' }; }, function(){ return { ok:false, error:'net' }; }); }
   function errText(r){
     var e = r && r.error; if(e === 'bad-password') return t('ePass', { n:r.left }); if(e === 'locked') return t('eLock', { n:r.minutes }); if(e === 'too-many-views') return r.today ? t('eManyD') : t('eMany', { n:r.minutes });
     if(has(MWA, 'x-' + e)) return t('x-' + e);
@@ -2211,7 +2152,7 @@ var MMAdmin = (function(){
   // The page's own Back handler was registered first and asks here before it does anything itself.
   function pop(e){ if(e.mmDone || (!skip && !hs)) return !!e.mmDone; e.mmDone = true; if(skip){ skip = false; sync(); } else { hs = false; back(); } return true; }
   function back(){ hidePin(); S.err = ''; if(S.busy){ draw(); return; } if(S.sheet){ S.sheet = ''; draw(); return; } S.toast = ''; if(top() && top().v === 'postEdit') kept(); S.stack.pop(); if(!S.stack.length) return shut(); draw(); }
-  function shut(){ seq++; var f = S.filter; S = fresh(); S.filter = f; draw(); refresh(); }
+  function shut(){ seq++; S = fresh(); draw(); refresh(); }
   function go(v, a){ S.stack.push({ v:v, a:a }); S.sheet = ''; S.err = ''; S.toast = ''; draw(); }
   function swap(v, a){ S.stack.pop(); go(v, a); }
   function sheet(f){ S.sheet = f; S.err = ''; S.toast = ''; draw(); }
@@ -2245,135 +2186,72 @@ var MMAdmin = (function(){
   function refresh(){ if(homeEl && document.contains(homeEl)) home(homeEl); if(memEl && document.contains(memEl.el)) member(memEl.el, memEl.id); }
 
   /* ---------- payments to confirm ---------- */
-  function loadClaims(){ return read('claimsList', {}, 'claims', match); }
-  function accs(){ var a = S.d.claims.accounts; return a.length ? a : [{ key:'', name:'', kinds:['upi', 'bank'], last4:'', nos:[] }]; }
-  function match(){ var r = S.d.claims; S.m = MMMatch.run({ claims:r.claims, statements:st, accounts:r.accounts, used:r.used, names:r.names, today:r.today }); var n = ready().length; if(!S.filter || (S.filter === 'ready' && !n && r.claims.length) || (S.fresh && n)) S.filter = n || !r.claims.length ? 'ready' : 'check'; S.fresh = false; }
-  var ready = function(){ return S.m.rows.filter(function(x){ return x.state === 'ready'; }); }, rowOf = function(id){ return S.m.rows.filter(function(x){ return x.id === id; })[0]; }, sum = function(a, f){ return a.reduce(function(s, x){ return s + f(x); }, 0); };
+  // One list, without a bank statement: the admin looks at the screenshot and in his bank, and then confirms or rejects.
+  function loadClaims(){ return read('claimsList', {}, 'claims'); }
+  var claimOf = function(id){ return S.d.claims.claims.filter(function(x){ return x.id === id; })[0]; }, sum = function(a, f){ return a.reduce(function(s, x){ return s + f(x); }, 0); };
   function what(c){ if(c.purpose === 'loan') return t(c.left !== undefined && c.amount >= c.left - 0.001 ? 'full' : 'part', { l:t('loanP') + ' ' + c.loanId }); return (c.months.length ? U.months(c.months) : t('pens')) + (c.penalty && c.months.length ? ' + ' + t('pen') + ' ' + rs(c.penalty) : ''); }
-  function bankRef(c, l){ var r = String(c.ref || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); return r && l.refs.indexOf(r) >= 0 ? r : l.refs.filter(function(x){ return /^\d{12}$/.test(x); })[0] || l.refs[0] || r; }
-  function whyText(x, w){
-    var c = x.claim, l = x.line; if(w === 'bank-amount') return t('w-bank-amount', { a:rs(l.amount) }); if(w === 'amount-differs') return t('w-' + w, { a:rs(c.amount), b:rs(c.expected) }); if(w === 'loan-same') return t('w-' + w, { r:(c.paidReceipts || []).join(', ') }); if(w === 'already-paid') return t('w-' + w, { r:(c.paidReceipts || []).join(', ') || U.months(c.months) });
-    if(w === 'note-other') return t('w-note-other', { n:x.note.member ? x.note.member + (S.d.claims.names[x.note.member] ? ' ' + nm(S.d.claims.names[x.note.member]) : '') : x.note.month ? U.month(x.note.month) : t('loanP') + ' ' + x.note.loan });
-    return t('w-' + w, { d:d(c.paidOn) });
+  function whyText(c, w){
+    var p = (c.paidReceipts || []).join(', '); return t('w-' + w, w === 'amount-differs' ? { a:rs(c.amount), b:rs(c.expected) } : { r:p || U.months(c.months || []) });
   }
-  function stCard(a, many){
-    var s = st[a.key], ti = many ? (a.kinds.length > 1 ? t('sN') : t(a.kinds[0] === 'bank' ? 'sB' : 'sU')) : s ? t('sL') : t('sN');
-    return card('<div class="top"><div><h3 class="sm">' + ti + '</h3><p class="mut">' + (many && a.name ? esc(a.name) + '<br>' : '') + (s ? t('sLd', { d:d(s.to), n:s.lines.length }) : t('sNo')) + '</p></div>' + btn(s ? t('change') : t('sLoad'), 'stmt', s ? 'outline' : 'solid', a.key, 'aria-label="' + (s ? t('change') : t('sLoad')) + ': ' + ti + '"') + '</div>') + (s && s.wrong ? note('', s.wrong === 'swapped' ? t('sSwap') : t('sOther', { n:s.last4 }), 'bad') : '');
+  // what the server remarks on, and a UTR number that another entry or report has too
+  function remarks(c){
+    var k = function(r){ return String(r || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); }, r = k(c.ref), R = S.d.claims, w = c.flags.filter(function(x){ return x !== 'no-ref'; });
+    if(r && R.used.some(function(x){ return k(x) === r; })) w.push('ref-recorded'); if(r && R.claims.some(function(x){ return x.id !== c.id && k(x.ref) === r; })) w.push('ref-twice'); return w;
   }
-  function readyRow(x){ var c = x.claim, on = !S.un[x.id]; return '<button type="button" class="pc' + (on ? ' on' : '') + '" data-a="tick" data-v="' + esc(x.id) + '" role="checkbox" aria-checked="' + on + '"><span class="box">' + U.svg('tick') + '</span><span class="mid"><b>' + esc(nm(c.name)) + '</b><small>' + what(c) + '</small><small>' + t('bank') + ' ' + d(x.line.date) + ' · ' + esc(bankRef(c, x.line)) + '</small></span><span class="r">' + rs(c.amount) + '</span></button>' + picBtn(c); }
   // a screenshot from the member: a help to find the payment, nothing is confirmed from it
   function picBtn(c){ return c.pic ? btn(t('pcO'), 'pic', 'outline block', c.id) + '<div class="gap"></div>' : ''; }
   V.pic = function(id){ var w = need('pic', 'rePic'), c = (S.d.claims && S.d.claims.ok ? S.d.claims.claims.concat(S.d.claims.done) : []).filter(function(x){ return x.id === id; })[0]; if(w){ w.title = t('pcT'); return w; } return { title:t('pcT'), main:note('', t('pcN'), 'warn') + (c ? card(kv(esc(nm(c.name)), rs(c.amount)) + (c.ref ? kv(t('refK'), esc(c.ref)) : '')) : '') + '<img class="full" alt="' + t('pcT') + '" src="data:' + esc(S.d.pic.mime) + ';base64,' + S.d.pic.base64 + '">' }; };
   A.pic = function(id){ go('pic', id); read('claimPicture', { claimId:id }, 'pic'); }; A.rePic = function(){ read('claimPicture', { claimId:top().a }, 'pic'); };
-  function lineOpt(x, o, i){ return opt(esc(o.l.desc.slice(0, 90)) || t('bank'), d(o.l.date) + ' · ' + esc(bankRef(x.claim, o.l) || t('w-no-ref')), S.sel[x.id] === i, 'pick', x.id + '|' + i, { round:true, r:rs(o.l.amount) }); }
-  function checkCard(x){
-    var c = x.claim, l = x.line, man = S.man[x.id], w = x.why.filter(function(k){ return k !== 'no-ref' && k !== 'several'; }), h, p = x.state === 'missing' ? pill(t('pMiss'), 'due') : x.why.indexOf('no-ref') >= 0 ? pill(t('w-no-ref'), 'bad') : x.why.length ? pill(t('pChk'), 'due') : c.purpose === 'loan' ? pill(t('loanP'), 'due') : pill(t('pChk'), 'due');
-    h = '<div class="top"><h3>' + esc(nm(c.name)) + '</h3>' + p + '</div>' + kv(what(c), rs(c.amount));
-    if(l) h += kv(t('bank') + ' ' + d(l.date), esc(bankRef(c, l))) + kv(t('match'), x.why.length ? t('pChk') : x.note.v === 'agrees' ? t('mAll') : t('mRef'), x.why.length ? '' : 'ok'); else h += kv(t('rep'), t('repV', { a:c.app === 'GPay' || c.app === 'PhonePe' ? c.app : c.app === 'Bank' ? t('rB') : 'UPI', d:d(c.paidOn) })) + (c.ref ? kv(t('refK'), esc(c.ref)) : '');
-    var a = l && !man ? l.amount : man && Number(val('mA_' + x.id)) > 0 ? Number(val('mA_' + x.id)) : S.sel[x.id] !== undefined ? x.options[S.sel[x.id]].l.amount : c.amount;
-    if(c.purpose === 'loan' && c.left !== undefined && c.left >= a) h += kv(t('after'), c.left - a < 0.01 ? t('aCl') : t('aLeft', { a:rs(c.left - a) }));
-    h += '<div class="gap"></div>' + picBtn(c) + w.map(function(k){ return note('', whyText(x, k), k === 'sent-back' || k === 'note-other' || k === 'ref-recorded' || k === 'already-paid' ? 'bad' : 'warn'); }).join('') + (S.note[x.id] ? '<p class="err" role="alert">' + S.note[x.id] + '</p>' : '');
-    if(x.options.length && !man) h += '<p class="mut" style="margin-bottom:8px">' + (x.why.indexOf('several') >= 0 ? t('w-several') : t('opt')) + '</p>' + x.options.map(function(o, i){ return lineOpt(x, o, i); }).join('');
-    if(x.state === 'missing' && !man) h += btn(t('pMissB'), 'stmt', 'solid block', x.account) + '<div class="gap"></div>';
-    if(!l || x.why.length) h += man ? '<div class="sec">' + t('seenD') + '</div>' + fld(t('bkD'), 'mD_' + x.id, { type:'date', more:'max="' + S.d.claims.today + '"' }) + fld(t('bkA'), 'mA_' + x.id, { mode:'decimal' }) + fld(t('bkR') + ' (' + t('optional') + ')', 'mR_' + x.id) : btn(t('seen'), 'manual', 'ghost block', x.id) + '<div class="gap"></div>';
-    return card(h + '<div class="a2">' + btn(t('cOk', { a:rs(a) }), 'okOne', 'solid', x.id) + btn(t('rej'), 'rejOne', 'danger-ghost', x.id) + '</div>');
+  function claimCard(c){
+    var w = remarks(c);
+    return card('<div class="top"><h3>' + esc(nm(c.name)) + '</h3>' + (w.length ? pill(t('pChk'), 'due') : '') + '</div>' + kv(what(c), rs(c.amount)) + kv(t('rep'), t('repV', { a:c.app === 'GPay' || c.app === 'PhonePe' ? c.app : c.app === 'Bank' ? t('rB') : 'UPI', d:d(c.paidOn) })) + (c.ref ? kv(t('refK'), esc(c.ref)) : '')
+      + (c.purpose === 'loan' && c.left !== undefined && c.left >= c.amount ? kv(t('after'), c.left - c.amount < 0.01 ? t('aCl') : t('aLeft', { a:rs(c.left - c.amount) })) : '') + '<div class="gap"></div>' + picBtn(c)
+      + w.map(function(k){ return note('', whyText(c, k), k === 'ref-recorded' || k === 'already-paid' ? 'bad' : 'warn'); }).join('') + (S.note[c.id] ? '<p class="err" role="alert">' + S.note[c.id] + '</p>' : '')
+      + '<div class="a2">' + btn(t('cOk', { a:rs(c.amount) }), 'okOne', 'solid', c.id) + btn(t('rej'), 'rejOne', 'danger-ghost', c.id) + '</div>');
   }
   V.claims = function(){
     var w = need('claims', 'reClaims'), ti = t('cT'); if(w){ w.title = ti; return w; }
-    var r = S.d.claims, a = accs(), rd = ready(), chk = S.m.rows.filter(function(x){ return x.state !== 'ready'; }), f = S.filter, h = a.map(function(x){ return stCard(x, a.length > 1); }).join(''), on = rd.filter(function(x){ return !S.un[x.id]; }).slice(0, 25);
-    if(r.nearLimit) h += note('', t('near', { n:r.last24 }), 'warn');
-    if(r.claims.length){
-      h += '<div class="chips">' + [['ready', 'fR', rd.length], ['check', 'fC', chk.length], ['all', 'fA', r.claims.length]].map(function(k){ return '<button type="button" class="chip' + (f === k[0] ? ' on' : '') + '" data-a="filter" data-v="' + k[0] + '" aria-pressed="' + (f === k[0]) + '">' + t(k[1], { n:k[2] }) + '</button>'; }).join('') + '</div>';
-      if(f !== 'check') h += (rd.length ? note(rd.length === 1 ? t('rd1') : t('rdT', { n:rd.length }), t('rdD')) + rd.map(readyRow).join('') : f === 'ready' ? note('', Object.keys(st).length ? t('rdNo') : t('rdSt')) : '');
-      if(f !== 'ready') h += chk.length ? chk.map(checkCard).join('') : '';
-      h += '<p class="mut">' + t('cAll', { n:r.claims.length, a:rs(sum(r.claims, function(c){ return c.amount; })) }) + '</p><p class="mut">' + t('own') + '</p><div class="gap"></div>';
-    } else h += note('', t('cNone'));
-    var ex = S.m.extra.filter(function(x){ return !x.own; }); if(S.m.extra.length) h += U.row(t('xT'), 'extra', t('xS', { n:ex.length, a:rs(sum(ex, function(x){ return x.l.amount; })) })); if(r.done.length) h += U.row(t('dT'), 'decided');
-    return { title:ti, main:h, foot:f === 'ready' && on.length ? btn(on.length === 1 ? t('cOk1', { a:rs(on[0].claim.amount) }) : t('cOkN', { n:on.length, a:rs(sum(on, function(x){ return x.claim.amount; })) }), 'okMany', 'solid block') : '' };
+    var r = S.d.claims, h = r.nearLimit ? note('', t('near', { n:r.last24 }), 'warn') : '';
+    h += r.claims.length ? r.claims.map(claimCard).join('') + '<p class="mut">' + t('cAll', { n:r.claims.length, a:rs(sum(r.claims, function(c){ return c.amount; })) }) + '</p><p class="mut">' + t('own') + '</p><div class="gap"></div>' : note('', t('cNone'));
+    return { title:ti, main:h + (r.done.length ? U.row(t('dT'), 'decided') : '') };
   };
-  V.extra = function(){ return { title:t('xT'), main:note('', t('xD')) + S.m.extra.map(function(x){ var n = x.note.member && S.d.claims.names[x.note.member]; return card('<div class="top"><h3 class="sm">' + d(x.l.date) + '</h3><b>' + rs(x.l.amount) + '</b></div><p class="mut" style="overflow-wrap:anywhere">' + esc(x.l.desc) + '</p>' + (x.own ? '<p class="mut"><b>' + t('xOwn') + '</b></p>' : n ? '<p class="mut"><b>' + t('xM', { n:x.note.member + ' ' + nm(n) }) + '</b></p>' : '')); }).join('') }; };
   V.decided = function(){
     var w = need('claims', 'reClaims'); if(w){ w.title = t('dT'); return w; }
     return { title:t('dT'), main:S.d.claims.done.map(function(c){ var ok = c.status === 'Confirmed', q = String(c.reason || '').split('|'); return card('<div class="top"><h3 class="sm">' + esc(nm(c.name)) + '</h3>' + pill(t(ok ? 'dC' : 'dR'), ok ? 'ok' : 'bad') + '</div>' + kv(t('amount'), rs(c.amount)) + kv(ok ? t('nR') : t('reason'), ok ? esc(c.receipts.join(', ')) : rjText(q[0], q.slice(1).join('|'))) + kv(t('dDec'), esc(at(c.by, c.at))) + (ok ? btn(t('undo'), 'askUndo', 'ghost block', c.id) : picBtn(c))); }).join('') };
   };
   function rjText(code, x){ return code === 'other' && x ? esc(x) : t({ 'not-found':'rjNF', amount:'rjAM', recorded:'rjRE', twice:'rjTW' }[code] || 'rjOT') + (x ? ' ' + esc(x) : ''); }
-  function item(x){
-    var c = x.claim, l = x.line, by = 'reference', ac = x.account, o; if(S.man[x.id]) return { claimId:c.id, bankDate:val('mD_' + x.id), amount:Number(val('mA_' + x.id)), ref:val('mR_' + x.id) || c.ref, mode:c.app === 'Bank' ? 'Bank' : 'UPI', matchedBy:'by hand', accountKey:ac };
-    if(!l && S.sel[x.id] !== undefined){ o = x.options[S.sel[x.id]]; l = o.l; ac = o.key; by = 'chosen line'; } if(!l) return null;
-    return { claimId:c.id, bankDate:l.date, amount:l.amount, ref:bankRef(c, l), mode:c.app === 'Bank' ? 'Bank' : 'UPI', matchedBy:by, accountKey:ac };
-  }
-  function confirm(items){
-    S.sheet = ''; return send('claimConfirm', { items:items }, function(r){
-      var one = items.length === 1 && r.results[0], it = items[0];
-      if(one && !one.ok){
-        if(one.error === 'already-paid'){ sheet(function(){ var c = rowOf(it.claimId).claim, no1 = one.receipts[0]; return '<h3>' + t('paT') + '</h3><p class="txt">' + t('paD', { r:one.receipts.join(', ') }) + '</p>' + stack((no1 ? btn(t('paL', { r:no1 }), 'link', 'solid block', it.claimId + '|' + no1) : '') + (one.months.length < c.months.length || c.penalty ? btn(t('paS'), 'skipPaid', 'outline block') : '') + btn(t('rej'), 'rejOne', 'danger-ghost block', it.claimId) + no()); }); S.item = it; return; }
-        if(one.error === 'left-over'){ S.item = it; sheet(function(){ return '<h3>' + t('loT', { a:rs(one.left) }) + '</h3><p class="txt">' + t('loD', { b:rs(it.amount), c:rs(it.amount - one.left) }) + '</p>' + stack((it.amount - one.left > 0 ? btn(t('loY', { c:rs(it.amount - one.left) }), 'leaveRest', 'solid block') : '') + no()); }); return; }
-        S.note[it.claimId] = resErr(one); S.filter = 'check'; if(one.error === 'not-waiting' || one.error === 'not-found') return loadClaims().then(function(){ toast(t('eDone')); }); draw(); return;
-      }
-      r.results.forEach(function(x){ var y = rowOf(x.claimId); x.c = y && y.claim; }); S.res = r; S.fresh = true; swap('claims'); go('done'); loadClaims();
+  function confirm(it){
+    S.sheet = ''; return send('claimConfirm', { items:[it] }, function(r){
+      var one = r.results[0], c = claimOf(it.claimId);
+      if(one.ok){ one.c = c; S.res = one; swap('claims'); go('done'); return loadClaims(); }
+      if(one.error === 'already-paid'){ S.item = it; return sheet(function(){ var no1 = one.receipts[0]; return '<h3>' + t('paT') + '</h3><p class="txt">' + t('paD', { r:one.receipts.join(', ') }) + '</p>' + stack((no1 ? btn(t('paL', { r:no1 }), 'link', 'solid block', it.claimId + '|' + no1) : '') + (one.months.length < c.months.length || c.penalty ? btn(t('paS'), 'skipPaid', 'outline block') : '') + btn(t('rej'), 'rejOne', 'danger-ghost block', it.claimId) + no()); }); }
+      if(one.error === 'left-over'){ S.item = it; return sheet(function(){ return '<h3>' + t('loT', { a:rs(one.left) }) + '</h3><p class="txt">' + t('loD', { b:rs(it.amount), c:rs(it.amount - one.left) }) + '</p>' + stack((it.amount - one.left > 0 ? btn(t('loY', { c:rs(it.amount - one.left) }), 'leaveRest', 'solid block') : '') + no()); }); }
+      S.note[it.claimId] = resErr(one); if(one.error === 'not-waiting' || one.error === 'not-found') return loadClaims().then(function(){ toast(t('eDone')); }); draw();
     });
   }
   function resErr(r){
     var e = r.error, k = 'e-' + e; if(e === 'too-much') return t('e-over', { a:rs(r.due) }); if(e === 'loan-closed') return t('w-loan-closed'); if(e === 'ref-used') return t(k, { n:r.by }); if(e === 'month-closed') return t(k, { m:U.month(r.month) }); return has(MWA, k) ? t(k) : errText(r);
   }
   V.done = function(){
-    var r = S.res.results, ok = r.filter(function(x){ return x.ok; }), bad = r.filter(function(x){ return !x.ok; }), total = rs(sum(ok, function(x){ return x.amount; })), cl = S.d.claims, h = ok.length ? note(ok.length === 1 ? t('nH1', { a:total }) : t('nH', { n:ok.length, a:total }), t('nD')) : '';
-    if(bad.length) h += note(t('nBad', { n:bad.length }), t('nBadD'), 'bad') + card(bad.map(function(x){ return kv(esc(nm(x.c ? x.c.name : x.claimId)), resErr(x), 'no'); }).join(''));
-    h += ok.map(function(x){ var c = x.c || {}; return card('<div class="top"><h3 class="sm">' + esc(nm(x.name || c.name)) + '</h3><b>' + rs(x.amount) + '</b></div>' + kv(t('nR'), esc((x.receipts || []).join(', '))) + (x.purpose === 'loan' ? kv(t('loanP') + ' ' + esc(x.loanId), x.left < 0.01 ? t('aCl') : t('aLeft', { a:rs(x.left) }), x.left < 0.01 ? 'ok' : '') : x.deposit !== undefined ? kv(t('nDep'), rs(x.deposit)) : '') + (x.rest > 0.001 ? note('', t('nRest', { a:rs(x.rest) }), 'warn') : '') + btn(t('undo'), 'askUndo', 'ghost block', x.claimId)); }).join('');
+    var x = S.res, c = x.c || {}, cl = S.d.claims, h = note(t('nH1', { a:rs(x.amount) }), t('nD')) + card('<div class="top"><h3 class="sm">' + esc(nm(x.name || c.name)) + '</h3><b>' + rs(x.amount) + '</b></div>' + kv(t('nR'), esc((x.receipts || []).join(', '))) + (x.purpose === 'loan' ? kv(t('loanP') + ' ' + esc(x.loanId), x.left < 0.01 ? t('aCl') : t('aLeft', { a:rs(x.left) }), x.left < 0.01 ? 'ok' : '') : x.deposit !== undefined ? kv(t('nDep'), rs(x.deposit)) : '') + (x.rest > 0.001 ? note('', t('nRest', { a:rs(x.rest) }), 'warn') : '') + btn(t('undo'), 'askUndo', 'ghost block', x.claimId));
     if(cl && cl.ok) h += '<p class="mut">' + (cl.claims.length ? t('nLeft', { n:cl.claims.length, a:rs(sum(cl.claims, function(c){ return c.amount; })) }) : t('nNo')) + '</p>';
     return { title:t('nT'), main:h, foot:btn(t('nBack'), 'back', 'solid block') };
   };
 
-  // the statement
-  V.stmt = function(k){
-    var a = accs().filter(function(x){ return x.key === k; })[0] || accs()[0];
-    return { title:t('sN'), main:(accs().length > 1 ? note(t(a.kinds[0] === 'bank' ? 'sB' : 'sU'), esc(a.name)) : '') + card('<h3 class="sm">' + t('sH') + '</h3><p class="txt">' + t('sHd') + '</p><label class="btn solid block" for="mmFile">' + t('sFile') + '</label><input type="file" id="mmFile" accept=".xlsx,.xls,.csv,.txt,text/csv" style="position:absolute;width:1px;height:1px;opacity:0">') + card('<div class="fld"><label for="sTxt">' + t('sPaste') + '</label><textarea class="in" id="sTxt" rows="6" autocomplete="off">' + esc(S.f.sTxt || '') + '</textarea></div>' + btn(t('sUse'), 'usePaste', 'outline block')) + (st[k] ? btn(t('sRm'), 'dropStmt', 'ghost block', k) : '') };
-  };
-  function xlsx(){ return window.XLSX ? Promise.resolve() : typeof loadXlsx === 'function' ? new Promise(function(ok, no){ loadXlsx(ok, no); }) : new Promise(function(ok, no){ var s = document.createElement('script'); s.src = 'vendor/xlsx.full.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-  function readFile(f){
-    S.busy = t('loading'); S.err = ''; draw(); var n = seq;
-    f.arrayBuffer().then(function(b){
-      var u = new Uint8Array(b.slice(0, 4)), bin = (u[0] === 0x50 && u[1] === 0x4b) || (u[0] === 0xd0 && u[1] === 0xcf); if(!bin && !/\.xls[xm]?$/i.test(f.name)) return MMMatch.table(new TextDecoder('utf-8').decode(b));
-      return xlsx().then(function(){ var wb = window.XLSX.read(b, { type:'array', raw:true }), best = []; wb.SheetNames.forEach(function(s){ var r = window.XLSX.utils.sheet_to_json(wb.Sheets[s], { header:1, raw:true, defval:'' }); if(MMMatch.columns(r).ok && !MMMatch.columns(best).ok || (r.length > best.length && MMMatch.columns(r).ok === MMMatch.columns(best).ok)) best = r; }); return best; });
-    }).then(function(rows){ if(n !== seq) return; S.busy = ''; useRows(rows); }, function(){ if(n !== seq) return; S.busy = ''; S.err = t('sRead'); draw(); });
-  }
-  var LS = function(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } };
-  var headRow = function(rows){ for(var i = 0; i < Math.min(60, rows.length); i++) if(rows[i].filter(function(c){ return String(c === undefined || c === null ? '' : c).trim(); }).length > 2) return i; return -1; };
-  function useRows(rows){
-    var c = MMMatch.columns(rows), h = c.row >= 0 ? c.row : headRow(rows), known = LS('mmCols') || {}, mine = h >= 0 && known[MMMatch.key(rows, { row:h })]; if(h < 0){ S.err = t('sEmpty'); draw(); return; }
-    if(mine){ mine = Object.assign({}, mine, { row:h }); if(take(rows, mine)) return; } if(c.ok && take(rows, c)) return;
-    S.k = { rows:rows, h:h, c:Object.assign({}, c.row >= 0 ? c : {}) }; if(rows.length < 2){ S.err = t('sEmpty'); draw(); return; } go('cols');
-  }
-  function take(rows, c){ var k = top().v === 'cols' ? S.stack[S.stack.length - 2].a : top().a, s = MMMatch.statement(rows, c, S.d.claims.today); if(!s.lines.length) return false; s.wrong = MMMatch.wrongFile(s, k, S.d.claims.accounts); st[k || accs()[0].key] = s; delete S.f.sTxt; S.sel = {}; S.un = {}; S.fresh = true; match(); while(top().v !== 'claims') S.stack.pop(); S.err = ''; S.sheet = ''; draw(); return true; }
-  V.cols = function(){
-    var k = S.k, hd = k.rows[k.h] || [], n = k.rows.slice(k.h, k.h + 5).reduce(function(m, r){ return Math.max(m, r.length); }, 0), ex = k.rows[k.h + 1] || [];
-    var sel = function(f){ return '<div class="fld"><label for="k_' + f + '">' + t('k' + f) + '</label><select class="in" id="k_' + f + '"><option value="">' + t('kNo') + '</option>' + Array.apply(null, Array(n)).map(function(_, i){ return '<option value="' + i + '"' + (k.c[f] === i ? ' selected' : '') + '>' + esc(String(hd[i] === undefined || hd[i] === '' ? t('colN', { n:i + 1 }) : hd[i]).slice(0, 40)) + '</option>'; }).join('') + '</select></div>'; };
-    return { title:t('kT'), main:note('', t('kD')) + card(['date', 'desc', 'credit', 'debit', 'amount', 'type', 'ref'].map(sel).join('')) + '<p class="mut" style="overflow-wrap:anywhere">' + t('kEx', { x:ex.filter(function(x){ return x !== ''; }).join(' · ').slice(0, 200) }) + '</p>', foot:btn(t('kUse'), 'useCols', 'solid block') };
-  };
-  A.useCols = function(){
-    var k = S.k, c = { row:k.h }; ['date', 'desc', 'credit', 'debit', 'amount', 'type', 'ref'].forEach(function(f){ var v = root.querySelector('#k_' + f).value; if(v !== '') c[f] = +v; }); k.c = c; if(c.date === undefined || c.desc === undefined || (c.credit === undefined && c.amount === undefined)){ S.err = t('kNeed'); draw(); return; }
-    var hd = k.rows[k.h] || [], heading = !MMMatch.day(hd[c.date]); if(!heading) c.row = k.h - 1;                  // no heading row: use it, but remember nothing, because the row holds data
-    var key = heading ? MMMatch.key(k.rows, c) : ''; if(!take(k.rows, c)){ S.err = t('sEmpty'); draw(); return; } if(key){ var known = LS('mmCols') || {}; known[key] = c; LS('mmCols', known); }
-  };
-  A.usePaste = function(){ var x = String(S.f.sTxt || ''); if(!x.trim()){ S.err = t('sEmpty'); draw(); return; } S.err = ''; useRows(MMMatch.table(x)); };
-  A.stmt = function(k){ go('stmt', k); }; A.dropStmt = function(k){ delete st[k]; S.fresh = true; match(); back(); };
-  A.reClaims = loadClaims; A.filter = function(v){ S.filter = v; S.err = ''; draw(); }; A.tick = function(id){ S.un[id] = !S.un[id]; draw(); };
-  A.pick = function(v){ var p = v.split('|'); S.sel[p[0]] = +p[1]; delete S.note[p[0]]; draw(); };
-  A.manual = function(id){ var x = rowOf(id), c = x.claim; S.man[id] = true; delete S.note[id]; S.f['mD_' + id] = x.line ? x.line.date : c.paidOn; S.f['mA_' + id] = String(x.line ? x.line.amount : c.amount); S.f['mR_' + id] = c.ref || ''; draw(); };
-  A.okMany = function(){ confirm(ready().filter(function(x){ return !S.un[x.id]; }).slice(0, 25).map(item)); };
-  A.okOne = function(id){ var it = item(rowOf(id)); delete S.note[id]; if(!it) S.note[id] = t('pick'); else if(!/^\d{4}-\d\d-\d\d$/.test(it.bankDate) || it.bankDate > S.d.claims.today) S.note[id] = t('eDate'); else if(!(it.amount > 0)) S.note[id] = t('eAmt'); if(S.note[id]){ draw(); return; } confirm([it]); };
-  A.skipPaid = function(){ confirm([Object.assign({}, S.item, { skipPaid:true })]); }; A.leaveRest = function(){ confirm([Object.assign({}, S.item, { leaveRest:true, skipPaid:S.item.skipPaid })]); };
+  A.reClaims = loadClaims;
+  A.okOne = function(id){ var c = claimOf(id); delete S.note[id]; confirm({ claimId:id, bankDate:c.paidOn, amount:c.amount, ref:c.ref, mode:c.app === 'Bank' ? 'Bank' : 'UPI', matchedBy:'', accountKey:c.accountKey }); };
+  A.skipPaid = function(){ confirm(Object.assign({}, S.item, { skipPaid:true })); }; A.leaveRest = function(){ confirm(Object.assign({}, S.item, { leaveRest:true })); };
   A.link = function(v){ var p = v.split('|'); S.sheet = ''; send('claimLink', { claimId:p[0], receipt:p[1] }, function(){ loadClaims().then(function(){ toast(t('saved')); }); }); };
-  A.extra = function(){ go('extra'); }; A.decided = function(){ go('decided'); };
+  A.decided = function(){ go('decided'); };
   A.rejOne = function(id){
-    var x = rowOf(id), c = x.claim, s = st[x.account], blind = !MMMatch.complete(s, c.paidOn); S.rj = ''; delete S.f.rjX;
-    sheet(function(){ var o = function(k, a, b, off){ return opt(a, b, S.rj === k, 'rjPick', k, { round:true, off:off }); };
-      return '<h3>' + t('jT') + '</h3><p class="mut" style="margin-bottom:10px">' + esc(nm(c.name)) + ' · ' + rs(c.amount) + ' · ' + what(c) + '</p>' + o('not-found', t('j1'), blind ? t('jNf', { d:d(c.paidOn) }) : '', blind) + o('amount', t('j2'), t('j2s')) + o('recorded', t('j3'), t('j3s')) + o('twice', t('j4')) + o('other', t('j5')) + (S.rj ? fld(S.rj === 'other' ? t('reason') : t('more') + ' (' + t('optional') + ')', 'rjX', { max:160 }) + note(t('jX'), '<span id="rjSee">' + rjText(S.rj, val('rjX')) + '</span>') : '') + stack(btn(t('jB'), 'rejGo', 'danger-ghost block', id, S.rj ? '' : 'disabled') + no()); });
+    var c = claimOf(id); S.rj = ''; delete S.f.rjX;
+    sheet(function(){ var o = function(k, a, b){ return opt(a, b, S.rj === k, 'rjPick', k, { round:true }); };
+      return '<h3>' + t('jT') + '</h3><p class="mut" style="margin-bottom:10px">' + esc(nm(c.name)) + ' · ' + rs(c.amount) + ' · ' + what(c) + '</p>' + o('not-found', t('j1')) + o('amount', t('j2'), t('j2s')) + o('recorded', t('j3'), t('j3s')) + o('twice', t('j4')) + o('other', t('j5')) + (S.rj ? fld(S.rj === 'other' ? t('reason') : t('more') + ' (' + t('optional') + ')', 'rjX', { max:160 }) + note(t('jX'), '<span id="rjSee">' + rjText(S.rj, val('rjX')) + '</span>') : '') + stack(btn(t('jB'), 'rejGo', 'danger-ghost block', id, S.rj ? '' : 'disabled') + no()); });
   };
   A.rjPick = function(k){ S.rj = k; S.err = ''; draw(); };
   A.rejGo = function(id){ send('claimReject', { claimId:id, reason:S.rj, text:val('rjX') }, function(){ S.sheet = ''; loadClaims().then(function(){ toast(t('jOk')); }); }); };
-  A.askUndo = function(id){ var r = (S.d.claims && S.d.claims.ok && S.d.claims.done.filter(function(x){ return x.id === id; })[0]) || (S.res && S.res.results.filter(function(x){ return x.claimId === id; })[0]) || {}; sheet(function(){ return '<h3>' + t('undoQ') + '</h3><p class="txt">' + t('undoD', { r:(r.receipts || []).join(', ') }) + '</p>' + stack(btn(t('undo'), 'undoGo', 'danger-ghost block', id) + no()); }); };
-  A.undoGo = function(id){ send('claimUndo', { claimId:id }, function(){ S.sheet = ''; if(top().v === 'done'){ S.res.results = S.res.results.filter(function(x){ return x.claimId !== id; }); if(!S.res.results.some(function(x){ return x.ok; })) S.stack.pop(); } loadClaims().then(function(){ toast(t('undone')); }); }, function(r){ if(r.error !== 'forbidden' && r.error !== 'undo-over' && r.error !== 'month-closed') return false; S.err = r.error === 'month-closed' ? resErr(r) : t('eUndo'); draw(); return true; }); };
+  A.askUndo = function(id){ var r = (S.d.claims && S.d.claims.ok && S.d.claims.done.filter(function(x){ return x.id === id; })[0]) || (S.res && S.res.claimId === id && S.res) || {}; sheet(function(){ return '<h3>' + t('undoQ') + '</h3><p class="txt">' + t('undoD', { r:(r.receipts || []).join(', ') }) + '</p>' + stack(btn(t('undo'), 'undoGo', 'danger-ghost block', id) + no()); }); };
+  A.undoGo = function(id){ send('claimUndo', { claimId:id }, function(){ S.sheet = ''; if(top().v === 'done') S.stack.pop(); loadClaims().then(function(){ toast(t('undone')); }); }, function(r){ if(r.error !== 'forbidden' && r.error !== 'undo-over' && r.error !== 'month-closed') return false; S.err = r.error === 'month-closed' ? resErr(r) : t('eUndo'); draw(); return true; }); };
 
   /* ---------- loan requests ---------- */
   function loadReq(){ return read('rqList', {}, 'rq'); }
@@ -2727,8 +2605,10 @@ var MMAdmin = (function(){
   A.postDelGo = function(id){ send('postDelete', { id:id }, function(){ S.sheet = ''; S.stack.pop(); loadPosts().then(function(){ toast(t('poDok')); }); }); };
 
   /* ---------- notifications of the admin, and the switch for this phone ---------- */
-  var notes = null, pushCall = function(b){ return call('mmPushOn', b); }, KEY = function(){ return String(X.token || ''); }, renew = false, newest = function(v){ try{ if(v) localStorage.setItem('mmNotesSeen', v); return localStorage.getItem('mmNotesSeen') || ''; }catch(e){ return ''; } };
-  function loadNotes(){ return call('mmNotices').then(function(r){ if(!r.ok) return r; notes = r; if(r.run && X.tick) X.tick(); renew = MMPhone.lost('admin', r); MMPhone.sync('admin', r, pushCall, KEY()).then(function(ok){ renew = false; if(ok) r.on = true; if(top() && top().v === 'notes' && !S.busy) draw(); }); if(top() && top().v === 'notes') draw(); return r; }); }
+  var notes = null, pushCall = function(b){ return call('mmPushOn', b); }, KEY = function(){ return String(X.token || ''); }, renew = false, newest = function(v){ try{ if(v) localStorage.setItem('mmNotesSeen', v), bell(); return localStorage.getItem('mmNotesSeen') || ''; }catch(e){ return ''; } };
+  // the admin page shows a dot on its bell while the list has something newer than what was opened last
+  function bell(){ if(X.bell) X.bell(!!(notes && notes.list.length && notes.list[0].at > newest())); }
+  function loadNotes(){ return call('mmNotices').then(function(r){ if(!r.ok) return r; notes = r; bell(); if(r.run && X.tick) X.tick(); renew = MMPhone.lost('admin', r); MMPhone.sync('admin', r, pushCall, KEY()).then(function(ok){ renew = false; if(ok) r.on = true; if(top() && top().v === 'notes' && !S.busy) draw(); }); if(top() && top().v === 'notes') draw(); return r; }); }
   function openedNotes(){ S.seen = newest(); draw(); loadNotes().then(function(){ if(notes && notes.list.length) newest(notes.list[0].at); }); }
   A.openNotes = function(){ open('notes'); }; A.reNotes = openedNotes; A.tellLater = function(){ MMPhone.later('admin'); refresh(); };
   A.toClaims2 = function(){ go('claims'); loadClaims(); };
@@ -2742,17 +2622,17 @@ var MMAdmin = (function(){
   A.tellOff = function(){ S.busy = t('saving'); draw(); call('mmPushOff').then(function(r){ S.busy = ''; if(!r.ok) return fail(r); MMPhone.off('admin'); notes.on = false; draw(); toast(t('tlOffOk')); }); };
 
   /* ---------- opening, taps and typing ---------- */
-  function start(){ if(S.stack.length) return; var f = S.filter; seq++; S = fresh(); S.filter = f; U.setLook(); }
+  function start(){ if(S.stack.length) return; seq++; S = fresh(); U.setLook(); }
   function open(v, a){ if(top() && top().v === 'postEdit') kept(); start(); S.stack = []; if(v === 'rqNew'){ A.rqNew(a); return; } go(v, a); if(v === 'claims') loadClaims(); else if(v === 'requests' || v === 'request' || v === 'oldRq') loadReq(); else if(v === 'member') loadMem(a); else if(v === 'pay') loadPay(); else if(v === 'access') loadAcc(); else if(v === 'late') loadLate(a); else if(v === 'leave') loadLeave(); else if(v === 'posts') loadPosts(); else if(v === 'notes') openedNotes(); else if(v === 'change') loadChg(a); else if(v === 'rules') loadRules(); else if(v === 'records') loadArch(); }
   A.openClaims = function(){ open('claims'); }; A.openReq = function(){ open('requests'); };
   A.back = back; A.noSheet = function(){ clearPw(); S.sheet = ''; S.err = ''; draw(); }; A.scrim = function(){ A.noSheet(); };
   A.theme = function(){ if(X.flip) X.flip('theme'); else { U.flip('theme'); draw(); } }; A.lang = function(){ if(X.flip) X.flip('lang'); else { U.flip('lang'); draw(); } };
   function tap(e){ var b = e.target.closest('[data-a]'); if(!b || !e.currentTarget.contains(b) || b.disabled) return; var a = b.getAttribute('data-a'); if(a === 'scrim' && e.target !== b) return; if(!has(A, a)) return; e.preventDefault(); e.stopPropagation(); A[a](b.getAttribute('data-v') || '', b); }
-  function typed(e){ var x = e.target; if(x.type === 'file' || !x.id) return; S.f[x.id] = x.value; if(x.id === 'rjX'){ var s = root.querySelector('#rjSee'); if(s) s.innerHTML = rjText(S.rj, val('rjX')); } if(x.id === 'sFind'){ var p = root.querySelector('#pilots'), r = S.d.acc; if(p) p.innerHTML = pilots(Object.keys(r.names), val('sFind').toLowerCase(), r); } if(x.id === 'wFind'){ var sl = root.querySelector('#swl'); if(sl) sl.innerHTML = swList(); } if(x.id === 'nrF'){ var nl = root.querySelector('#nrL'); if(nl) nl.innerHTML = nrList(); } if(x.id === 'nrG'){ var ng = root.querySelector('#nrGl'); if(ng) ng.innerHTML = nrGs(); } if(x.id === 'cgFind'){ var g = root.querySelector('#cgList'); if(g) g.innerHTML = cgList(); } if(/^mA_/.test(x.id)){ var b = root.querySelector('[data-a=okOne][data-v="' + x.id.slice(3) + '"]'); if(b && Number(x.value) > 0) b.textContent = t('cOk', { a:rs(x.value) }); } }
+  function typed(e){ var x = e.target; if(x.type === 'file' || !x.id) return; S.f[x.id] = x.value; if(x.id === 'rjX'){ var s = root.querySelector('#rjSee'); if(s) s.innerHTML = rjText(S.rj, val('rjX')); } if(x.id === 'sFind'){ var p = root.querySelector('#pilots'), r = S.d.acc; if(p) p.innerHTML = pilots(Object.keys(r.names), val('sFind').toLowerCase(), r); } if(x.id === 'wFind'){ var sl = root.querySelector('#swl'); if(sl) sl.innerHTML = swList(); } if(x.id === 'nrF'){ var nl = root.querySelector('#nrL'); if(nl) nl.innerHTML = nrList(); } if(x.id === 'nrG'){ var ng = root.querySelector('#nrGl'); if(ng) ng.innerHTML = nrGs(); } if(x.id === 'cgFind'){ var g = root.querySelector('#cgList'); if(g) g.innerHTML = cgList(); } }
   function bind(el){ if(el.mmBound) return; el.mmBound = true; el.classList.add('mm'); if(el !== root) el.classList.add('mm-in'); el.addEventListener('click', tap); }
   function init(o){
     X = o; root = document.getElementById('mmAdmin'); U.setLook(); if(root.mmBound) return; bind(root); root.addEventListener('input', typed);
-    root.addEventListener('change', function(e){ if(e.target.id === 'mmFile' && e.target.files[0]) readFile(e.target.files[0]); if(e.target.id === 'poPic' && e.target.files[0]) MMPhone.shrink(e.target.files[0]).then(function(x){ P.photo = x; P.noPhoto = false; S.err = ''; draw(); }, function(){ S.err = t('pcType'); draw(); }); });
+    root.addEventListener('change', function(e){ if(e.target.id === 'poPic' && e.target.files[0]) MMPhone.shrink(e.target.files[0]).then(function(x){ P.photo = x; P.noPhoto = false; S.err = ''; draw(); }, function(){ S.err = t('pcType'); draw(); }); });
     setTimeout(function(){ loadNotes().then(refresh); }, 2500);
     root.addEventListener('paste', function(e){ if(e.target.id === 'fUpi2' || e.target.id === 'fAcc2') e.preventDefault(); });
     root.addEventListener('drop', function(e){ if(e.target.id === 'fUpi2' || e.target.id === 'fAcc2') e.preventDefault(); });
@@ -3838,6 +3718,7 @@ var MMAdmin = (function(){
     fpEPhoto2:["The photo was not saved. Please try again.", "फोटो जतन झाला नाही. पुन्हा प्रयत्न करा."],
     lnFLate:["Overdue and defaulted", "थकीत आणि बुडीत"],
     lnTitle:["Loans", "कर्जे"],
+    moNew:["new", "नवीन"],
     mmClaims:["Payments to confirm", "तपासायची पेमेंट"],
     mmRequests:["Loan requests", "कर्ज विनंत्या"],
     mmPayTo:["Receiving details", "पैसे घेण्याचे तपशील"],
@@ -5750,7 +5631,7 @@ var MMAdmin = (function(){
   function rpDbCard(f){
     var rec = f.status === 'Closed', part = !rec && f.paid > 0, od = f.status === 'Overdue' || f.status === 'Defaulted', id = esc(f.id);
     var pill = rec ? t('rpReceived') : f.status === 'Defaulted' ? t('lnStDefaulted') : od ? t('rpDbOverdue') : f.pastDue ? t('rpPastDay', { n:rpDays(f) }) : part ? t('rpDbPartPill') : t('rpPending');
-    var h = '<div class="rp-card' + (rec ? ' ok' : od ? ' od' : f.pastDue ? ' past' : '') + '"><div class="rp-top"><span class="rp-name">' + esc(f.name || t('noName')) + '</span><span class="rp-pill' + (rec ? ' ok' : od ? ' bad' : f.pastDue ? ' due' : '') + '">' + esc(pill) + '</span></div>';
+    var h = '<div class="rp-card' + (rec ? ' ok' : od ? ' od' : f.pastDue ? ' past' : '') + '"><div class="rp-top"><span class="rp-name">' + esc(f.name || t('noName')) + '</span><span class="rp-pill' + (rec ? ' ok' : ' bad') + '">' + esc(pill) + '</span></div>';
     h += '<p class="rp-line">' + id + ' · ' + (rec ? esc(t('lnAmount')) + ' <b>' + esc(memMoney(f.amount)) + '</b>' : esc(t('rpOwed')) + ' <b>' + esc(memMoney(f.outstanding)) + '</b>') + ' · ' + esc(t('rpDue', { d:memD(f.due) })) + '<br>' +
       esc((f.guarantors || []).length ? t('lnGuarantors') + ': ' + f.guarantors.join(', ') : t('rpNoGuar')) + '</p>';
     if(f.late > 0 && !rec) h += '<p class="rp-line">' + esc(t('rpLateIn', { a:memMoney(f.late) })) + '</p>';
@@ -5841,7 +5722,7 @@ var MMAdmin = (function(){
     document.getElementById('rpMonthLabel').textContent = monLabelUI(mo);
     document.getElementById('rpPrev').disabled = idx === 0;
     document.getElementById('rpNext').disabled = idx === ms.length - 1;
-    document.getElementById('rpStats').innerHTML = !st.known ? esc(t('memLoading')) : !st.total ? esc(t('rpNoLoans')) : '<span><b class="g">' + st.received + '/' + st.total + '</b> ' + esc(t('rpSumRec')) + ' · <b class="a">' + st.pending + '</b> ' + esc(t('rpSumPend')) + '</span><span>' + esc(t('rpToCollect')) + ' <b class="r">₹' + indian(st.toCollect) + '</b></span>';
+    document.getElementById('rpStats').innerHTML = !st.known ? esc(t('memLoading')) : !st.total ? esc(t('rpNoLoans')) : '<span><b class="g">' + st.received + '/' + st.total + '</b> ' + esc(t('rpSumRec')) + ' · <b class="r">' + st.pending + '</b> ' + esc(t('rpSumPend')) + '</span><span>' + esc(t('rpToCollect')) + ' <b class="r">₹' + indian(st.toCollect) + '</b></span>';
     document.getElementById('rpBar').style.width = (st.total ? Math.round(st.received / st.total * 100) : 0) + '%';
     modeRow('rpMode');
 
@@ -8375,7 +8256,7 @@ var MMAdmin = (function(){
     memSheetShow(h + '<div class="s6-btns" style="margin-top:12px;"><button type="button" class="ap-btn" data-mem="s6xc">' + esc(t('xcAgain')) + '</button><button type="button" class="ap-btn ghost" data-mem="s6more">' + esc(t('s6Back')) + '</button></div>');
   }
   var st6 = { data:null, key:'' };
-  var BUILD_INFO = { app:'V40.5', date:'02/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
+  var BUILD_INFO = { app:'V40.6', date:'02/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
   function s6VerOpen(){
     mem.kind = 's6form'; var w = getWho() || {}, v = { cache:'', sc:'', gl:null };
     function row(l, x){ return '<div class="adm-act"><span>' + esc(t(l)) + '</span><b>' + esc(x) + '</b></div>'; }
@@ -8955,6 +8836,9 @@ var MMAdmin = (function(){
   })();
 
   /* ----- member module (web/admin/overlay.js): its screens open over this page in #mmAdmin ----- */
+  document.getElementById('notesBtn').addEventListener('click', function(){ menuClose(); MMAdmin.open('notes'); });
+  function mmBell(on){ var b = document.getElementById('notesBtn'), n = t('moNotes'); document.getElementById('notesDot').hidden = !on; b.setAttribute('aria-label', on ? n + ': ' + t('moNew') : n); mm.bell = on; }
+  document.getElementById('langToggle').addEventListener('click', function(){ mmBell(!!mm.bell); });
   var mm = { home:null, homeAt:0, prof:null, profId:'', counts:null };
   function mmInit(){
     MMAdmin.init({
@@ -8965,7 +8849,7 @@ var MMAdmin = (function(){
       counts:function(r){ mm.counts = r; mmButtons(); },
       get token(){ return getToken(); }, tick:function(){ if(getToken()) MMPhone.tick(SYNC_URL, { kind:'mmTick', token:getToken() }); },
       exit:function(id){ s6ExitOpen(id); }, loan:function(id){ lnOpen(id); },
-      changed:mmChanged
+      changed:mmChanged, bell:mmBell
     });
   }
   /* The home notices keep one element, so that drawing Home again does not make them flicker. */

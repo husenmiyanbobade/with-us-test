@@ -147,8 +147,6 @@ MMStart.begin('sign')</script>
 .mm .kv small{display:block;font-size:13px}
 .mm .kv b.ok{color:var(--paid)}
 .mm .kv b.no{color:var(--od)}
-.mm .total-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;margin-top:4px;border-top:1px solid var(--line)}
-.mm .total-row b{font-size:22px}
 .mm .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .mm .tile{background:var(--tile_main);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px}
 .mm .tile span{display:block;font-size:13px;color:var(--mute);font-weight:600}
@@ -241,6 +239,7 @@ MMStart.begin('sign')</script>
 .mm .sign{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 14px}
 .mm .sign::before{content:'';flex:2 0 0;min-height:calc(54px + env(safe-area-inset-top))}
 .mm .sign::after{content:'';flex:3 0 0;min-height:calc(12px + env(safe-area-inset-bottom))}
+.mm .slink{display:flex;align-items:center;justify-content:center;min-height:44px;margin:4px auto -8px;padding:0 16px;border:0;background:transparent;color:var(--outline);font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mm .sbox{flex:none;width:100%;max-width:400px}
 .mm .sbox .note{margin-bottom:8px}
 .mm .sbox>:last-child,.mm .sbox>:last-child>.note{margin-bottom:0}
@@ -259,6 +258,7 @@ MMStart.begin('sign')</script>
 .mm .ph b{font-size:18px;display:block;line-height:1.3}
 .mm .ph small{color:var(--mute);font-size:13.5px}
 .mm .bday{background:var(--due_bg);border-color:var(--accent);color:var(--due)}
+.mm .steps .alt{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .mm .shot{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin:6px 0 4px}
 .mm .shot div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14.5px;gap:8px}
 .mm .shot div:last-child{border-bottom:0}
@@ -273,12 +273,6 @@ MMStart.begin('sign')</script>
 .mm .ck.wa i{background:var(--due_bg);color:var(--due)}
 .mm .ck i svg{width:13px;height:13px;stroke-width:3}
 .mm .ck small{display:block;color:var(--mute);font-size:13px}
-.mm .pc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:12px;align-items:center;width:100%;color:var(--ink);text-align:left;font-size:15px;line-height:1.35}
-.mm .pc.on{border-color:var(--btn)}
-.mm .pc .mid{flex:1;min-width:0;overflow-wrap:anywhere}
-.mm .pc b{display:block}
-.mm .pc small{display:block;font-size:13px;color:var(--mute)}
-.mm .pc .r{font-size:17px;font-weight:700;flex:none}
 .mm .load{padding:40px 16px;text-align:center;color:var(--mute);font-size:15px}
 .mm .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--btn);margin:0 auto 12px;animation:mmspin .9s linear infinite}
 .mm .toast{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;text-align:center;z-index:20}
@@ -328,6 +322,83 @@ html.mm-open{overflow:hidden}
 .sx-b{position:absolute;right:0;top:0;bottom:0;width:44px;min-height:0;padding:0;border:0;background:transparent;color:var(--mute,var(--ink-soft));display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .sx input:placeholder-shown + .sx-b{display:none}
+/* Member app, V40.6: soft colours on Home, Payments, Loans and Profile. Teal is the only strong one. */
+.mm .h-dep,.mm .t-n{--sf:#EEF7F6;--ic:#2F757B;--sfd:#173739;--icd:#86BDBB}
+.mm .h-mon,.mm .q-mon,.mm .t-p{--sf:#F0F4FA;--ic:#4A6B99;--sfd:#18333D;--icd:#96B0D0}
+.mm .h-loan,.mm .q-loan,.mm .t-i{--sf:#F4F1F9;--ic:#6E5F98;--sfd:#1D313B;--icd:#B1A6D0}
+.mm .t-k{--sf:#FAF7EA;--ic:#7D6A2C;--sfd:#1E3430;--icd:#CBBA84}
+.mm .t-r{--sf:#F3F7EA;--ic:#5F7040;--sfd:#193530;--icd:#AEBF90}
+.mm .t-l{--sf:#F9F2F4;--ic:#875C6B;--sfd:#21313A;--icd:#C9A6B2}
+.mm .t-s{--sf:#F0F4F5;--ic:#587079;--sfd:#183135;--icd:#9FB4BC}
+.mm .h-can{--sf:#F8FAFA;--ic:#587079;--sfd:#122C2F;--icd:#9FB4BC}
+.mm .hc,.mm .tl2,.mm .q-mon,.mm .q-loan,.mm .h-can{background:var(--sf)}
+.dark .mm .hc,.dark .mm .tl2,.dark .mm .q-mon,.dark .mm .q-loan,.dark .mm .h-can,.mm.dark .hc,.mm.dark .tl2,.mm.dark .q-mon,.mm.dark .q-loan,.mm.dark .h-can{background:var(--sfd);--ic:var(--icd)}
+.mm .hc .pill.due,.mm .q-loan .pill.due{background:#F7EEDD;color:#7A5A22}.dark .mm .hc .pill.due,.dark .mm .q-loan .pill.due,.mm.dark .hc .pill.due,.mm.dark .q-loan .pill.due{background:#37321F;color:#D9BE8A}
+.mm .hc .pill.ok,.mm .q-loan .pill.ok{background:#DDEFE5;color:#2B634B}.dark .mm .hc .pill.ok,.dark .mm .q-loan .pill.ok,.mm.dark .hc .pill.ok,.mm.dark .q-loan .pill.ok{background:#1E4438;color:#9CD4BA}
+.mm .hc .pill.bad,.mm .q-loan .pill.bad{background:#F8E6E3;color:#923F3D}.dark .mm .hc .pill.bad,.dark .mm .q-loan .pill.bad,.mm.dark .hc .pill.bad,.mm.dark .q-loan .pill.bad{background:#452E2E;color:#E7B8B0}
+.mm .hc .pill,.mm .q-loan .pill{font-weight:600}
+.mm svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--ic,var(--mute))}
+.mm .hdr .hi{margin:4px 0 0;font-size:14px;line-height:1.2}
+.mm .hdr .hi + .b-title{margin:0 0 3px}
+.mm .hdr .yr{display:block;margin:2px 0 4px}
+.mm .stt{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;padding:1px 10px;border-radius:999px;background:#E3F5EE;color:#1F5C42}
+.mm .stt.bad{background:#F8E6E3;color:#8A2F2D}
+.mm .hc{display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);border-radius:14px;padding:9px 12px 11px;min-width:0}
+.mm .hc.w{grid-column:1/-1}
+.mm .hc .hh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}
+.mm .hc .hh svg{width:19px;height:19px}
+.mm .hc>b{font-size:22px;line-height:1.3;overflow-wrap:anywhere}
+.mm .hc>small{font-size:13px;line-height:1.35;color:var(--mute)}
+.mm .hc .pill{align-self:flex-start;margin:3px 0 2px}
+.mm .hc .err{margin:4px 0 0}
+.mm .hc .btn{width:100%;margin-top:auto;padding:8px 6px}
+.mm .qh{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.mm .qh .ic{width:20px;height:20px}
+.mm .q-bar{display:block;height:9px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--ic);overflow:hidden;margin:8px 0 6px}
+.mm .q-bar i{display:block;height:100%;background:var(--ic)}
+.mm .q-mon .opt,.mm .q-loan .opt{background:var(--card)}
+.mm .q-mon .opt.on,.mm .q-loan .opt.on{border-color:var(--btn)}
+.mm .q-mon .btn{margin-top:4px}
+.mm .q-open{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+.mm .q-open .h3{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.mm .q-open .pill{margin-left:auto}
+.mm .q-open .z{width:18px;height:18px;color:var(--mute);flex:none}
+.mm .q-open .mut{display:block;margin:0}
+.mm .q-t{font-size:18px;line-height:1.3;margin:18px 2px 8px;scroll-margin-top:8px}
+.mm .card.q-y{padding:0 14px 4px}
+.mm .q-yh{display:flex;align-items:center;width:100%;min-height:52px;border:0;background:none;padding:8px 0;text-align:left;color:var(--ink);font:inherit;font-size:17px;font-weight:700}
+.mm .q-yh small{display:block;font-size:13px;font-weight:500;line-height:1.35;color:var(--mute)}
+.mm .q-yh .go{transform:rotate(90deg)}
+.mm .q-r{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;text-align:left;color:var(--ink);font:inherit;font-size:15px;line-height:1.35}
+.mm .q-r .ic{width:20px;height:20px}
+.mm .q-r span{min-width:0}
+.mm .q-r span b,.mm .q-r small{display:block}
+.mm .q-r small{font-size:13px;color:var(--mute)}
+.mm .q-r .e{margin-left:auto;white-space:nowrap;flex:none}
+.mm .k-contribution{--ic:#4A6B99;--icd:#96B0D0}
+.mm .k-loan{--ic:#6E5F98;--icd:#B1A6D0}
+.dark .mm .q-r .ic,.mm.dark .q-r .ic{color:var(--icd,var(--mute))}
+.mm .prc{background:#0F5C63;color:#fff;border-radius:16px;padding:14px 14px 12px;margin-bottom:9px}
+.dark .mm .prc,.mm.dark .prc{background:#124A50}
+.mm .who{display:flex;gap:12px;align-items:center}
+.mm .prc .av{background:rgba(255,255,255,.16);color:#fff}
+.mm .who .nm{display:block;font-size:20px;line-height:1.25;overflow-wrap:anywhere;margin-bottom:3px}
+.mm .mo{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25)}
+.mm .mo div + div{border-left:1px solid rgba(255,255,255,.25);padding-left:14px}
+.mm .mo span{display:block;font-size:13px;line-height:1.3}
+.mm .mo b{font-size:22px;line-height:1.3}
+.mm .card.dc{padding:4px 14px}
+.mm .dr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14.5px;line-height:1.35}
+.mm .dr + .dr{border-top:1px solid var(--line)}
+.mm .dr .ic{width:19px;height:19px}
+.mm .dr span{flex:1;color:var(--mute)}
+.mm .dr b{white-space:nowrap}
+.mm .tl2{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:88px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;font-size:15px;font-weight:600;line-height:1.3}
+.mm .tl2 .ic{width:24px;height:24px}
+.mm .tl2 em{position:absolute;right:12px;top:11px;font-style:normal;font-size:13px;color:var(--mute)}
+.mm .tl2.w{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:52px}
+.mm .tl2.w em{position:static;margin-left:auto}
+.mm .btn.so{background:var(--card);border-color:var(--mute);color:var(--od)}
 </style>
 </head>
 <body><script>MMStart.run()</script><div id="app" class="mm"></div>
@@ -425,19 +496,18 @@ var OW = {
  name:['WITH US Foundation','WITH US फाउंडेशन'],
  theme:['Light or dark','फिकट किंवा गडद'], lang:['मराठी','English'], back:['Back','मागे'], show:['Show','दाखवा'], hide:['Hide','लपवा'],
  sub:['Savings and loans, together','बचत आणि कर्ज, सगळे मिळून'], in:['Sign in','साइन इन करा'], who:['Mobile number or username','मोबाईल क्रमांक किंवा युजरनेम'], pin:['6-digit PIN','6 अंकी PIN'], pass:['Password','पासवर्ड'], keep:['Remember me on this phone','या फोनवर मला लक्षात ठेवा'], busy:['Signing in…','साइन इन होत आहे…'],
- fPin:['I forgot my PIN','मी PIN विसरलो'], fPass:['I forgot my password','मी पासवर्ड विसरलो'], first:['First time?','पहिल्यांदा येत आहात?'], firstD:['Use the 6-digit PIN that an admin gave you. No PIN yet? Ask an admin.','ॲडमिनने दिलेला 6 अंकी PIN वापरा. PIN नाही? ॲडमिनला विचारा.'], adm:['Admins','ॲडमिनसाठी'], admD:['To see your own savings, sign in with your mobile number and PIN.','स्वतःची बचत पाहण्यासाठी तुमचा मोबाईल क्रमांक आणि PIN वापरा.'],
- get:['Get the app on this phone','या फोनवर ॲप घ्या'], getS:['Free, with its own icon','मोफत, स्वतःच्या आयकॉनसह'],
+ fPin:['I forgot my PIN','मी PIN विसरलो'], fPass:['I forgot my password','मी पासवर्ड विसरलो'], adm:['Admins','ॲडमिनसाठी'], admD:['To see your own savings, sign in with your mobile number and PIN.','स्वतःची बचत पाहण्यासाठी तुमचा मोबाईल क्रमांक आणि PIN वापरा.'],
  eWho:['Type your 10-digit mobile number.','तुमचा 10 अंकी मोबाईल क्रमांक टाका.'], ePin:['Type your 6-digit PIN.','तुमचा 6 अंकी PIN टाका.'], ePass:['Type your username and password.','युजरनेम आणि पासवर्ड टाका.'], eNet:['No connection. Check the internet and try again.','संपर्क झाला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.'], eBadM:['The mobile number or the PIN is not right. {n} tries left.','मोबाईल क्रमांक किंवा PIN बरोबर नाही. {n} प्रयत्न बाकी.'], eBad1:['The mobile number or the PIN is not right. 1 try left.','मोबाईल क्रमांक किंवा PIN बरोबर नाही. 1 प्रयत्न बाकी.'], eBadA:['Wrong username or password. Tries left: {n}.','युजरनेम किंवा पासवर्ड चुकीचा. उरलेले प्रयत्न: {n}.'], eLock:['Too many wrong tries. Sign-in is paused for {n} minutes.','खूप चुकीचे प्रयत्न झाले. साइन इन {n} मिनिटे बंद आहे.'], eDay:['Too many wrong tries today. Try again tomorrow, or ask an admin.','आज खूप चुकीचे प्रयत्न झाले. उद्या पुन्हा प्रयत्न करा किंवा ॲडमिनला विचारा.'], eBusy:['The app is busy. Please try again.','ॲप व्यस्त आहे. पुन्हा प्रयत्न करा.'], eGen:['Sign-in did not work. Please try again.','साइन इन झाले नाही. पुन्हा प्रयत्न करा.'],
  closed:['The member app is closed for now','सदस्यांचे ॲप सध्या बंद आहे'], closedD:['Your records are safe. Pay and ask as you did before. An admin will tell you when it opens.','तुमच्या नोंदी सुरक्षित आहेत. पूर्वीप्रमाणे पैसे भरा आणि विचारा. ॲप सुरू झाल्यावर ॲडमिन सांगतील.'], ended:['Please sign in again','कृपया पुन्हा साइन इन करा'], endedD:['You were signed out. This happens after 60 days without use, with a new PIN, or when a phone is signed out.','तुम्ही साइन आउट झालात. 60 दिवस वापर नसल्यास, नवीन PIN दिल्यास किंवा फोन साइन आउट केल्यास असे होते.'], endedA:['Your session has ended. Please sign in again.','तुमचे सत्र संपले. कृपया पुन्हा साइन इन करा.'],
  hT:['Cannot sign in?','साइन इन होत नाही?'], lockT:['Sign-in is paused for {n} minutes','साइन इन {n} मिनिटे बंद आहे'], lockD:['There were 5 wrong tries. Wait, or ask an admin to unlock it.','5 चुकीचे प्रयत्न झाले. थांबा किंवा ॲडमिनला ते सुरू करायला सांगा.'], forgot:['Forgot your PIN?','PIN विसरलात?'], h1:['Call or meet an admin you know.','तुमच्या ओळखीच्या ॲडमिनला फोन करा किंवा भेटा.'], h2:['The admin checks that it is really you.','तुम्हीच आहात याची ॲडमिन खात्री करतात.'], h3:['He tells you your PIN, or sets a new one.','ते तुमचा PIN सांगतात किंवा नवीन PIN देतात.'], h4:['Sign in with the PIN he tells you.','त्यांनी सांगितलेल्या PIN ने साइन इन करा.'], own:['Keep your PIN to yourself','तुमचा PIN कोणालाही सांगू नका'], ownD:['Only you and the admins can know it. If you think somebody else does, ask for a new one. It is different from your UPI PIN.','तो फक्त तुम्हाला आणि ॲडमिनना माहीत असू शकतो. दुसऱ्या कोणाला माहीत झाला असे वाटल्यास नवीन PIN मागा. हा तुमच्या UPI PIN पेक्षा वेगळा आहे.'], toIn:['Back to sign in','साइन इनकडे परत'],
  paT:['Forgot your password?','पासवर्ड विसरलात?'], pa1:['Admin2 asks admin1 to reset the password.','ॲडमिन2 ने ॲडमिन1 ला पासवर्ड बदलायला सांगावे.'], pa2:['Admin1 can reset his own password only in the script editor, as the README describes.','ॲडमिन1 ला स्वतःचा पासवर्ड फक्त स्क्रिप्ट एडिटरमध्ये बदलता येतो. कृती README मध्ये आहे.'],
  // installing
  gT:['Get the app','ॲप घ्या'], g1:['You need only one of these. Both give the same app and the same icon.','यापैकी फक्त एकच घ्या. दोन्हींमध्ये तेच ॲप आणि तोच आयकॉन मिळतो.'], g0:['This gives you the app with its own icon, free.','यातून तुम्हाला स्वतःच्या आयकॉनसह ॲप मोफत मिळते.'], gc:['No file and no warnings.','फाइल नाही, इशारे नाहीत.'], ga:['This is a file. The phone warns you and asks you to allow it.','ही एक फाइल आहे. फोन इशारा देतो आणि परवानगी मागतो.'],
- iA:['Install the app file','ॲप फाइल इन्स्टॉल करा'], a1:['The download has started. If it has not, open the society’s link in {!c} and tap {!d}.','डाउनलोड सुरू झाले आहे. झाले नसेल, तर सोसायटीची लिंक {!c} मध्ये उघडा आणि {!d} दाबा.'], a2:['Chrome warns about app files. Check the file name and tap {!s}. On older phones the button is {!o}.','Chrome ॲप फाइलबद्दल इशारा देते. फाइलचे नाव तपासा आणि {!s} दाबा. जुन्या फोनवर बटण {!o} असते.'], a3:['Tap {!s} when the download ends. If the phone asks, tap {!t} and allow it for now.','डाउनलोड संपल्यावर {!s} दाबा. फोनने विचारल्यास {!t} दाबा आणि आत्तापुरती परवानगी द्या.'], a4:['Tap {!s}, then open {!w} and sign in.','{!s} दाबा, मग {!w} उघडा आणि साइन इन करा.'], a5:['Switch that permission off again.','ती परवानगी पुन्हा बंद करा.'],
+ iA:['Install the app file','ॲप फाइल इन्स्टॉल करा'], a1:['The download has started. If it has not, tap {!d}.','डाउनलोड सुरू झाले आहे. झाले नसेल, तर {!d} दाबा.'], a2:['Chrome warns about app files. Check the file name and tap {!s}. On older phones the button is {!o}.','Chrome ॲप फाइलबद्दल इशारा देते. फाइलचे नाव तपासा आणि {!s} दाबा. जुन्या फोनवर बटण {!o} असते.'], a3:['Tap {!s} when the download ends. If the phone asks, tap {!t} and allow it for now.','डाउनलोड संपल्यावर {!s} दाबा. फोनने विचारल्यास {!t} दाबा आणि आत्तापुरती परवानगी द्या.'], a4:['Tap {!s}, then open {!w} and sign in.','{!s} दाबा, मग {!w} उघडा आणि साइन इन करा.'], a5:['Switch that permission off again.','ती परवानगी पुन्हा बंद करा.'],
  real:['How to know the real app','खरे ॲप कसे ओळखायचे'], realD:['Download it only from {!u}. We never send it as a file. It never asks for your UPI PIN, SMS or contacts.','ते फक्त {!u} वरून घ्या. आम्ही ते कधीही फाइल म्हणून पाठवत नाही. ते कधीही UPI PIN, SMS किंवा संपर्क मागत नाही.'], sam:['Samsung phone, or a warning that blocks it?','Samsung फोन, किंवा इशारा येऊन अडले?'], samD:['Newer Samsung phones have {!b}, which stops apps from outside the store. Do not switch it off. Use “Install from Chrome” instead.','नव्या Samsung फोनमध्ये {!b} असते. ते स्टोअरबाहेरील ॲप थांबवते. ते बंद करू नका. त्याऐवजी “Chrome मधून घ्या” वापरा.'], dl:['Download the app (APK)','ॲप डाउनलोड करा (APK)'], dl2:['Download again','पुन्हा डाउनलोड करा'], ch:['Install from Chrome','Chrome मधून घ्या'],
- iC:['Install from Chrome','Chrome मधून घ्या'], cM:['Chrome does not offer the install by itself on this phone. Use its menu instead.','या फोनवर Chrome स्वतःहून इन्स्टॉल सुचवत नाही. त्याऐवजी मेनू वापरा.'], c1:['Open the society’s link in {!c}.','सोसायटीची लिंक {!c} मध्ये उघडा.'], c2:['Tap the three dots at the top right.','वर उजवीकडील तीन ठिपके दाबा.'], c3:['Tap {!a}.','{!a} दाबा.'], c3b:['Tap {!s}.','{!s} दाबा.'], c4:['Open {!w} from your home screen or app list, and sign in.','होम स्क्रीन किंवा ॲपच्या यादीतून {!w} उघडा आणि साइन इन करा.'], cIn:['Already installed?','आधीच घेतले आहे?'], cInD:['Then look for the WITH US icon on your phone.','मग फोनवर WITH US चा आयकॉन शोधा.'], done:['The app is installed. Open WITH US from your home screen.','ॲप घेतले आहे. होम स्क्रीनवरून WITH US उघडा.'],
+ iC:['Install from Chrome','Chrome मधून घ्या'], cM:['Chrome does not offer the install by itself on this phone. Use its menu instead.','या फोनवर Chrome स्वतःहून इन्स्टॉल सुचवत नाही. त्याऐवजी मेनू वापरा.'], c1:['Open the society’s link in {!c}.','सोसायटीची लिंक {!c} मध्ये उघडा.'], c2:['Tap the three dots at the top right.','वर उजवीकडील तीन ठिपके दाबा.'], c3:['Tap “{!a}”.','“{!a}” दाबा.'], c3b:['Tap “{!s}”. Do not choose “{!x}”.','“{!s}” दाबा. “{!x}” निवडू नका.'], c3o:['Some phones show “{!a}” or “{!b}” instead.','काही फोनवर त्याऐवजी “{!a}” किंवा “{!b}” दिसते.'], c4:['Open {!w} from your home screen or app list, and sign in.','होम स्क्रीन किंवा ॲपच्या यादीतून {!w} उघडा आणि साइन इन करा.'], cIn:['Already installed?','आधीच घेतले आहे?'], cInD:['Then look for the WITH US icon on your phone.','मग फोनवर WITH US चा आयकॉन शोधा.'], done:['The app is installed. Open WITH US from your home screen.','ॲप घेतले आहे. होम स्क्रीनवरून WITH US उघडा.'],
  iI:['Add WITH US to your iPhone','iPhone वर WITH US घ्या'], i1:['Open the society’s link in {!s}.','सोसायटीची लिंक {!s} मध्ये उघडा.'], i2:['Tap {!s} {!i}. On some iPhones, tap the three dots first.','{!s} {!i} दाबा. काही iPhone वर आधी तीन ठिपके दाबा.'], i3:['Scroll down and tap {!s}.','खाली जा आणि {!s} दाबा.'], i4:['Keep {!o} on, then tap {!a}.','{!o} चालू ठेवा, मग {!a} दाबा.'], i5:['Open the new {!w} icon and sign in there.','नवीन {!w} आयकॉन उघडा आणि तिथे साइन इन करा.'], iN:['You need to sign in once more','पुन्हा एकदा साइन इन करावे लागेल'], iND:['The icon does not share the sign-in with Safari. After that, always use the icon.','आयकॉन आणि Safari यांचे साइन इन वेगळे असते. त्यानंतर नेहमी आयकॉन वापरा.'], added:['I have added it','मी घेतले'],
- hwT:['How to install the app','ॲप कसे घ्यायचे'], hwA:['The society’s link','सोसायटीची लिंक'], hwAnd:['Android phone: from Chrome','Android फोन: Chrome मधून'], hwApk:['Android phone: with the app file (APK)','Android फोन: ॲप फाइलने (APK)'], hwIos:['iPhone: from Safari','iPhone: Safari मधून'], hwIn:['You already have the app','तुमच्याकडे ॲप आधीच आहे'], hwInD:['Do not install it again on this phone. The steps are for another phone, or to help somebody.','या फोनवर ते पुन्हा घेऊ नका. या पायऱ्या दुसऱ्या फोनसाठी किंवा कोणाला मदत करण्यासाठी आहेत.'], hwS:['Share as PDF','PDF पाठवा'], hwP:['Save the PDF','PDF सेव्ह करा'], hwOk:['The PDF is saved on this phone, in Downloads.','PDF या फोनवर Downloads मध्ये सेव्ह झाली.'], a0:['Open the society’s link in {!c}, tap {!g} and then {!d}.','सोसायटीची लिंक {!c} मध्ये उघडा, {!g} आणि मग {!d} दाबा.'], trial:['Trial version, only for testing','चाचणी आवृत्ती, फक्त तपासणीसाठी'], free:['The app is free. It never asks for your UPI PIN.','ॲप मोफत आहे. ते कधीही UPI PIN मागत नाही.'],
+ hwT:['How to install the app','ॲप कसे घ्यायचे'], hwA:['The society’s link','सोसायटीची लिंक'], hwAnd:['Android phone: from Chrome','Android फोन: Chrome मधून'], hwApk:['Android phone: with the app file (APK)','Android फोन: ॲप फाइलने (APK)'], hwIos:['iPhone: from Safari','iPhone: Safari मधून'], hwIn:['You already have the app','तुमच्याकडे ॲप आधीच आहे'], hwInD:['Do not install it again on this phone. The steps are for another phone, or to help somebody.','या फोनवर ते पुन्हा घेऊ नका. या पायऱ्या दुसऱ्या फोनसाठी किंवा कोणाला मदत करण्यासाठी आहेत.'], hwS:['Share as PDF','PDF पाठवा'], hwP:['Save the PDF','PDF सेव्ह करा'], hwOk:['The PDF is saved on this phone, in Downloads.','PDF या फोनवर Downloads मध्ये सेव्ह झाली.'], a0:['Open {!u} in {!c}. The download starts.','{!u} हा पत्ता {!c} मध्ये उघडा. डाउनलोड सुरू होते.'], trial:['Trial version, only for testing','चाचणी आवृत्ती, फक्त तपासणीसाठी'], free:['The app is free. It never asks for your UPI PIN.','ॲप मोफत आहे. ते कधीही UPI PIN मागत नाही.'],
  iP:['On your phone','तुमच्या फोनवर'], pD:['Open this address on your phone to get the app there. On this computer you can use the page as it is.','ॲप घेण्यासाठी हा पत्ता तुमच्या फोनवर उघडा. या संगणकावर हे पान असेच वापरता येते.']
 };
 
@@ -445,17 +515,19 @@ var OW = {
 var OSTEPS = (function(){
   var B = function(s){ return '<b>' + s + '</b>'; }, li = function(a){ return '<ol class="steps">' + a.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'; }, shot = function(h){ return '<div class="shot">' + h + '</div>'; };
   var ico = function(host){ return '<span style="display:flex;gap:10px;align-items:center"><img src="icon-192.png" alt=""><span><b>WITH US</b><br><small style="color:var(--mute);font-size:13px">' + host + '</small></span></span>'; }, sw = '<span class="on"><span class="sw"></span></span>';
+  var two = function(a, b){ return '<span>' + a + (b ? '<br><small style="color:var(--mute);font-size:13px">' + b + '</small>' : '') + '</span>'; }, pic = function(s){ return '<img class="phonepic" alt="" src="' + s + '">'; };
   return {
     li:li,
-    chrome:function(t, host){ return li([t('c1', { c:B('Chrome') }), t('c2'), t('c3', { a:B('Add to home screen') }) + shot('<div class="hl">Add to home screen</div>'), t('c3b', { s:B('Install') }) + shot('<div>' + ico(host) + '</div><div class="hl" style="justify-content:flex-end">Install</div>'), t('c4', { w:B('WITH US') })]); },
+    // pics: the two pictures from a phone, for the PDF. On the page the same is drawn.
+    chrome:function(t, host, pics){ return li([t('c1', { c:B('Chrome') }), t('c2'), t('c3', { a:B('Install and create shortcut') }) + (pics ? pic(pics.menu) : shot('<div class="hl">Install and create shortcut</div><div>Desktop site</div>')), t('c3b', { s:B('Install'), x:B('Create shortcut') }) + (pics ? pic(pics.choice) : shot('<div class="hl">' + two('Install') + '<span aria-hidden="true">›</span></div><div>' + two('Create shortcut', 'Shortcuts open in Chrome') + '<span aria-hidden="true">›</span></div>')) + '<small class="alt">' + t('c3o', { a:B('Install app'), b:B('Add to Home screen') }) + '</small>', t('c4', { w:B('WITH US') })]); },
     // first: the way to the file when nothing has been downloaded yet
-    apk:function(t, first){ return li((first ? [first] : [t('a1', { c:B('Chrome'), d:B(t('dl2')) })]).concat([t('a2', { s:B('Download anyway'), o:B('OK') }) + shot('<div class="hl">WITH-US.apk<span>Download anyway</span></div>'), t('a3', { s:B('Open'), t:B('Settings') }) + shot('<div class="hl">Allow from this source' + sw + '</div>'), t('a4', { s:B('Install'), w:B('WITH US') }), t('a5')])); },
+    apk:function(t, first){ return li((first ? [first] : [t('a1', { d:B(t('dl2')) })]).concat([t('a2', { s:B('Download anyway'), o:B('OK') }) + shot('<div class="hl">WITH-US.apk<span>Download anyway</span></div>'), t('a3', { s:B('Open'), t:B('Settings') }) + shot('<div class="hl">Allow from this source' + sw + '</div>'), t('a4', { s:B('Install'), w:B('WITH US') }), t('a5')])); },
     ios:function(t, host){ return li([t('i1', { s:B('Safari') }), t('i2', { s:B('Share'), i:MMUI.svg('share', 'shic') }), t('i3', { s:B('Add to Home Screen') }) + shot('<div>Add to Favourites</div><div class="hl">Add to Home Screen<span aria-hidden="true" style="font-size:20px">+</span></div>'), t('i4', { o:B('Open as Web App'), a:B('Add') }) + shot('<div>' + ico(host) + '</div><div class="hl">Open as Web App' + sw + '</div>'), t('i5', { w:B('WITH US') })]); },
-    apkFirst:function(t){ return t('a0', { c:B('Chrome'), g:B(t('get')), d:B(t('dl')) }); }
+    apkFirst:function(t, site){ return t('a0', { c:B('Chrome'), u:'<b style="overflow-wrap:anywhere">' + site + '/WITH-US.apk</b>' }); }
   };
 })();
 
-/* The one opening page: sign-in for members and admins, PIN help, and how to put the app on the phone. */
+/* The one opening page: sign-in for members and admins and PIN help. With ?install= also how to put the app on the phone; Profile and the admin menu lead there. */
 (function(){
   var U = MMUI, t = U.words(OW), btn = U.btn, note = U.note, root = document.getElementById('app'), API = window.MM_API || 'https://script.google.com/macros/s/AKfycbw4lpRg6Yk42Etzge9b6b3hZjdpAuBw_qEbzjdT2jDiXOi7mSYVJt9K1-lAxNqfkKx2/exec', q = new URLSearchParams(location.search), LS = window.localStorage;
   var get = function(k){ try{ return LS.getItem(k); }catch(e){ return null; } }, js = function(k){ try{ return JSON.parse(get(k) || 'null'); }catch(e){ return null; } }, B = function(s){ return '<b>' + s + '</b>'; }, SITE = 'husenmiyanbobade.github.io/with-us-test', HOST = SITE.split('/')[0], FILE = 'WITH-US-install.pdf', FILEA = 'WITH-US-install-apk.pdf';
@@ -478,8 +550,7 @@ var OSTEPS = (function(){
       h += '<form class="card" style="padding:16px 14px" id="f" autocomplete="on" novalidate><h3 style="font-size:20px;margin-bottom:12px">' + t('in') + '</h3><p class="err" id="err" role="alert">' + S.err + '</p>'
         + '<div class="fld"><label for="who">' + t('who') + '</label><input class="in" id="who" name="username" type="text" value="' + U.esc(S.who) + '" maxlength="40" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>'
         + '<div class="fld"><label for="pw" id="pwl">' + t(a ? 'pass' : 'pin') + '</label><div class="pwrow"><input class="in" id="pw" name="password" type="' + (S.show ? 'text' : 'password') + '" value="' + U.esc(S.pw) + '" maxlength="' + (a ? 100 : 6) + '"' + (a ? '' : ' inputmode="numeric"') + ' autocomplete="current-password" autocapitalize="none"><button type="button" data-a="eye">' + t(S.show ? 'hide' : 'show') + '</button></div></div>'
-        + '<div id="kp"' + (a ? '' : ' hidden') + '>' + U.opt(t('keep'), '', S.keep, 'keep') + '</div><button type="submit" class="btn solid block" id="go"' + (S.busy ? ' disabled' : '') + '>' + t(S.busy ? 'busy' : 'in') + '</button><div class="gap"></div><button type="button" class="btn ghost block" data-a="help" id="fg">' + t(a ? 'fPass' : 'fPin') + '</button></form><div id="hint">' + hint(a) + '</div>';
-      if(!inApp) h += U.row(t('get'), 'inst', t('getS'));
+        + '<div id="kp"' + (a ? '' : ' hidden') + '>' + U.opt(t('keep'), '', S.keep, 'keep') + '</div><button type="submit" class="btn solid block" id="go"' + (S.busy ? ' disabled' : '') + '>' + t(S.busy ? 'busy' : 'in') + '</button><button type="button" class="slink" data-a="help" id="fg">' + t(a ? 'fPass' : 'fPin') + '</button></form><div id="hint">' + hint(a) + '</div>';
       return [brand(), h + '</div>', ''];
     },
     help:function(){ return isAdm() ? [top(t('hT')), '<div class="card"><h3 style="margin-bottom:8px">' + t('paT') + '</h3>' + li([t('pa1'), t('pa2')]) + '</div>', btn(t('toIn'), 'home', 'outline')] : [top(t('hT')), (S.lock ? note(t('lockT', { n:S.lock }), t('lockD'), 'bad') : '') + '<div class="card"><h3 style="margin-bottom:8px">' + t('forgot') + '</h3>' + li([t('h1'), t('h2'), t('h3'), t('h4')]) + '</div>' + note(t('own'), t('ownD')), btn(t('toIn'), 'home', 'outline')]; },
@@ -492,11 +563,11 @@ var OSTEPS = (function(){
     how:function(){
       var sec = function(k, h){ return '<h2 class="sec" style="font-size:18px;margin-top:16px">' + t(k) + '</h2>' + h; }, own = inst === 'share' && adm;
       return [top(t('hwT')), (S.msg ? note('', S.msg) : '') + (inApp ? note(t('hwIn'), t('hwInD')) : '') + '<div class="card"><p class="mut" style="margin:0">' + t('hwA') + '</p><b style="overflow-wrap:anywhere">' + SITE + '</b></div>'
-        + sec('hwAnd', OSTEPS.chrome(t, HOST)) + (S.apk ? sec('hwApk', OSTEPS.apk(t, OSTEPS.apkFirst(t)) + realNote() + note(t('sam'), t('samD', { b:B('Auto Blocker') }), 'warn')) : '') + sec('hwIos', OSTEPS.ios(t, HOST) + note(t('iN'), t('iND'))), own ? btn(t('hwS'), 'pdfshare', 'solid') + btn(t('hwP'), 'pdfsave', 'outline') : btn(t('back'), 'home', 'outline')]; },
+        + sec('hwAnd', OSTEPS.chrome(t, HOST)) + (S.apk ? sec('hwApk', OSTEPS.apk(t, OSTEPS.apkFirst(t, SITE)) + realNote() + note(t('sam'), t('samD', { b:B('Auto Blocker') }), 'warn')) : '') + sec('hwIos', OSTEPS.ios(t, HOST) + note(t('iN'), t('iND'))), own ? btn(t('hwS'), 'pdfshare', 'solid') + btn(t('hwP'), 'pdfsave', 'outline') : btn(t('back'), 'home', 'outline')]; },
     pc:function(){ return [top(t('iP')), '<p class="txt">' + t('pD') + '</p><div class="card"><b style="overflow-wrap:anywhere">' + SITE + '</b></div>', btn(t('toIn'), 'home', 'outline')]; }
   };
   function realNote(){ return note(t('real'), t('realD', { u:'<span style="overflow-wrap:anywhere">' + SITE + '</span>' })); }
-  function hint(a){ return a ? note(t('adm'), t('admD')) : note(t('first'), t('firstD')); }
+  function hint(a){ return a ? note(t('adm'), t('admD')) : ''; }
   // Fetched ahead: the phone opens its share window only directly after the tap.
   var pdf = null, pdfName = function(){ return S.apk ? FILEA : FILE; };
   function getPdf(){ var n = pdfName(); if(!pdf || pdf.name !== n) pdf = { name:n, blob:null, go:fetch(n).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ return pdf.blob = new Blob([b], { type:'application/pdf' }); }) }; pdf.go.catch(function(){ pdf = null; }); return pdf; }
@@ -524,7 +595,7 @@ var OSTEPS = (function(){
     });
   }
   var A = { theme:function(){ U.flip('theme'); draw(); }, lang:function(){ U.flip('lang'); S.err = ''; draw(); }, home:function(){ if(history.state) history.back(); else if(home) location.replace(home); else go(''); },
-    pdfshare:function(){ withPdf(function(b){ U.share(b, FILE).then(function(r){ if(r !== 'saved') return; S.msg = t('hwOk'); draw(); document.getElementById('main').scrollTop = 0; }); }); }, pdfsave:function(){ withPdf(function(b){ U.save(b, FILE); S.msg = t('hwOk'); draw(); document.getElementById('main').scrollTop = 0; }); }, help:function(){ go('help'); }, inst:function(){ go(ph === 'iPhone' ? 'ios' : ph === 'Android' ? 'get' : 'pc'); }, dl:function(){ setTimeout(function(){ if(S.v === 'get') go('apk'); }, 300); },
+    pdfshare:function(){ withPdf(function(b){ U.share(b, FILE).then(function(r){ if(r !== 'saved') return; S.msg = t('hwOk'); draw(); document.getElementById('main').scrollTop = 0; }); }); }, pdfsave:function(){ withPdf(function(b){ U.save(b, FILE); S.msg = t('hwOk'); draw(); document.getElementById('main').scrollTop = 0; }); }, help:function(){ go('help'); }, dl:function(){ setTimeout(function(){ if(S.v === 'get') go('apk'); }, 300); },
     eye:function(){ S.show = !S.show; draw(); }, keep:function(){ S.keep = !S.keep; draw(); },
     up:function(){ go('get'); },
     // Chrome's own question when Chrome offers it, otherwise the way through its menu.
