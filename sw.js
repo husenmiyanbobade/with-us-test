@@ -1,5 +1,5 @@
 /* One service worker for the whole site: index.html (sign-in), admin.html and app.html (member). */
-var PRE = 'withus-test-', CACHE = PRE + 'V40.4-a76c956a04', PAGES = ['index.html', 'admin.html', 'app.html'];
+var PRE = 'withus-test-', CACHE = PRE + 'V40.5-6e8f6794fe', PAGES = ['index.html', 'admin.html', 'app.html'];
 var SHELL = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'logo-128.png'], EXTRA = ['vendor/xlsx.full.min.js'];
 // The address of the site before the repository was renamed. Its saved pages are in the same browser storage.
 var OLD = '/WithUsLoanEligiblity_Checker/';

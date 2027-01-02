@@ -3,7 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0F5C63">
+<style>#splash{ position:fixed; inset:0; z-index:20000; background:#0F5C63; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; transition:transform .55s cubic-bezier(.6,0,.2,1), opacity .55s ease; }
+#splash.sp-out{ transform:translateY(-100%); opacity:0; }
+#splash .sp-mark{ position:relative; width:150px; height:150px; }
+#splash svg{ position:absolute; inset:0; transform:rotate(-90deg); }
+#splash .sp-ring{ stroke-dasharray:402; stroke-dashoffset:402; animation:spRing .95s cubic-bezier(.4,0,.2,1) .15s forwards; }
+#splash .sp-logo{ position:absolute; left:23px; top:23px; width:104px; height:104px; border-radius:50%; object-fit:contain; background:#fff; opacity:0; animation:spLogo .8s cubic-bezier(.2,.7,.2,1) .2s forwards; }
+#splash .sp-word{ font-size:26px; font-weight:600; letter-spacing:.32em; padding-left:.32em; color:#fff; opacity:0; animation:spWord .6s ease-out 1s forwards; }
+#splash .sp-line{ width:64px; height:2px; border-radius:2px; background:#D4A017; transform:scaleX(0); animation:spLine .6s cubic-bezier(.4,0,.2,1) 1.1s forwards; }
+#splash .sp-sub{ font-size:12.5px; letter-spacing:.14em; color:#DDF1F2; opacity:0; animation:spWord .5s ease-out 1.5s forwards; }
+#splash .sp-txt{ display:flex; flex-direction:column; align-items:center; gap:10px; font-family:'Mukta','Noto Sans Devanagari',sans-serif; }
+@keyframes spRing{ to{ stroke-dashoffset:0; } }
+@keyframes spLogo{ from{ opacity:0; transform:scale(.86); } to{ opacity:1; transform:scale(1); } }
+@keyframes spWord{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes spLine{ to{ transform:scaleX(1); } }
+/* The phone's setting "remove animations": the same picture, standing still */
+#splash.sp-still, #splash.sp-still *{ transition:none; animation:none; }
+#splash.sp-still .sp-ring{ stroke-dashoffset:0; }
+#splash.sp-still .sp-logo, #splash.sp-still .sp-word, #splash.sp-still .sp-sub{ opacity:1; }
+#splash.sp-still .sp-line{ transform:none; }
+</style>
+<script>/* In the head of every page, before anything is painted: the first colour of the phone's own bars, and the opening animation, once for each start of the app.
+   build.js puts it in, with start.css. MMStart.begin(page) runs here, MMStart.run() right after <body>. */
+var MMStart = (function(){
+  var W = window, D = document, H = D.documentElement, TEAL = ['#0F5C63', '#0A383D'], PAPER = ['#F2F7F7', '#0B181A'], meta = null, want = '', on = false, calm = false, box = null, timer = 0, M = { to:'' };
+  var ls = function(s, k){ try{ return W[s].getItem(k) || ''; }catch(e){ return ''; } }, still = function(q){ return !!(W.matchMedia && W.matchMedia(q).matches); };
+  function paint(c){ if(!meta){ meta = D.createElement('meta'); meta.name = 'theme-color'; meta.content = c; D.head.appendChild(meta); } else if(meta.content !== c) meta.content = c; }
+  // The bars are teal like the top bar of the app. Only the sign-in page has no top bar: there they take the colour of the page.
+  M.bar = function(dark, paper){ want = (paper ? PAPER : TEAL)[dark ? 1 : 0]; if(!on) paint(want); };
+  M.begin = function(page){
+    var q = new URLSearchParams(location.search), as = q.get('as') || '', inst = q.get('install'), mem = false, adm = !!(ls('localStorage', 'withusSession') || ls('sessionStorage', 'withusSession')), last = ls('localStorage', 'withusLast'), look = ls('localStorage', 'withusTheme'), dark = look ? look === 'dark' : still('(prefers-color-scheme: dark)'), leaves, first = false;
+    try{ mem = !!(JSON.parse(ls('localStorage', 'mmSession') || 'null') || {}).token; }catch(e){}
+    // Signed in already: straight on, to the side that was used last. An older admin phone has a session but no "last" mark.
+    if(page === 'sign') M.to = as === 'member' && mem || !as && !inst && mem && (last === '"member"' || !adm) ? 'app.html' : adm && (as === 'admin' || !as && !inst) ? 'admin.html' : '';
+    leaves = !!M.to || page === 'member' && !mem || page === 'admin' && !adm;
+    if(page !== 'admin'){ H.classList.toggle('dark', dark); H.setAttribute('data-theme', dark ? 'dark' : 'light'); }
+    // A start that opens on a message, or on the steps for installing, counts as the start but shows no animation over them.
+    if(!leaves){ try{ first = !sessionStorage.getItem('withusOpened'); sessionStorage.setItem('withusOpened', '1'); }catch(e){} }
+    on = first && !q.get('why') && !inst && location.hash !== '#notes'; calm = still('(prefers-reduced-motion: reduce)');
+    if(on) paint(TEAL[0]); M.bar(dark, page === 'sign' && !inst && !M.to || leaves && !M.to);
+    if(M.to) location.replace(M.to);
+  };
+  M.run = function(){
+    if(!on) return; box = D.createElement('div'); box.id = 'splash'; box.setAttribute('aria-hidden', 'true'); if(calm) box.className = 'sp-still';
+    box.innerHTML = '<div class="sp-mark"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle class="sp-ring" cx="75" cy="75" r="64" fill="none" stroke="#C9A65A" stroke-width="2.5" stroke-linecap="round"/></svg><img class="sp-logo" src="logo-128.png" alt=""></div><div class="sp-txt"><span class="sp-word">WITH US</span><div class="sp-line"></div><span class="sp-sub">FOUNDATION</span></div>';
+    D.body.appendChild(box); box.addEventListener('click', M.end); timer = setTimeout(M.end, 5000);
+    requestAnimationFrame(function(){ clearTimeout(timer); timer = setTimeout(M.end, calm ? 900 : 2500); });
+  };
+  // Also called by a page that has to show a message at once.
+  M.end = function(){ if(!on) return; on = false; clearTimeout(timer); paint(want); if(!box) return; var b = box; box = null; b.classList.add('sp-out'); setTimeout(function(){ b.remove(); }, calm ? 0 : 700); };
+  return M;
+})();
+MMStart.begin('admin')</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -476,21 +527,6 @@ function loadXlsx(cb, fail){
   #monthlySection .rp-name{ font-size:13.5px; }
   #monthlySection .rp-pill{ font-size:12px; padding:3px 10px; }
   #monthlySection .rp-btn{ min-height:42px; margin-top:8px; font-size:13px; }
-  #splash{ position:fixed; inset:0; z-index:20000; background:#0F3F32; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; transition:transform .55s cubic-bezier(.6,0,.2,1), opacity .55s ease; }
-  #splash.sp-out{ transform:translateY(-100%); opacity:0; }
-  #splash .sp-mark{ position:relative; width:150px; height:150px; }
-  #splash svg{ position:absolute; inset:0; transform:rotate(-90deg); }
-  #splash .sp-ring{ stroke-dasharray:402; stroke-dashoffset:402; animation:spRing .95s cubic-bezier(.4,0,.2,1) .15s forwards; }
-  #splash .sp-logo{ position:absolute; left:23px; top:23px; width:104px; height:104px; border-radius:50%; object-fit:contain; background:#fff; opacity:0; animation:spLogo .8s cubic-bezier(.2,.7,.2,1) .2s forwards; }
-  #splash .sp-word{ font-size:26px; font-weight:600; letter-spacing:.32em; padding-left:.32em; color:#fff; opacity:0; animation:spWord .6s ease-out 1s forwards; }
-  #splash .sp-line{ width:64px; height:2px; border-radius:2px; background:#C9A65A; transform:scaleX(0); animation:spLine .6s cubic-bezier(.4,0,.2,1) 1.1s forwards; }
-  #splash .sp-sub{ font-size:12.5px; letter-spacing:.14em; color:#A9C5BB; opacity:0; animation:spWord .5s ease-out 1.5s forwards; }
-  #splash .sp-txt{ display:flex; flex-direction:column; align-items:center; gap:10px; font-family:'IBM Plex Sans','Noto Sans Devanagari',sans-serif; }
-  @keyframes spRing{ to{ stroke-dashoffset:0; } }
-  @keyframes spLogo{ from{ opacity:0; transform:scale(.86); } to{ opacity:1; transform:scale(1); } }
-  @keyframes spWord{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
-  @keyframes spLine{ to{ transform:scaleX(1); } }
-  @media (prefers-reduced-motion: reduce){ #splash{ display:none; } }
   input,select,textarea,button,.member-filter-row{ scroll-margin-top:96px; scroll-margin-bottom:84px; }
   :root{ --t-green:#EEF6F1; --t-green-b:#D9EADF; --t-blue:#EDF2F7; --t-blue-b:#DAE4EE; --t-amber:#FBF4E6; --t-amber-b:#F0E2C4; --t-rust:#FAF0ED; --t-rust-b:#F0D5CE; }
   html[data-theme="dark"]{ --t-green:#15291F; --t-green-b:#214033; --t-blue:#17232E; --t-blue-b:#243645; --t-amber:#27241A; --t-amber-b:#3D3724; --t-rust:#2A1D1A; --t-rust-b:#47312B; }
@@ -742,7 +778,7 @@ function loadXlsx(cb, fail){
     --tb-pill:#DDF1F2; --tb-on:#0F5C63; --tb-off:#4A6670; --t-green:#FFFFFF; --t-green-b:#D9E6E7; --t-blue:#FFFFFF; --t-blue-b:#D9E6E7; --t-amber:#FFFFFF; --t-amber-b:#D9E6E7; --t-rust:#FDE8E6; --t-rust-b:#9B1C1C; }
   html[data-theme="dark"]{ --ink-mute:#A5C2C4; --line-soft:#2A484C; --on-btn:#062022; --soft:#1A3F42; --menu:#1A383C; --warn:#3A2F18; --warn-b:#E0B45A; --bad-b:#F0B3A4; --bad:#3A2420; --past:#E0B45A;
     --tb-pill:#1E4548; --tb-on:#B8EAEA; --tb-off:#A5C2C4; --t-green:#143033; --t-green-b:#2A484C; --t-blue:#143033; --t-blue-b:#2A484C; --t-amber:#143033; --t-amber-b:#2A484C; --t-rust:#3A2420; --t-rust-b:#F0B3A4; }
-  body, button, input, select, textarea, .num, .history-table td.amt, #splash .sp-txt, .custom-select-btn, .clear-filter-btn, .tabbar-btn{ font-family:'Mukta','Noto Sans Devanagari',sans-serif; }
+  body, button, input, select, textarea, .num, .history-table td.amt, .custom-select-btn, .clear-filter-btn, .tabbar-btn{ font-family:'Mukta','Noto Sans Devanagari',sans-serif; }
   html{ background:var(--paper); }
   :focus-visible{ outline:2px solid var(--outline); outline-offset:2px; }
   .vh{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; display:block !important; }
@@ -751,7 +787,7 @@ function loadXlsx(cb, fail){
   /* header, menu, tabs */
   .band{ padding:8px 12px 6px; padding-top:max(8px, env(safe-area-inset-top)); justify-content:flex-start; gap:8px; }
   .brand-mark{ width:32px; height:32px; background:none; }
-  .hd-name{ font-size:14px; font-weight:700; letter-spacing:.04em; color:#fff; }
+  .hd-name{ font-size:14px; font-weight:700; line-height:1.2; letter-spacing:.04em; color:#fff; min-width:0; }
   .hd-acts{ margin-left:auto; display:flex; gap:6px; }
   .hd-btn, #langToggle.hd-btn{ min-width:44px; height:44px; min-height:44px; padding:0; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; cursor:pointer; }
   #langToggle.hd-btn{ padding:0 12px; }
@@ -936,6 +972,10 @@ function loadXlsx(cb, fail){
   .mem-kpis{ margin:8px 2px; gap:4px 14px; font-size:13px; }
   .mem-kpis b{ font-size:15px; font-weight:700; }
   #membersSection .mc-chips{ margin:8px -12px; padding:2px 12px; }
+  .mem-lock{ position:sticky; top:calc(50px + max(8px, env(safe-area-inset-top))); z-index:400; background:var(--paper); margin:0 -12px; padding:2px 12px 1px; }
+  .mem-lock.free{ position:static; }
+  .mem-lock.small .ap-btnrow, .mem-lock.small .mem-kpis, .mem-lock.small .mc-chips{ display:none; }
+  #memRows .mem-row{ scroll-margin-top:300px; }
   #membersSection .member-card{ background:none; border:0; box-shadow:none; padding:0; border-radius:0; }
   #monList, #memRows{ contain:none; }
   .mem-side b{ font-size:16px; font-weight:700; }
@@ -1020,9 +1060,6 @@ function loadXlsx(cb, fail){
   .copy-btn.done{ color:var(--green); border-color:var(--green); }
 
   /* sign-in, splash, messages */
-  #splash{ background:#0F5C63; }
-  #splash .sp-line{ background:#D4A017; }
-  #splash .sp-sub{ color:#DDF1F2; }
   .net-ov{ background:rgba(6,32,34,.62); }
   .net-logo:before{ border-top-color:#D4A017; }
   .upd-bar{ z-index:900; background:#14323A; color:#fff; }
@@ -1051,7 +1088,8 @@ function loadXlsx(cb, fail){
 .mm button,.mm a.btn{cursor:pointer}
 .mm button:focus-visible,.mm a:focus-visible,.mm input:focus-visible,.mm textarea:focus-visible,.mm select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mm svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mm .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;max-width:620px;margin:0 auto;background:var(--paper)}
+/* svh, not dvh: in the installed app Chrome on Android at first counts an address bar into vh and dvh that is not there, and the menu ends up below the screen. */
+.mm .wrap{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;position:relative;max-width:620px;margin:0 auto;background:var(--paper)}
 .mm .logo{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:cover}
 .mm .icon-btn{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .mm .icon-btn svg{width:20px;height:20px}
@@ -1069,7 +1107,7 @@ function loadXlsx(cb, fail){
 .mm .pill-lang{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:13px}
 .mm .hdr{background:var(--hdr);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;flex:none}
 .mm .b-top{display:flex;align-items:center;gap:8px}
-.mm .b-brand{font-weight:700;font-size:14px;letter-spacing:.04em}
+.mm .b-brand{font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.04em;min-width:0}
 .mm .hacts{display:flex;gap:6px;margin-left:auto;align-items:center}
 .mm .b-title{margin:6px 0 2px;font-size:24px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 .mm .b-sub{margin:0 0 4px;font-size:13px;color:#fff}
@@ -1169,7 +1207,7 @@ function loadXlsx(cb, fail){
 .mm .box.round{border-radius:50%}
 .mm .on>.box{background:var(--btn);border-color:var(--btn)}
 .mm .on>.box svg{display:block}
-.mm .sw{width:46px;height:27px;border-radius:99px;background:var(--mute);position:relative;flex:none;margin-left:auto}
+.mm .sw{display:block;width:46px;height:27px;border-radius:99px;background:var(--mute);position:relative;flex:none;margin-left:auto}
 .mm .sw:after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff}
 .mm .on>.sw{background:var(--paid)}
 .mm .on>.sw:after{left:auto;right:3px}
@@ -1211,12 +1249,24 @@ function loadXlsx(cb, fail){
 .mm .amt-lg{font-size:28px;font-weight:700;margin:4px 0}
 .mm .stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .mm .stack .btn{margin:0 !important}
-.mm .hero{background:var(--hdr);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.mm .hero img{width:44px;height:44px;border-radius:50%;background:#fff;flex:none}
-.mm .hero .hname{flex:1 1 130px;min-width:0}
-.mm .hero h1{font-size:17px;font-weight:700;margin:0;line-height:1.25}
-.mm .hero p{margin:0;font-size:12.5px;line-height:1.3}
-.mm .hero .hacts{flex:none;margin-left:auto}
+/* Sign-in page: one group a little above the middle. Without room it starts at the top and scrolls. The two buttons look small; the area to tap stays 44 px. */
+.mm .wrap.wide{max-width:none}
+.mm .sign{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 14px}
+.mm .sign::before{content:'';flex:2 0 0;min-height:calc(54px + env(safe-area-inset-top))}
+.mm .sign::after{content:'';flex:3 0 0;min-height:calc(12px + env(safe-area-inset-bottom))}
+.mm .sbox{flex:none;width:100%;max-width:400px}
+.mm .sbox .note{margin-bottom:8px}
+.mm .sbox>:last-child,.mm .sbox>:last-child>.note{margin-bottom:0}
+.mm .sacts{position:absolute;top:calc(6px + env(safe-area-inset-top));right:10px;display:flex;gap:4px}
+.mm .sacts button{border:0;background:transparent;color:var(--outline);position:relative;isolation:isolate}
+.mm .sacts button::before{content:'';position:absolute;inset:4px;border:1px solid var(--line);border-radius:999px;background:var(--card);z-index:-1}
+.mm .sacts .pill-lang{padding:0 18px}
+.mm .sacts .icon-btn svg{width:18px;height:18px}
+.mm .brand{text-align:center;margin-bottom:16px}
+.mm .brand img{display:block;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(15,60,70,.16)}
+.mm .brand h1{font-size:21px;font-weight:700;margin:0;line-height:1.25;overflow-wrap:anywhere}
+.mm .brand p{margin:1px 0 0;font-size:14px;line-height:1.35;color:var(--mute)}
+@media (max-height:720px){.mm .brand{margin-bottom:10px}.mm .brand img{width:48px;height:48px;margin-bottom:4px}.mm .brand h1{font-size:19px}}
 .mm .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .mm .av{width:52px;height:52px;border-radius:50%;background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
 .mm .ph b{font-size:18px;display:block;line-height:1.3}
@@ -1284,20 +1334,21 @@ html.mm-open{overflow:hidden}
 .mm .rules p{margin:0 0 9px}
 .mm .rules ul{margin:0 0 9px}
 .mm details summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--outline)}
+/* the × in a search box, also in the admin page */
+.sx{position:relative;display:block}
+.sx input{width:100%;padding-right:46px!important}
+.sx input::-webkit-search-cancel-button{display:none}
+.sx-b{position:absolute;right:0;top:0;bottom:0;width:44px;min-height:0;padding:0;border:0;background:transparent;color:var(--mute,var(--ink-soft));display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sx-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sx input:placeholder-shown + .sx-b{display:none}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true">
-  <div class="sp-mark">
-    <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle class="sp-ring" cx="75" cy="75" r="64" fill="none" stroke="#C9A65A" stroke-width="2.5" stroke-linecap="round"/></svg>
-    <img class="sp-logo" id="spLogo" alt="">
-  </div>
-  <div class="sp-txt"><span class="sp-word">WITH US</span><div class="sp-line"></div><span class="sp-sub">FOUNDATION</span></div>
-</div>
+<script>MMStart.run()</script>
 
 <header class="band" id="appHeader">
   <div class="brand-mark"><img src="logo-128.png" alt=""></div>
-  <span class="hd-name">WITH US</span>
+  <span class="hd-name" data-i18n="brandTop">WITH&nbsp;US Foundation</span>
   <div class="hd-acts">
     <button class="hd-btn" id="themeToggle" type="button" data-i18n-title="themeTitle"></button>
     <button class="hd-btn hd-lang" id="langToggle" type="button" data-i18n-title="langTitle">मराठी</button>
@@ -1349,7 +1400,7 @@ html.mm-open{overflow:hidden}
         <div class="filter-field">
           <div class="custom-select" id="eligApplicantDropdown">
             <p class="member-label" data-i18n="lApplicant">Applicant</p>
-            <input type="text" class="custom-select-btn" id="eligApplicantInput" data-i18n-ph="phApplicant" placeholder="Type applicant name…" autocomplete="off" style="cursor:text;">
+            <span class="sx"><input type="text" class="custom-select-btn" id="eligApplicantInput" data-i18n-ph="phApplicant" placeholder="Type applicant name…" autocomplete="off" style="cursor:text;"><button type="button" class="sx-b" data-i18n-aria="clrText" aria-label="Clear the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
             <div class="custom-select-menu" id="eligApplicantMenu"></div>
           </div>
         </div>
@@ -1501,7 +1552,7 @@ html.mm-open{overflow:hidden}
         <div class="filter-field">
           <div class="custom-select" id="profileDropdown">
             <p class="member-label" data-i18n="searchMember">Search member</p>
-            <input type="text" class="custom-select-btn" id="profileInput" data-i18n-ph="phMember" placeholder="Type a member name…" autocomplete="off" style="cursor:text;">
+            <span class="sx"><input type="text" class="custom-select-btn" id="profileInput" data-i18n-ph="phMember" placeholder="Type a member name…" autocomplete="off" style="cursor:text;"><button type="button" class="sx-b" data-i18n-aria="clrText" aria-label="Clear the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
             <div class="custom-select-menu" id="profileMenu"></div>
           </div>
           <p class="member-empty" id="profileEmptyMsg" data-i18n="profileEmpty">Search a member to see their deposits and active loans.</p>
@@ -1597,7 +1648,7 @@ html.mm-open{overflow:hidden}
       <button type="button" class="s6-attn mm-btn" id="mmMonBtn" data-mem="mmopen" data-v="claims" hidden></button>
       <p class="mc-msg" id="monMsg" role="status" aria-live="polite"></p>
 
-      <div class="mc-search"><input type="search" id="monSearch" data-i18n-ph="monSearchPh" placeholder="Search member name" autocomplete="off"></div>
+      <div class="mc-search"><span class="sx"><input type="search" id="monSearch" data-i18n-ph="monSearchPh" placeholder="Search member name" autocomplete="off"><button type="button" class="sx-b" data-i18n-aria="clrText" aria-label="Clear the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
       <div id="monMode" class="mode-row"></div>
       <div class="mc-chips">
         <button type="button" class="mc-chip active" data-f="all" data-i18n="monAll">All</button>
@@ -1629,7 +1680,7 @@ html.mm-open{overflow:hidden}
         <div class="mc-bar"><i id="rpBar" style="width:0%"></i></div>
         <p class="mc-msg" id="rpMsg" role="status" aria-live="polite"></p>
 
-        <div class="mc-search"><input type="search" id="rpSearch" data-i18n-ph="rpSearchPh" placeholder="Search borrower or loan" autocomplete="off"></div>
+        <div class="mc-search"><span class="sx"><input type="search" id="rpSearch" data-i18n-ph="rpSearchPh" placeholder="Search borrower or loan" autocomplete="off"><button type="button" class="sx-b" data-i18n-aria="clrText" aria-label="Clear the text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
         <div id="rpMode" class="mode-row"></div>
         <div class="mc-chips">
           <button type="button" class="mc-chip rp-chip active" data-f="all" data-i18n="monAll">All</button>
@@ -1715,7 +1766,17 @@ var MMUI = (function(){
   U.card = function(h, c){ return '<div class="card ' + (c || '') + '">' + h + '</div>'; };
   U.opt = function(t, s, on, a, v, o){ o = o || {}; return '<button type="button" class="opt' + (on ? ' on' : '') + (o.off ? ' off' : '') + '"' + (o.off ? ' aria-disabled="true"' : att(a, v)) + ' role="' + (o.role || (o.round ? 'radio' : 'checkbox')) + '" aria-checked="' + (on ? 'true' : 'false') + '">' + (o.sw ? '' : '<span class="box' + (o.round ? ' round' : '') + '">' + U.svg('tick') + '</span>') + '<span><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + (o.r ? '<span class="r">' + o.r + '</span>' : '') + (o.sw ? '<span class="sw"></span>' : '') + '</button>'; };
   U.row = function(t, a, s, v){ return '<button type="button" class="app"' + att(a, v) + '><span>' + t + (s ? '<small>' + s + '</small>' : '') + '</span>' + U.svg('go', 'go') + '</button>'; };
-  U.fld = function(l, id, v, o){ o = o || {}; return '<div class="fld"><label for="' + id + '">' + l + '</label><input class="in" id="' + id + '" type="' + (o.type || 'text') + '" value="' + U.esc(v) + '"' + (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + ' autocomplete="' + (o.auto || 'off') + '"' + (o.ph ? ' placeholder="' + U.esc(o.ph) + '"' : '') + (o.more ? ' ' + o.more : '') + '>' + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
+  // The name in the top bar. On a narrow phone it takes two lines, never with WITH and US apart.
+  U.brand = function(){ return '<span class="b-brand">WITH&nbsp;US ' + (document.documentElement.lang === 'mr' ? 'फाउंडेशन' : 'Foundation') + '</span>'; };
+  // A search box with an × that empties it. The × shows only while there is text (ui.css, :placeholder-shown).
+  U.clr = function(input){ return '<span class="sx">' + (/ placeholder="/.test(input) ? input : input.replace(/>$/, ' placeholder=" ">')) + '<button type="button" class="sx-b" aria-label="' + (document.documentElement.lang === 'mr' ? 'मजकूर पुसा' : 'Clear the text') + '">' + U.svg('cross') + '</button></span>'; };
+  ['pointerdown', 'mousedown'].forEach(function(k){ document.addEventListener(k, function(e){ if(e.target.closest && e.target.closest('.sx-b')) e.preventDefault(); }, true); });     // the cursor stays in the box
+  // On the way down and no further: a list that opens under the box must not take this for a tap beside it.
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.sx-b'); if(!b) return; e.preventDefault(); e.stopPropagation();
+    var i = b.parentNode.querySelector('input'), id = i.id; i.value = ''; i.dispatchEvent(new Event('input', { bubbles:true })); if(!i.isConnected && id) i = document.getElementById(id) || i; i.focus();
+  }, true);
+  U.fld = function(l, id, v, o){ o = o || {}; var box = function(h){ return o.find ? U.clr(h) : h; }; return '<div class="fld"><label for="' + id + '">' + l + '</label>' + box('<input class="in" id="' + id + '" type="' + (o.type || 'text') + '" value="' + U.esc(v) + '"' + (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + ' autocomplete="' + (o.auto || 'off') + '"' + (o.ph ? ' placeholder="' + U.esc(o.ph) + '"' : '') + (o.more ? ' ' + o.more : '') + '>') + (o.small ? '<small>' + o.small + '</small>' : '') + '</div>'; };
   U.copy = function(l, v, b, raw){ return '<div class="copy"><div><span>' + l + '</span><b>' + U.esc(v) + '</b></div>' + U.btn(b, 'copy', 'outline', raw || v) + '</div>'; };
   U.sheet = function(h){ return '<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true">' + h + '</div></div>'; };
   U.load = function(t){ return '<div class="load" role="status"><div class="spin"></div>' + t + '</div>'; };
@@ -1751,11 +1812,11 @@ var MMUI = (function(){
   };
   U.save = function(blob, name){ var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 30000); };
   // gives 'shared', 'saved' or 'stopped'
-  U.share = function(blob, name){ var f; try{ f = new File([blob], name, { type:'image/png' }); }catch(e){} if(f && navigator.canShare && navigator.canShare({ files:[f] })) return navigator.share({ files:[f] }).then(function(){ return 'shared'; }, function(e){ if(e && e.name === 'AbortError') return 'stopped'; U.save(blob, name); return 'saved'; }); U.save(blob, name); return Promise.resolve('saved'); };
+  U.share = function(blob, name){ var f; try{ f = new File([blob], name, { type:blob.type || 'image/png' }); }catch(e){} if(f && navigator.canShare && navigator.canShare({ files:[f] })) return navigator.share({ files:[f] }).then(function(){ return 'shared'; }, function(e){ if(e && e.name === 'AbortError') return 'stopped'; U.save(blob, name); return 'saved'; }); U.save(blob, name); return Promise.resolve('saved'); };
   U.phone = function(){ var u = navigator.userAgent; return /Android/i.test(u) ? 'Android' : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPhone' : 'Computer'); };
   U.app = function(){ var w = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0; try{ if(w) sessionStorage.setItem('withusApp', '1'); else w = sessionStorage.getItem('withusApp') === '1'; }catch(e){} return w; };
   U.rid = function(){ var a = new Uint8Array(16), s = ''; crypto.getRandomValues(a); a.forEach(function(b){ s += ('0' + b.toString(16)).slice(-2); }); return 'r-' + s; };
-  U.setLook = function(){ var d = ''; try{ d = localStorage.getItem('withusTheme') || ''; U.lang = localStorage.getItem('withusLang') === 'mr' ? 'mr' : 'en'; }catch(e){} if(!d) d = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; U.dark = d === 'dark'; var h = document.documentElement; h.lang = U.lang; h.classList.toggle('dark', U.dark); h.setAttribute('data-theme', U.dark ? 'dark' : 'light'); var m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = U.dark ? '#0A383D' : '#0F5C63'; };
+  U.setLook = function(){ var d = ''; try{ d = localStorage.getItem('withusTheme') || ''; U.lang = localStorage.getItem('withusLang') === 'mr' ? 'mr' : 'en'; }catch(e){} if(!d) d = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; U.dark = d === 'dark'; var h = document.documentElement; h.lang = U.lang; h.classList.toggle('dark', U.dark); h.setAttribute('data-theme', U.dark ? 'dark' : 'light'); MMStart.bar(U.dark, U.paper); };
   U.flip = function(what){ try{ if(what === 'lang') localStorage.setItem('withusLang', U.lang === 'mr' ? 'en' : 'mr'); else localStorage.setItem('withusTheme', U.dark ? 'light' : 'dark'); }catch(e){} U.setLook(); };
   // one request to the script; keys go in the body, never in the address
   U.post = function(url, body){ var c = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if(c) c.abort(); }, 45000); return fetch(url, { method:'POST', body:JSON.stringify(body), signal:c ? c.signal : undefined, cache:'no-store' }).then(function(r){ return r.json(); }).then(function(x){ clearTimeout(t); return x || { ok:false, error:'net' }; }, function(){ clearTimeout(t); return { ok:false, error:'net' }; }); };
@@ -2141,7 +2202,7 @@ var MMAdmin = (function(){
     var v = top(), m = root.querySelector('.main'), sc = m && draw.last === key(v) ? m.scrollTop : 0; if(!v){ root.hidden = true; root.innerHTML = ''; document.documentElement.classList.remove('mm-open'); sync(); return; }
     var o = S.busy ? { title:V[v.v]().title, main:U.load(S.busy) } : V[v.v](v.a);
     root.hidden = false; document.documentElement.classList.add('mm-open');
-    root.innerHTML = '<div class="wrap"><header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US"><span class="b-brand">WITH US</span><div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div></div><div class="backrow">' + U.ib('back', t('back'), 'back') + '<h1 class="b-title">' + o.title + '</h1></div></header><main class="main">' + (S.err && !S.sheet ? '<p class="err" role="alert">' + S.err + '</p>' : '') + o.main + '</main>' + (o.foot && !S.busy ? '<div class="foot">' + o.foot + '</div>' : '') + (S.sheet && !S.busy ? U.sheet((S.err ? '<p class="err" role="alert">' + S.err + '</p>' : '') + S.sheet()) : '') + (S.toast && !S.sheet ? '<div class="toast" role="status">' + S.toast + '</div>' : '') + '</div>';
+    root.innerHTML = '<div class="wrap"><header class="hdr"><div class="b-top"><img class="logo" src="logo-128.png" alt="WITH US">' + U.brand() + '<div class="hacts">' + U.ib('moon', t('theme'), 'theme') + '<button type="button" class="pill-lang" data-a="lang">' + t('lang') + '</button></div></div><div class="backrow">' + U.ib('back', t('back'), 'back') + '<h1 class="b-title">' + o.title + '</h1></div></header><main class="main">' + (S.err && !S.sheet ? '<p class="err" role="alert">' + S.err + '</p>' : '') + o.main + '</main>' + (o.foot && !S.busy ? '<div class="foot">' + o.foot + '</div>' : '') + (S.sheet && !S.busy ? U.sheet((S.err ? '<p class="err" role="alert">' + S.err + '</p>' : '') + S.sheet()) : '') + (S.toast && !S.sheet ? '<div class="toast" role="status">' + S.toast + '</div>' : '') + '</div>';
     draw.last = key(v); m = root.querySelector('.main'); if(m) m.scrollTop = sc; if(o.after && !S.busy) o.after(); sync();
   }
   var key = function(v){ return v ? S.stack.length + v.v + JSON.stringify(v.a || '') : ''; };
@@ -2388,13 +2449,13 @@ var MMAdmin = (function(){
   function nrList(){ var q = val('nrF').toLowerCase(), l = (X.members ? X.members() : []).filter(function(m){ return q && m.status !== 'Exited' && (m.id + ' ' + m.name).toLowerCase().indexOf(q) >= 0; }).slice(0, 12); return l.map(function(m){ return U.row(esc(nm(m.name)), 'nrMem', esc(m.id), m.id); }).join('') || (q ? note('', t('cgNo')) : ''); }
   function nrGs(){ var q = val('nrG').toLowerCase(), n = S.nr, l = S.d.ask.list.filter(function(m){ return n.g.indexOf(m.id) < 0 && (!q || (m.id + ' ' + m.n).toLowerCase().indexOf(q) >= 0); }); return l.slice(0, 12).map(function(m){ return U.row(esc(nm(m.n)), 'nrGua', esc(m.id), m.id); }).join('') || note('', t('cgNo')); }
   V.rqNew = function(){
-    var n = S.nr, ti = t('nrT'), r, x, h; if(!n.id) return { title:ti, main:note('', t('nrD')) + fld(t('sF'), 'nrF') + '<div id="nrL">' + nrList() + '</div>' };
+    var n = S.nr, ti = t('nrT'), r, x, h; if(!n.id) return { title:ti, main:note('', t('nrD')) + fld(t('sF'), 'nrF', { find:1 }) + '<div id="nrL">' + nrList() + '</div>' };
     var w = need('ask', 'reAsk'); if(w){ w.title = ti; return w; } r = S.d.ask; x = r.tiers.filter(function(y){ return y.amount === n.amount; })[0];
     h = card('<div class="top"><h3>' + esc(nm(r.name)) + '</h3>' + btn(t('change'), 'nrMem', 'outline') + '</div><p class="mut">' + esc(r.id) + (r.app ? '<br>' + t('nrApp') : '') + '</p>'); if(r.open) return { title:ti, main:h + note('', t('l-has-request'), 'warn') + btn(t('qO'), 'rqIn', 'solid block', r.open) };
     h += '<div class="sec">' + t('nrA') + '</div>' + r.tiers.map(function(y){ var left = !y.cap ? t('nrNo') : t('nrLeft', { n:y.left, c:y.cap }); return y.problem ? opt(rs(y.amount), flat(y.problem).map(lText).join(', '), false, '', '', { round:true, off:true }) : opt(rs(y.amount), t('nrG' + y.g) + ' · ' + left, n.amount === y.amount, 'nrAmt', y.amount, { round:true }); }).join('');
     if(x && x.g){
       h += '<div class="sec">' + t(x.g > 1 ? 'nrG2' : 'qG') + '</div>' + n.g.map(function(id){ var m = r.list.filter(function(z){ return z.id === id; })[0]; return card('<div class="top"><h3 class="sm">' + esc(nm(m.n)) + ', ' + esc(id) + '</h3>' + btn(t('change'), 'nrDrop', 'outline', id) + '</div>'); }).join('');
-      if(r.list.length < x.g) h += note(t(r.list.length ? 'nrF1' : 'nrF0', { a:rs(x.amount) }), t('nrFd'), 'warn'); else if(n.g.length < x.g) h += fld(t('sF'), 'nrG') + '<div id="nrGl">' + nrGs() + '</div>';
+      if(r.list.length < x.g) h += note(t(r.list.length ? 'nrF1' : 'nrF0', { a:rs(x.amount) }), t('nrFd'), 'warn'); else if(n.g.length < x.g) h += fld(t('sF'), 'nrG', { find:1 }) + '<div id="nrGl">' + nrGs() + '</div>';
     }
     return { title:ti, main:h + (x && r.list.length >= x.g ? note('', t(x.g ? 'nrN' : 'nrN0')) : ''), foot:x && n.g.length === x.g ? btn(t('nrS', { a:rs(x.amount) }), 'nrGo', 'solid block') : '' };
   };
@@ -2494,7 +2555,7 @@ var MMAdmin = (function(){
   V.access = function(){
     var w = need('acc', 'reAcc'), r = S.d.acc; if(w){ w.title = t('sT'); return w; } var o = function(k, a, b){ return opt(a, b, S.mode === k, r.canEdit ? 'mode' : '', k, { round:true }); }, ids = Object.keys(r.names), q = val('sFind').toLowerCase(), n = Object.keys(S.pil).filter(function(k){ return S.pil[k]; }).length;
     var h = (r.canEdit ? '' : note('', t('eOnly1'))) + o('off', t('s0'), t('s0d')) + o('pilot', t('s1'), t('s1d')) + o('everyone', t('s2'), t('s2d')) + '<p class="mut">' + t('sPi', { n:r.withPin }) + '</p><div class="gap"></div>';
-    if(S.mode === 'pilot') h += '<div class="top"><div class="sec">' + t('sP') + '</div>' + pill(t('sPn', { n:n })) + '</div>' + fld(t('sF'), 'sFind') + '<div id="pilots">' + pilots(ids, q, r) + '</div>';
+    if(S.mode === 'pilot') h += '<div class="top"><div class="sec">' + t('sP') + '</div>' + pill(t('sPn', { n:n })) + '</div>' + fld(t('sF'), 'sFind', { find:1 }) + '<div id="pilots">' + pilots(ids, q, r) + '</div>';
     var m = r.mob, x = m.none.length + m.twice.length; h += '<div class="gap"></div>' + (x ? U.row(t('sMo'), 'mobiles', t('sMoN', { n:m.none.length, m:m.twice.length })) : note('', t('sMo0'))) + (r.canEdit ? U.row(t('aswT'), 'swPick', r.sw ? esc(nm(r.sw.name)) + ' · ' + esc(r.sw.id) : t('aswNo')) : '');
     return { title:t('sT'), main:h, foot:r.canEdit ? btn(t('sSv'), 'accSave', 'solid block') : '' };
   };
@@ -2504,7 +2565,7 @@ var MMAdmin = (function(){
   A.accGo = function(){ S.sheet = ''; var p = Object.keys(S.pil).filter(function(k){ return S.pil[k]; }); if(S.mode === 'pilot' && !p.length){ S.err = t('sNp'); draw(); return; } send('mmAccessSet', { mode:S.mode, pilots:p }, function(){ loadAcc().then(function(){ toast(t('saved')); }); }); };
   A.swPick = function(){ S.swId = S.d.acc.sw ? S.d.acc.sw.id : ''; delete S.f.wFind; go('swPick'); };
   function swList(){ var r = S.d.acc, q = val('wFind').toLowerCase(); return Object.keys(r.names).filter(function(id){ return id === S.swId || (id + ' ' + r.names[id]).toLowerCase().indexOf(q) >= 0; }).sort(function(a, b){ return (b === S.swId) - (a === S.swId) || String(r.names[a]).localeCompare(r.names[b]); }).slice(0, 30).map(function(id){ return opt(esc(nm(r.names[id])), esc(id), id === S.swId, 'swSel', id, { round:true }); }).join(''); }
-  V.swPick = function(){ return { title:t('aswT'), main:note('', t('aswD')) + opt(t('aswNo'), t('aswNoD'), !S.swId, 'swSel', '', { round:true }) + fld(t('sF'), 'wFind') + '<div id="swl">' + swList() + '</div>', foot:btn(t('sSv'), 'swSave', 'solid block') }; };
+  V.swPick = function(){ return { title:t('aswT'), main:note('', t('aswD')) + opt(t('aswNo'), t('aswNoD'), !S.swId, 'swSel', '', { round:true }) + fld(t('sF'), 'wFind', { find:1 }) + '<div id="swl">' + swList() + '</div>', foot:btn(t('sSv'), 'swSave', 'solid block') }; };
   A.swSel = function(id){ S.swId = id || ''; draw(); };
   A.swSave = function(){ send('mmSwitchSet', { id:S.swId }, function(r){ S.d.acc.sw = r.sw; S.stack.pop(); draw(); toast(t('saved')); }); };
   A.mobiles = function(){ go('mobiles'); };
@@ -2559,7 +2620,7 @@ var MMAdmin = (function(){
   };
   function cgList(){ var q = val('cgFind').toLowerCase(), l = S.d.chg.list.filter(function(m){ return !q || (m.id + ' ' + m.name).toLowerCase().indexOf(q) >= 0; }); return l.length ? l.map(function(m){ return U.row(esc(nm(m.name)), 'cgAsk', esc(m.id) + (m.app ? '' : ' · ' + t('cgA0s')), m.id); }).join('') : note('', t(S.d.chg.list.length ? 'cgNo' : 'cgNone')); }
   A.cgPick = function(i){ delete S.f.cgFind; S.cg = { i:+i, rid:U.rid() }; go('cgPick'); };
-  V.cgPick = function(){ var r = S.d.chg; return { title:t('cgC'), main:note('', t('cgH', { a:rs(r.rule), t:span(r.need) })) + fld(t('sF'), 'cgFind') + '<div id="cgList">' + cgList() + '</div>' }; };
+  V.cgPick = function(){ var r = S.d.chg; return { title:t('cgC'), main:note('', t('cgH', { a:rs(r.rule), t:span(r.need) })) + fld(t('sF'), 'cgFind', { find:1 }) + '<div id="cgList">' + cgList() + '</div>' }; };
   A.cgAsk = function(id){ var r = S.d.chg, m = r.list.filter(function(x){ return x.id === id; })[0], g = r.g[S.cg.i]; sheet(function(){ return '<h3>' + t('cgQ', { n:nm(m.name) }) + '</h3><p class="txt">' + t('cgQd', { n:nm(m.name), o:nm(g.name), b:nm(r.loan.name), a:rs(r.loan.amount) }) + '</p>' + stack(btn(t('cgGo'), 'cgGo', 'solid block', id) + no()); }); };
   A.cgGo = function(id){ var r = S.d.chg; send('chgStart', { loanId:r.loan.id, i:S.cg.i, oldName:r.g[S.cg.i].name, newId:id, rid:S.cg.rid }, function(){ backTo('change'); loadChg(r.loan.id).then(function(){ toast(t('cgOk')); }); }, chgFail); };
   A.cgStop = function(){ var c = S.d.chg.wait; sheet(function(){ return '<h3>' + t('cgXq') + '</h3><p class="txt">' + t('cgXd', { n:nm(c.newName), o:nm(c.oldName) }) + '</p>' + stack(btn(t('cgX'), 'cgStopGo', 'danger-ghost block') + no()); }); };
@@ -2710,7 +2771,7 @@ var MMAdmin = (function(){
   function setTheme(mode){
     document.documentElement.setAttribute('data-theme', mode);
     themeToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (mode === 'dark' ? '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>' : '<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>') + '</svg>';
-    var tc = document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content', mode === 'dark' ? '#0A383D' : '#0F5C63');
+    MMStart.bar(mode === 'dark');
   }
   function lookOf(){ var v = ''; try{ v = localStorage.getItem('withusTheme') || ''; }catch(e){} return v === 'dark' || v === 'light' ? v : prefersDark ? 'dark' : 'light'; }
   setTheme(lookOf());
@@ -2749,6 +2810,7 @@ var MMAdmin = (function(){
     if(act === 'clear') clearData();
     else if(act === 'xl'){ showTab('xl'); window.scrollTo(0, 0); }
     else if(act === 'admins') admOpen();
+    else if(act === 'howto') location.href = './?install=share';
     else if(act === 'switch') toMember();
     else if(act === 'logout'){ if(window.confirm(t('lgAsk'))) doLogout(); }
     else { s6.fromMenu = true; memAct({ getAttribute:function(k){ return k === 'data-mem' ? act : null; } }); }
@@ -3347,7 +3409,8 @@ var MMAdmin = (function(){
     depCollTitle:["Collected in {y}: {amt}", "{y} मध्ये जमा: {amt}"],
     depClose:["Close", "बंद करा"],
     depNone:["No records.", "नोंदी नाहीत."],
-    brandTitle:["WITH US Foundation", "WITH US फाउंडेशन"],
+    clrText:["Clear the text", "मजकूर पुसा"],
+    brandTitle:["WITH US Foundation", "WITH US फाउंडेशन"], brandTop:["WITH\u00a0US Foundation", "WITH\u00a0US फाउंडेशन"],
     themeTitle:["Toggle light/dark theme", "लाईट/डार्क थीम बदला"],
     langTitle:["Switch language", "भाषा बदला"],
     clearData:["Clear data", "डेटा हटवा"],
@@ -3872,6 +3935,7 @@ var MMAdmin = (function(){
     s6BlkReqG:["Is named as guarantor in the waiting loan request of {b}. Ask for another guarantor first.", "{b} यांच्या प्रतीक्षेतील कर्ज विनंतीत जामीनदार आहे. आधी दुसरा जामीनदार मागा."],
     s6LeaveGone:["The request to leave was taken back or declined. Nothing was saved.", "संस्था सोडण्याची विनंती मागे घेतली किंवा नाकारली गेली. काहीही जतन केले नाही."],
     s6LeaveFrom:["Two months’ notice: earliest leaving date {d}", "दोन महिन्यांची सूचना: सोडण्याची सर्वात लवकरची तारीख {d}"],
+    moInstall:["How to install the app", "ॲप कसे घ्यायचे"],
     moRules:["Society rules", "सोसायटीचे नियम"],
     moRecords:["Records and archive", "नोंदी आणि संग्रह"],
     lnChgG:["Change guarantor", "जामीनदार बदला"],
@@ -3977,6 +4041,7 @@ var MMAdmin = (function(){
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-title]').forEach(function(el){ el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
     document.getElementById('langToggle').textContent = LANG === 'mr' ? 'English' : 'मराठी';
   }
@@ -4845,7 +4910,7 @@ var MMAdmin = (function(){
       field.className = 'filter-field';
       var inputId = 'eligGuarantor' + i + 'Input', dropId = 'eligGuarantor' + i + 'Dropdown', menuId = 'eligGuarantor' + i + 'Menu';
       field.innerHTML = '<div class="custom-select" id="' + dropId + '"><p class="member-label">' + t('guarantor') + (tier.guarantors>1 ? ' ' + i : '') + '</p>' +
-        '<input type="text" class="custom-select-btn" id="' + inputId + '" placeholder="' + t('phGuarantor') + '" autocomplete="off" style="cursor:text;">' +
+        MMUI.clr('<input type="text" class="custom-select-btn" id="' + inputId + '" placeholder="' + t('phGuarantor') + '" autocomplete="off" style="cursor:text;">') +
         '<div class="custom-select-menu" id="' + menuId + '"></div></div>';
       row.appendChild(field);
       attachMemberSearch(inputId, dropId, menuId, { onPick: saveEligState, onInput: saveEligState });
@@ -6404,24 +6469,12 @@ var MMAdmin = (function(){
     });
     try{ localStorage.setItem(TAB_STORAGE_KEY, tab); }catch(e){}
     if(tab === 'xl') xlNote();
-    if(tab === 'members') memLoad();
+    if(tab === 'members'){ memLoad(); memLockFit(); }
     if(tab === 'monthly'){ renderMonthly(); if(dbMon()){ monDbLoad(currentMonthObj().key, true); monDbSummary(); rpDbLoad(currentRepayMonth().key, false); } }
     if(tab === 'eligibility'){ renderApps(); pullApps(); if(mem.ready) memLoad(true); }
     if(openLists){ var lb = document.querySelector('#eligSwitch [data-epane="lists"]'); if(lb) lb.click(); }
   }
 
-  (function splashInit(){
-    var sp = document.getElementById('splash'); if(!sp) return;
-    var done = false;
-    function out(){ if(done) return; done = true; sp.classList.add('sp-out'); setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 700); }
-    var skip = false;
-    try{ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true; }catch(e){}
-    if(skip){ if(sp.parentNode) sp.parentNode.removeChild(sp); return; }
-    var lg = document.querySelector('.brand-mark img'), im = document.getElementById('spLogo');
-    if(lg && im) im.src = lg.src;
-    sp.addEventListener('click', out);
-    setTimeout(out, 2500);
-  })();
   document.querySelectorAll('.tabbar-btn').forEach(function(btn){
     btn.addEventListener('click', function(){ var tb = btn.getAttribute('data-tab'); showTab(tb); window.scrollTo(0, 0); });
   });
@@ -6831,8 +6884,26 @@ var MMAdmin = (function(){
     if(mem.failed) h += '<p class="mc-msg bad">' + esc(t('errNet')) + '</p><button type="button" class="ap-btn ghost" data-mem="reload">' + esc(t('homeRetry')) + '</button>';
     else if(!mem.loaded) h += '<p class="mc-msg">' + esc(t('memLoading')) + '</p>';
     else h += memListHtml();
-    el.innerHTML = h;
+    el.innerHTML = h; memLockFit();
   }
+  /* The top of this page stays in place while the list moves under it. Two exceptions, so that at least two rows stay visible:
+     while the search is typed and the keyboard leaves too little room, only the search box stays; on a phone held sideways nothing stays. */
+  var LOCK_ROOM = 150;
+  function memLockFit(){
+    var l = document.getElementById('memLock'), v = window.visualViewport, a = document.activeElement; if(!l || !l.offsetHeight) return;
+    var bar = document.getElementById('appHeader').offsetHeight, seen = v ? v.height * v.scale : window.innerHeight, F = memLockFit;
+    if(F.w !== window.innerWidth){ F.w = window.innerWidth; F.tall = 0; } F.tall = Math.max(F.tall, seen, document.documentElement.clientHeight);
+    var keys = F.tall - seen > 150, tabs = keys ? 0 : document.getElementById('tabbar').offsetHeight;      // more than an address bar that comes and goes: the keyboard, which lies over the tabs
+    l.classList.remove('small', 'free'); if(seen - tabs - bar - l.offsetHeight >= LOCK_ROOM) return;
+    if(keys && a && a.id === 'memQ') l.classList.add('small'); else if(!keys) l.classList.add('free');
+  }
+  /* A new search or filter begins at the top of the list, also when the page was scrolled */
+  function memListTop(){
+    var l = document.getElementById('memLock'), r = document.getElementById('memRows'); if(!l || !r || l.classList.contains('free')) return;
+    var d = r.getBoundingClientRect().top - document.getElementById('appHeader').offsetHeight - l.offsetHeight; if(d < 0) window.scrollBy(0, d);
+  }
+  (window.visualViewport || window).addEventListener('resize', memLockFit); window.addEventListener('resize', memLockFit);
+  document.addEventListener('focusin', function(e){ if(e.target.id === 'memQ') memLockFit(); });
   function memPass(m, f){
     if(f === 'exited') return m.status === 'Exited';
     if(m.status === 'Exited') return false;
@@ -6847,14 +6918,14 @@ var MMAdmin = (function(){
   function memListHtml(){
     var h = '';
     memBirthdays().forEach(function(b){ h += '<div class="mem-birth">' + esc(t('memBirth', { n:b.n, a:b.a })) + '</div>'; });
-    h += '<div class="ap-btnrow"><button type="button" class="ap-btn" data-mem="add">' + esc(t('memAdd')) + '</button><button type="button" class="ap-btn ghost pen" data-mem="penopen">' + esc(t('penBtn')) + '</button></div>';
-    h += '<div class="mc-search"><input id="memQ" type="search" value="' + esc(mem.q) + '" placeholder="' + esc(t('memSearch')) + '" autocomplete="off"></div>';
+    h += '<div class="mem-lock" id="memLock"><div class="ap-btnrow"><button type="button" class="ap-btn" data-mem="add">' + esc(t('memAdd')) + '</button><button type="button" class="ap-btn ghost pen" data-mem="penopen">' + esc(t('penBtn')) + '</button></div>';
+    h += '<div class="mc-search">' + MMUI.clr('<input id="memQ" type="search" value="' + esc(mem.q) + '" placeholder="' + esc(t('memSearch')) + '" autocomplete="off">') + '</div>';
     h += '<div class="mem-kpis"><span><b>' + memCount('all') + '</b> ' + esc(t('memKActive')) + '</span><span class="' + (memCount('arr') ? 'bad' : '') + '"><b>' + memCount('arr') + '</b> ' + esc(t('memKOwes')) + '</span><span><b>' + memCount('due') + '</b> ' + esc(t('memKDue', { m:memMshort(mem.cur) })) + '</span></div>';
     var chips = [['all', t('memFAll')], ['owes', t('memFOwes')], ['due', t('memFDue', { m:memMshort(mem.cur) })], ['paid', t('memFPaid')]];
     if(mem.filter === 'arr') chips.splice(1, 0, ['arr', t('memKOwes')]);
     if(memCount('susp')) chips.push(['susp', t('memFSusp')]);
     if(memCount('exited')) chips.push(['exited', t('memFExited')]);
-    h += '<div class="mc-chips">' + chips.map(function(c){ return '<button type="button" class="mc-chip' + (mem.filter === c[0] ? ' active' : '') + '" data-mem="filter" data-f="' + c[0] + '">' + esc(c[1]) + ' · ' + memCount(c[0]) + '</button>'; }).join('') + '</div>';
+    h += '<div class="mc-chips">' + chips.map(function(c){ return '<button type="button" class="mc-chip' + (mem.filter === c[0] ? ' active' : '') + '" data-mem="filter" data-f="' + c[0] + '">' + esc(c[1]) + ' · ' + memCount(c[0]) + '</button>'; }).join('') + '</div></div>';
     return h + '<div class="mc-list" id="memRows">' + memRowsHtml() + '</div>';
   }
   function memFiltered(){
@@ -7091,7 +7162,7 @@ var MMAdmin = (function(){
   }
   function memPickOpen(){
     mem.kind = 'pick'; mem.form = { q:'' };
-    memSheetShow('<h3>' + esc(t('memRecTitle')) + '</h3><div class="adm-fld"><label>' + esc(t('memPick')) + '</label><input class="adm-in" data-f="pq" type="search" autocomplete="off" id="memPq"></div><div id="memPickRows" class="mem-pick"></div><div class="ap-btnrow"><button type="button" class="ap-btn ghost" data-mem="close">' + esc(t('memCancel')) + '</button></div>');
+    memSheetShow('<h3>' + esc(t('memRecTitle')) + '</h3><div class="adm-fld"><label>' + esc(t('memPick')) + '</label>' + MMUI.clr('<input class="adm-in" data-f="pq" type="search" autocomplete="off" id="memPq">') + '</div><div id="memPickRows" class="mem-pick"></div><div class="ap-btnrow"><button type="button" class="ap-btn ghost" data-mem="close">' + esc(t('memCancel')) + '</button></div>');
     memPickRows(); setTimeout(function(){ var i = document.getElementById('memPq'); if(i) i.focus(); }, 60);
   }
   function memPickRows(){
@@ -7341,7 +7412,7 @@ var MMAdmin = (function(){
     var b = ln.book;
     if(!b){ el.innerHTML = '<p class="mc-msg">' + esc(t('lnLoading')) + '</p>'; return; }
     var h = '<div class="mc-stats"><div class="mc-stat"><span>' + esc(t('lnPrincipalOut')) + '</span><b>' + esc(memMoney(b.principalOut)) + '</b></div><div class="mc-stat paid"><span>' + esc(t('lnAvailable')) + '</span><b>' + esc(memMoney(b.available)) + '</b></div><div class="mc-stat pend"><span>' + esc(t('lnToCollect')) + '</span><b>' + esc(memMoney(b.toCollect)) + '</b></div></div>';
-    h += '<div class="mem-top"><div class="mc-search"><input id="lnQ" type="search" value="' + esc(ln.q) + '" placeholder="' + esc(t('lnSearch')) + '" autocomplete="off"></div><button type="button" class="clear-filter-btn mem-addbtn" data-mem="lnnew">+ ' + esc(t('lnNew')) + '</button></div>';
+    h += '<div class="mem-top"><div class="mc-search">' + MMUI.clr('<input id="lnQ" type="search" value="' + esc(ln.q) + '" placeholder="' + esc(t('lnSearch')) + '" autocomplete="off">') + '</div><button type="button" class="clear-filter-btn mem-addbtn" data-mem="lnnew">+ ' + esc(t('lnNew')) + '</button></div>';
     var chips = [['all', t('lnFAll'), b.loans.length], ['Defaulted', t('lnFDefaulted'), b.counts.Defaulted], ['Overdue', t('lnFOverdue'), b.counts.Overdue], ['Active', t('lnFActive'), b.counts.Active]];
     var pdN = b.loans.filter(function(x){ return x.pastDue; }).length; if(pdN) chips.splice(3, 0, ['pastdue', t('lnPastDue'), pdN]);
     if(ln.filter === 'late') chips.splice(1, 0, ['late', t('lnFLate'), (b.counts.Defaulted || 0) + (b.counts.Overdue || 0)]);
@@ -7507,13 +7578,13 @@ var MMAdmin = (function(){
     h += '<p class="adm-sub">' + esc(t('lnNewHint')) + '</p>';
     h += '<p class="adm-lbl">' + esc(t('lnMember')) + '</p>';
     if(f.mid) h += '<div class="adm-card"><div class="adm-top"><div><b>' + esc(f.mname) + '</b><span class="adm-role">' + esc(f.mid) + '</span></div><button type="button" class="adm-ob mem-void" data-mem="lnchgb">' + esc(t('lnChange')) + '</button></div></div>';
-    else h += '<input class="adm-in" data-f="lnbq" id="lnBq" type="search" autocomplete="off" placeholder="' + esc(t('lnPickMember')) + '" value="' + esc(f.q) + '"><p class="adm-sub" style="font-size:12px;">' + esc(t('lnOnlyElig')) + '</p><div id="lnRes_b" class="mem-pick"></div>';
+    else h += MMUI.clr('<input class="adm-in" data-f="lnbq" id="lnBq" type="search" autocomplete="off" placeholder="' + esc(t('lnPickMember')) + '" value="' + esc(f.q) + '">') + '<p class="adm-sub" style="font-size:12px;">' + esc(t('lnOnlyElig')) + '</p><div id="lnRes_b" class="mem-pick"></div>';
     h += '<p class="adm-lbl">' + esc(t('lnAmountSel')) + '</p><div class="mc-chips" style="margin:0;">' + LN_TIERS.map(function(x){ return '<button type="button" class="mc-chip' + (f.amount === x.a ? ' active' : '') + '" data-mem="lntier" data-a="' + x.a + '">' + esc(memMoney(x.a)) + '</button>'; }).join('') + '</div>';
     if(tr){
       for(var i = 0; i < tr.g; i++){
         h += '<p class="adm-lbl">' + esc(t('lnGuarSel', { i:i + 1 })) + '</p>';
         if(f.gs[i]) h += '<div class="adm-card"><div class="adm-top"><div><b>' + esc(f.gs[i].name) + '</b><span class="adm-role">' + esc(f.gs[i].id) + '</span></div><button type="button" class="adm-ob mem-void" data-mem="lnchgg" data-i="' + i + '">' + esc(t('lnChange')) + '</button></div><p class="adm-lbl">' + esc(t('lnYesHow')) + '</p><div class="mc-chips" style="margin:0;">' + ['phone', 'person'].map(function(x){ return '<button type="button" class="mc-chip' + (f.yes[f.gs[i].id] === x ? ' active' : '') + '" data-mem="lnyes" data-id="' + esc(f.gs[i].id) + '" data-v="' + x + '">' + esc(t(x === 'phone' ? 'lnYesPh' : 'lnYesPe')) + '</button>'; }).join('') + '</div></div>';
-        else h += '<input class="adm-in" data-f="lngq' + i + '" id="lnGq' + i + '" type="search" autocomplete="off" placeholder="' + esc(t('lnPickMember')) + '" value="' + esc(f.gq[i]) + '"><p class="adm-sub" style="font-size:12px;">' + esc(t('lnOnlyGuar')) + '</p><div id="lnRes_g' + i + '" class="mem-pick"></div>';
+        else h += MMUI.clr('<input class="adm-in" data-f="lngq' + i + '" id="lnGq' + i + '" type="search" autocomplete="off" placeholder="' + esc(t('lnPickMember')) + '" value="' + esc(f.gq[i]) + '">') + '<p class="adm-sub" style="font-size:12px;">' + esc(t('lnOnlyGuar')) + '</p><div id="lnRes_g' + i + '" class="mem-pick"></div>';
       }
       h += memFld(t('lnDate'), '<input class="adm-in" data-f="lndate2" type="date" min="' + esc(mem.today.slice(0, 7)) + '-01" max="' + esc(mem.today) + '" value="' + esc(f.date) + '">');
       h += '<p class="adm-sub">' + esc(t('lnSummary', { t:memMoney(tr.a + tr.x), d:memD(loanReturnYmd(f.date, tr.m)), e:memMoney(tr.x) })) + '</p>';
@@ -8030,7 +8101,7 @@ var MMAdmin = (function(){
     if(k.indexOf('month') >= 0) h += memFld(t('s6Month'), '<input class="adm-in" data-f="s6month" type="month" value="' + esc(f.month) + '">');
     if(k.indexOf('member') >= 0){
       h += f.mid ? '<p class="adm-lbl">' + esc(t('s6Member')) + '</p><div class="adm-card"><div class="adm-act"><span>' + esc(f.mname + ' · ' + f.mid) + '</span><button type="button" class="adm-ob" data-mem="s6unpick">' + esc(t('lnChange')) + '</button></div></div>'
-        : memFld(t('s6SearchMember'), '<input class="adm-in" data-f="s6mq" type="search" value="' + esc(f.mq) + '" autocomplete="off">') + '<div class="s6col" id="s6mres"></div>';
+        : memFld(t('s6SearchMember'), MMUI.clr('<input class="adm-in" data-f="s6mq" type="search" value="' + esc(f.mq) + '" autocomplete="off">')) + '<div class="s6col" id="s6mres"></div>';
     }
     if(k.indexOf('status') >= 0) h += '<p class="adm-lbl">' + esc(t('s6StatusLbl')) + '</p><div class="mc-chips" style="margin:0;">' + [['', t('s6SAll')], ['open', t('s6SOpen')], ['Overdue', t('lnFOverdue')], ['Defaulted', t('lnFDefaulted')], ['Closed', t('s6Closed')]].map(function(c){ return '<button type="button" class="mc-chip' + (f.status === c[0] ? ' active' : '') + '" data-mem="s6status" data-v="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>';
     if(k.indexOf('audit') >= 0) h += '<div class="mem-g2">' + memFld(t('s6AdminLbl'), '<select class="adm-in" data-f="s6admin"><option value="">' + esc(t('s6SAll')) + '</option><option value="withusadmin1">withusadmin1</option><option value="withusadmin2">withusadmin2</option></select>') + memFld(t('s6Text'), '<input class="adm-in" data-f="s6q" type="text" value="' + esc(f.q) + '" autocomplete="off">') + '</div>';
@@ -8128,7 +8199,7 @@ var MMAdmin = (function(){
     document.getElementById('headerMenuPanel').innerHTML = '<div class="menu-who">' + esc(t('menuSigned')) + '<b>' + esc(w ? w.u : '-') + '</b></div>' +
       grp(t('moGMoney'), [li('s6wa', t('waMenu')), li('s6reports', t('s6BtnReports')), li('s6close', t('s6BtnClose'))]) +
       grp(t('moGCheck'), [li('s6xc', t('xcMenu')), li('s6audit', t('moAudit'))]) +
-      grp(t('moGMembers'), [li('mmposts', t('moPosts')), li('mmleave', t('moLeave')), li('mmnotes', t('moNotes')), li('mmrules', t('moRules'))]) +
+      grp(t('moGMembers'), [li('mmposts', t('moPosts')), li('mmleave', t('moLeave')), li('mmnotes', t('moNotes')), li('mmrules', t('moRules')), li('howto', t('moInstall'))]) +
       grp(t('moGAdmin'), [li('s6settings', t('moSettings'))].concat(owner ? [li('admins', t('moAdmins'))] : [], [li('s6version', t('moVersion'))])) +
       grp(t('moGRecords'), [li('mmrecords', t('moRecords')), li('xl', t('xlOld'))]) +
       grp(t('moGFile'), [li('clear', t('clearData')), li('choose', t('chooseFile')), li('process', t('processFile'), '', !ready)]) + '<p class="menu-status" id="fileStatus" role="status"' + (fs ? '' : ' hidden') + '>' + esc(fs) + '</p>' +
@@ -8304,7 +8375,7 @@ var MMAdmin = (function(){
     memSheetShow(h + '<div class="s6-btns" style="margin-top:12px;"><button type="button" class="ap-btn" data-mem="s6xc">' + esc(t('xcAgain')) + '</button><button type="button" class="ap-btn ghost" data-mem="s6more">' + esc(t('s6Back')) + '</button></div>');
   }
   var st6 = { data:null, key:'' };
-  var BUILD_INFO = { app:'V40.4', date:'01/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
+  var BUILD_INFO = { app:'V40.5', date:'02/01/2027' };   // the one name of the release: web/build.js puts it into the saved copy, make-release.js compares it with Code.gs
   function s6VerOpen(){
     mem.kind = 's6form'; var w = getWho() || {}, v = { cache:'', sc:'', gl:null };
     function row(l, x){ return '<div class="adm-act"><span>' + esc(t(l)) + '</span><b>' + esc(x) + '</b></div>'; }
@@ -8408,7 +8479,7 @@ var MMAdmin = (function(){
     if(act.indexOf('ln') === 0 && lnAct(tg)) return;
     if(act === 'mmopen'){ MMAdmin.open(tg.getAttribute('data-v'), tg.getAttribute('data-a') || undefined); return; }
     if(act === 'reload'){ memLoad(true); return; }
-    if(act === 'filter'){ mem.filter = tg.getAttribute('data-f'); memRender(); return; }
+    if(act === 'filter'){ mem.filter = tg.getAttribute('data-f'); memRender(); memListTop(); return; }
     if(act === 'add'){ memAddOpen(); return; }
     if(act === 'recpick'){ memPickOpen(); return; }
     if(act === 'recopen'){
@@ -8491,7 +8562,7 @@ var MMAdmin = (function(){
     sh.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ var t3 = e.target; if(t3.getAttribute && t3.getAttribute('data-mem') && t3.getAttribute('role')){ e.preventDefault(); memAct(t3); } } });
     sec.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ var tg = e.target.closest ? e.target.closest('.mem-row[data-mem]') : null; if(tg){ e.preventDefault(); memAct(tg); } } });
     sec.addEventListener('input', function(e){
-      if(e.target.id === 'memQ'){ mem.q = e.target.value; var el = document.getElementById('memRows'); if(el) el.innerHTML = memRowsHtml(); memPrefetchSoon(); }
+      if(e.target.id === 'memQ'){ mem.q = e.target.value; var el = document.getElementById('memRows'); if(el) el.innerHTML = memRowsHtml(); memListTop(); memPrefetchSoon(); }
     });
     sh.addEventListener('change', function(e){ if(e.target && e.target.id === 'xcFile' && e.target.files && e.target.files[0]) xcRead(e.target.files[0]); });
     sh.addEventListener('input', function(e){
